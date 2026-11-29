@@ -40354,7 +40354,8 @@
         "metadata": {
           "flash": 2,
           "complete": false,
-          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown."
+          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown.",
+          "setId": "2026-11-24-A"
         },
         "sources": [
           "reviewed-image-sha256:999167d8eeb21cbbef514d40a9dd5e5ecf0f6291d13b708cb61bfee043c69001"
@@ -40830,7 +40831,8 @@
         "metadata": {
           "flash": 4,
           "complete": false,
-          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown."
+          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown.",
+          "setId": "2026-11-24-A"
         },
         "sources": [
           "reviewed-image-sha256:35c005c0b6f4705944c4beef344a194888acbe90a88c9a20917f169704929439"

@@ -41990,6 +41990,390 @@
         "id": "leader-standing-website-publication-2026-10-22",
         "date": "2026-10-22"
       }
+    },
+    {
+      "approved": true,
+      "expectedRevision": 0,
+      "event": {
+        "id": "flash|2026-11-27|av2pool",
+        "kind": "flash",
+        "date": "2026-11-27",
+        "status": "partial",
+        "unit": "lines",
+        "metadata": {
+          "pool": "av2-week",
+          "poolWeek": "2026-11-27",
+          "complete": false,
+          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown."
+        },
+        "sources": [
+          "reviewed-image-sha256:3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27",
+          "reviewed-image-sha256:53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0",
+          "reviewed-image-sha256:77b68653828a1c39ae8ef9dd81c050f01e40081016eaa64f207d54e9af710a7c",
+          "reviewed-image-sha256:7c04bb88f91c0a9e040e9268264bd99306278fc173c1ee6dd2a06512037f1394",
+          "reviewed-image-sha256:c513350fd44acf6694092e70db2d44ffc0776619cc29fecf6036201b72443d9b",
+          "reviewed-image-sha256:f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+        ],
+        "rows": [
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 80,
+            "sparks": 2473,
+            "stars": 24725,
+            "metadata": {
+              "rank": 7,
+              "share": 0.046,
+              "lobby": "L2",
+              "poolSlot": 1,
+              "sourceDisplayName": "Av-2-Babayaga",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0"
+            }
+          },
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 120,
+            "sparks": 3428,
+            "stars": 34278,
+            "metadata": {
+              "rank": 8,
+              "share": 0.037000000000000005,
+              "lobby": "L3",
+              "poolSlot": 2,
+              "sourceDisplayName": "Av-2-Babayaga",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "77b68653828a1c39ae8ef9dd81c050f01e40081016eaa64f207d54e9af710a7c"
+            }
+          },
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 168,
+            "sparks": 1641,
+            "stars": 16408,
+            "metadata": {
+              "rank": 6,
+              "share": 0.045,
+              "lobby": "L4",
+              "poolSlot": 3,
+              "sourceDisplayName": "Av-2-Babayaga",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27"
+            }
+          },
+          {
+            "player": "AV-BigPapi",
+            "clan": "AV-2",
+            "score": 848,
+            "sparks": 1690,
+            "stars": 16897,
+            "metadata": {
+              "rank": 1,
+              "share": 0.1,
+              "lobby": "L5",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV2-BigPapi",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "7c04bb88f91c0a9e040e9268264bd99306278fc173c1ee6dd2a06512037f1394"
+            }
+          },
+          {
+            "player": "AV-Caklet",
+            "clan": "AV-2",
+            "score": 741,
+            "sparks": 4169,
+            "stars": 41690,
+            "metadata": {
+              "rank": 5,
+              "share": 0.045,
+              "lobby": "L3",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-Caklet",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-Chuck",
+            "clan": "AV-2",
+            "score": 411,
+            "sparks": 1865,
+            "stars": 18645,
+            "metadata": {
+              "rank": 4,
+              "share": 0.052000000000000005,
+              "lobby": "L4",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-CHUCK",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27"
+            }
+          },
+          {
+            "player": "AV-EventHorizon",
+            "clan": "AV-2",
+            "score": 312,
+            "sparks": 4600,
+            "stars": 45999,
+            "metadata": {
+              "rank": 3,
+              "share": 0.085,
+              "lobby": "L2",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-EventHorizon",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0"
+            }
+          },
+          {
+            "player": "AV-EventHorizon",
+            "clan": "AV-2",
+            "score": 1200,
+            "sparks": 7412,
+            "stars": 74115,
+            "metadata": {
+              "rank": 3,
+              "share": 0.08,
+              "lobby": "L3",
+              "poolSlot": 2,
+              "sourceDisplayName": "AV-EventHorizon",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-EXCALIBUR",
+            "clan": "AV-2",
+            "score": 407,
+            "sparks": 4077,
+            "stars": 40763,
+            "metadata": {
+              "rank": 6,
+              "share": 0.044000000000000004,
+              "lobby": "L3",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-EXCALIBUR",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-J",
+            "clan": "AV-2",
+            "score": 391,
+            "sparks": 1897,
+            "stars": 18974,
+            "metadata": {
+              "rank": 1,
+              "share": 0.1,
+              "lobby": "L1",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV2-J",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "c513350fd44acf6694092e70db2d44ffc0776619cc29fecf6036201b72443d9b"
+            }
+          },
+          {
+            "player": "AV-JefhKintz05",
+            "clan": "AV-2",
+            "score": 278,
+            "sparks": 1708,
+            "stars": 17077,
+            "metadata": {
+              "rank": 2,
+              "share": 0.09,
+              "lobby": "L1",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-JefhK!ntz",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "c513350fd44acf6694092e70db2d44ffc0776619cc29fecf6036201b72443d9b"
+            }
+          },
+          {
+            "player": "AV-JefhKintz05",
+            "clan": "AV-2",
+            "score": 900,
+            "sparks": 4632,
+            "stars": 46322,
+            "metadata": {
+              "rank": 4,
+              "share": 0.05,
+              "lobby": "L3",
+              "poolSlot": 2,
+              "sourceDisplayName": "AV-JefhK!ntz",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-JefhKintz05",
+            "clan": "AV-2",
+            "score": 1018,
+            "sparks": 3356,
+            "stars": 33562,
+            "metadata": {
+              "rank": 2,
+              "share": 0.09300000000000001,
+              "lobby": "L4",
+              "poolSlot": 3,
+              "sourceDisplayName": "AV-JefhK!ntz",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27"
+            }
+          },
+          {
+            "player": "AV-no",
+            "clan": "AV-2",
+            "score": 95,
+            "sparks": 2779,
+            "stars": 27793,
+            "metadata": {
+              "rank": 10,
+              "share": 0.03,
+              "lobby": "L3",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-no",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "77b68653828a1c39ae8ef9dd81c050f01e40081016eaa64f207d54e9af710a7c"
+            }
+          },
+          {
+            "player": "AV-Oakcliff",
+            "clan": "AV-2",
+            "score": 131,
+            "sparks": 2588,
+            "stars": 25875,
+            "metadata": {
+              "rank": 5,
+              "share": 0.048,
+              "lobby": "L2",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-Oakcliff",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0"
+            }
+          },
+          {
+            "player": "AV-OlRose",
+            "clan": "AV-2",
+            "score": 88,
+            "sparks": 2687,
+            "stars": 26867,
+            "metadata": {
+              "rank": 11,
+              "share": 0.028999999999999998,
+              "lobby": "L3",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-OlRose",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "77b68653828a1c39ae8ef9dd81c050f01e40081016eaa64f207d54e9af710a7c"
+            }
+          },
+          {
+            "player": "AV-Pablin",
+            "clan": "AV-2",
+            "score": 3035,
+            "sparks": 5750,
+            "stars": 57499,
+            "metadata": {
+              "rank": 1,
+              "share": 0.107,
+              "lobby": "L2",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-2-AVENGER",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0"
+            }
+          },
+          {
+            "player": "AV-Pablin",
+            "clan": "AV-2",
+            "score": 3665,
+            "sparks": 9265,
+            "stars": 92644,
+            "metadata": {
+              "rank": 1,
+              "share": 0.10099999999999999,
+              "lobby": "L3",
+              "poolSlot": 2,
+              "sourceDisplayName": "AV-2-AVENGER",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 2550,
+            "sparks": 5175,
+            "stars": 51749,
+            "metadata": {
+              "rank": 2,
+              "share": 0.096,
+              "lobby": "L2",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-2-SweetiePL",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "53fb3d1d311daecee66ef5a8560996efc59ec44e24ce6c6c60e627c736129ca0"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 3461,
+            "sparks": 8338,
+            "stars": 83379,
+            "metadata": {
+              "rank": 2,
+              "share": 0.09,
+              "lobby": "L3",
+              "poolSlot": 2,
+              "sourceDisplayName": "AV-2-SweetiePL",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "f13ba5af253340e0fc394c048b30c4fb8f8ca7f0727c8fda8298f6d0cf93cabb"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 1608,
+            "sparks": 3729,
+            "stars": 37291,
+            "metadata": {
+              "rank": 1,
+              "share": 0.10300000000000001,
+              "lobby": "L4",
+              "poolSlot": 3,
+              "sourceDisplayName": "AV-2-SweetiePL",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27"
+            }
+          },
+          {
+            "player": "AV-TRINITY",
+            "clan": "AV-2",
+            "score": 567,
+            "sparks": 2983,
+            "stars": 29833,
+            "metadata": {
+              "rank": 3,
+              "share": 0.083,
+              "lobby": "L4",
+              "poolSlot": 1,
+              "sourceDisplayName": "AV-2.TRINITY",
+              "starsProvenance": "direct-visible-integer-stars",
+              "sourceImageSha256": "3839bf5b76bb4617d7c20f55f9e6db669892f4a33008053d7b296174ebbeed27"
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "kind": "standing-website-only",
+        "id": "leader-standing-website-publication-2026-10-22",
+        "date": "2026-10-22"
+      }
     }
   ]
 }

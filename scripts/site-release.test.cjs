@@ -1009,7 +1009,7 @@ test('November 27 authoritative in-game roster corrections retain historical rec
   assert.equal(actual.projection.people.filter(p=>p.status==='Active').length,49);
   assert.equal(actual.projection.people.filter(p=>p.status==='AV2').length,46);
   assert(!actual.projection.people.some(p=>p.name==='IrmaFerkengerd'),'old Irma alias does not split historical profile');
-  assert.equal(actual.projection.people.find(p=>p.name==='AV.Elgatogordo').history.filter(h=>h.eventId!=='piggy|2026-11-27').length,2,'prior Irma events retained');
+  assert.equal(actual.projection.people.find(p=>p.name==='AV.Elgatogordo').history.filter(h=>h.date<'2026-11-23').length,2,'pre-November 23 Irma events retained');
   assert(!actual.projection.people.some(p=>p.name==='AV-FARTING-ALBERT'),'withdrawn player has no fabricated profile');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['AV-RobCorps'],'AV-Robcorp');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['IrmaFerkengerd'],'AV.Elgatogordo');
@@ -1030,4 +1030,17 @@ test('November 27 Big Pig preserves 49 eligible final ranks and canonical identi
   assert.equal(e.rows.find(r=>r.player==='AV.Elgatogordo').score,34200);
   assert.equal(e.rows.find(r=>r.player==='AV-Robcorp').score,14260);
   assert(!e.rows.some(r=>/FARTING/i.test(r.player)));
+});
+
+
+test('November 24 Flash set and AV-2 weekly pool preserve reviewed final results',()=>{
+  const release=createRelease();
+  const counts={'flash|2026-11-24|1':22,'flash|2026-11-24|2':30,'flash|2026-11-24|3':26,'flash|2026-11-25|4':24,'flash|2026-11-27|av2pool':22};
+  for(const [id,n] of Object.entries(counts)){
+    const e=release.ledger.events.find(x=>x.id===id);
+    assert.equal(e?.rows.length,n,id);
+    assert(e.rows.every(r=>r.score>1&&!/FARTING/i.test(r.player)));
+    if(id.endsWith('|av2pool')){assert.equal(e.metadata.poolWeek,'2026-11-27'); assert.equal(e.metadata.flash,undefined); assert(e.rows.every(r=>r.clan==='AV-2'&&r.metadata.poolSlot>=1&&r.metadata.poolSlot<=4));}
+    else {assert.equal(e.metadata.setId,'2026-11-24-A');assert(e.rows.every(r=>r.clan==='AVENGERS'));}
+  }
 });

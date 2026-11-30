@@ -1,0 +1,2377 @@
+{
+ "schemaVersion": 1,
+ "weekEndingLocal": "2026-11-29",
+ "timezone": "America/Chicago",
+ "generatedAtUtc": "2026-11-30T02:08:05.051Z",
+ "sourceGitSha": "1ab5fb0975a2e53b22d46bb6309f6ae7a3071a2c",
+ "projectionVersion": "b3662804807fa1896495a3082db7ab10af7b3051e7745d67743f710b3ce68805",
+ "scope": {
+  "eligibleCrownCohort": "Active + AV2",
+  "overallRankCohort": "Active + AV2",
+  "posterTargetPlayers": 100,
+  "rankRule": "competition-ranking on full adjusted precision"
+ },
+ "players": [
+  {
+   "canonicalName": "AV-INTEN",
+   "status": "Active",
+   "ratingTotal": 10,
+   "ratingBonus": 0.35,
+   "ratingAdjusted": 10.35,
+   "overallRank": 1,
+   "posterRank": 1,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 3,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 3,
+    "silver": 2
+   },
+   "crownMetrics": {
+    "piggyPB": "silver",
+    "piggyArena": "gold",
+    "piggyLast3": "gold",
+    "krakenLast5": "silver",
+    "flashDailyArena": "gold"
+   }
+  },
+  {
+   "canonicalName": "AV-HarryBallsagna",
+   "status": "Active",
+   "ratingTotal": 10,
+   "ratingBonus": 0.25,
+   "ratingAdjusted": 10.25,
+   "overallRank": 2,
+   "posterRank": 2,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 3,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 1,
+    "silver": 4
+   },
+   "crownMetrics": {
+    "piggyArena": "silver",
+    "piggyLast3": "silver",
+    "krakenLast5": "gold",
+    "flashDailyPB": "silver",
+    "flashDailyArena": "silver"
+   }
+  },
+  {
+   "canonicalName": "AV-Addicted",
+   "status": "Active",
+   "ratingTotal": 10,
+   "ratingBonus": 0.15,
+   "ratingAdjusted": 10.15,
+   "overallRank": 3,
+   "posterRank": 3,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 3,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 1,
+    "silver": 2
+   },
+   "crownMetrics": {
+    "krakenPB": "silver",
+    "krakenLatest": "silver",
+    "flashDailyPB": "gold"
+   }
+  },
+  {
+   "canonicalName": "AV-Zolika.x.TheBoss",
+   "status": "Active",
+   "ratingTotal": 9.84323076923077,
+   "ratingBonus": 0.3,
+   "ratingAdjusted": 10.14323076923077,
+   "overallRank": 4,
+   "posterRank": 4,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.8432307692307692
+   },
+   "crowns": {
+    "gold": 3,
+    "silver": 0
+   },
+   "crownMetrics": {
+    "spacePB": "gold",
+    "spaceArena": "gold",
+    "spaceLast3": "gold"
+   }
+  },
+  {
+   "canonicalName": "AV-KKD",
+   "status": "Active",
+   "ratingTotal": 10,
+   "ratingBonus": 0.1,
+   "ratingAdjusted": 10.1,
+   "overallRank": 5,
+   "posterRank": 5,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 3,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 2
+   },
+   "crownMetrics": {
+    "spaceArena": "silver",
+    "spaceLast3": "silver"
+   }
+  },
+  {
+   "canonicalName": "AV-7-STAR",
+   "status": "Active",
+   "ratingTotal": 9.86210423076923,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.86210423076923,
+   "overallRank": 6,
+   "posterRank": 6,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.889335,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.9727692307692308
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-8!l...Bil",
+   "status": "Active",
+   "ratingTotal": 9.80479492063492,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.80479492063492,
+   "overallRank": 7,
+   "posterRank": 7,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.8047949206349205,
+    "space": 3,
+    "kraken": 3,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Lin",
+   "status": "Active",
+   "ratingTotal": 9.68299227994228,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.68299227994228,
+   "overallRank": 8,
+   "posterRank": 8,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.728161111111111,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.9548311688311688
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-istanbuL",
+   "status": "Active",
+   "ratingTotal": 9.670561142857144,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.670561142857144,
+   "overallRank": 9,
+   "posterRank": 9,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.737704,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.9328571428571428
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Abu//npjp",
+   "status": "Active",
+   "ratingTotal": 9.609490028011203,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.609490028011203,
+   "overallRank": 10,
+   "posterRank": 10,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.693086666666667,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.9164033613445378
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV.Saberkong",
+   "status": "Active",
+   "ratingTotal": 9.430407294117646,
+   "ratingBonus": 0.1,
+   "ratingAdjusted": 9.530407294117646,
+   "overallRank": 11,
+   "posterRank": 11,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 2.847835294117647,
+    "kraken": 2.582572,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 1,
+    "silver": 0
+   },
+   "crownMetrics": {
+    "piggyPB": "gold"
+   }
+  },
+  {
+   "canonicalName": "AV-Mendoria",
+   "status": "Active",
+   "ratingTotal": 9.50202,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.50202,
+   "overallRank": 12,
+   "posterRank": 12,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.839495,
+    "space": 2.7640339285714286,
+    "kraken": 3,
+    "flash": 0.8984910714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-JAMO",
+   "status": "Active",
+   "ratingTotal": 9.47009619047619,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.47009619047619,
+   "overallRank": 13,
+   "posterRank": 13,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.795453333333333,
+    "space": 3,
+    "kraken": 3,
+    "flash": 0.6746428571428571
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-SB",
+   "status": "Active",
+   "ratingTotal": 9.427045238095237,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.427045238095237,
+   "overallRank": 14,
+   "posterRank": 14,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 2.4947,
+    "flash": 0.9323452380952381
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Supreeth",
+   "status": "Active",
+   "ratingTotal": 9.189160611577964,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.189160611577964,
+   "overallRank": 15,
+   "posterRank": 15,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.1905288888888887,
+    "space": 2.9994352941176468,
+    "kraken": 3,
+    "flash": 0.9991964285714285
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-SweetiePL",
+   "status": "AV2",
+   "ratingTotal": 9.169009523809523,
+   "ratingBonus": 0,
+   "ratingAdjusted": 9.169009523809523,
+   "overallRank": 16,
+   "posterRank": 16,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 2.7016999999999998,
+    "space": 3,
+    "kraken": 2.467309523809524,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-CHEN1972",
+   "status": "Active",
+   "ratingTotal": 8.976348793650793,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.976348793650793,
+   "overallRank": 17,
+   "posterRank": 17,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.8158222222222222,
+    "space": 3,
+    "kraken": 2.1605265714285715,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Pablin",
+   "status": "AV2",
+   "ratingTotal": 8.759712539682539,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.759712539682539,
+   "overallRank": 18,
+   "posterRank": 18,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 2.375010158730159,
+    "space": 2.6426666666666665,
+    "kraken": 3,
+    "flash": 0.7420357142857144
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-SiFra",
+   "status": "Active",
+   "ratingTotal": 8.568020147058823,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.568020147058823,
+   "overallRank": 19,
+   "posterRank": 19,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.4580350980392156,
+    "space": 2.131458263305322,
+    "kraken": 3,
+    "flash": 0.9785267857142856
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Vadik-UA",
+   "status": "Active",
+   "ratingTotal": 8.535048793650795,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.535048793650795,
+   "overallRank": 20,
+   "posterRank": 20,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.43033,
+    "space": 2.7357902222222226,
+    "kraken": 2.966285714285714,
+    "flash": 0.40264285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV.ziyad",
+   "status": "Active",
+   "ratingTotal": 8.430276666666668,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.430276666666668,
+   "overallRank": 21,
+   "posterRank": 21,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.3423957142857144,
+    "space": 2.8060666666666667,
+    "kraken": 2.7881,
+    "flash": 0.4937142857142857
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Obajoba",
+   "status": "Active",
+   "ratingTotal": 8.382840952380953,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.382840952380953,
+   "overallRank": 22,
+   "posterRank": 22,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.2963171428571427,
+    "space": 2.581583333333333,
+    "kraken": 3,
+    "flash": 0.5049404761904762
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-WolfLegend",
+   "status": "Active",
+   "ratingTotal": 8.236635714285715,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.236635714285715,
+   "overallRank": 23,
+   "posterRank": 23,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.62705,
+    "space": 3,
+    "kraken": 1.6095857142857144,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-I.S.O",
+   "status": "Active",
+   "ratingTotal": 8.227258263305322,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.227258263305322,
+   "overallRank": 24,
+   "posterRank": 24,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.961095238095238,
+    "space": 2.431633613445378,
+    "kraken": 3,
+    "flash": 0.8345294117647059
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Chuck",
+   "status": "AV2",
+   "ratingTotal": 8.035277823129253,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.035277823129253,
+   "overallRank": 25,
+   "posterRank": 25,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 2.2218933333333335,
+    "space": 2.0857314285714286,
+    "kraken": 3,
+    "flash": 0.7276530612244898
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Megalodon",
+   "status": "Active",
+   "ratingTotal": 8.008453506493508,
+   "ratingBonus": 0,
+   "ratingAdjusted": 8.008453506493508,
+   "overallRank": 26,
+   "posterRank": 26,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.9036601731601732,
+    "space": 2.141102857142857,
+    "kraken": 3,
+    "flash": 0.9636904761904762
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Nicefellow",
+   "status": "Active",
+   "ratingTotal": 7.714324516806722,
+   "ratingBonus": 0,
+   "ratingAdjusted": 7.714324516806722,
+   "overallRank": 27,
+   "posterRank": 27,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.763957254901961,
+    "space": 1.1970815476190475,
+    "kraken": 3,
+    "flash": 0.7532857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-McNasty",
+   "status": "Active",
+   "ratingTotal": 7.482784081632653,
+   "ratingBonus": 0,
+   "ratingAdjusted": 7.482784081632653,
+   "overallRank": 28,
+   "posterRank": 28,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.6603228571428572,
+    "space": 2.3809714285714283,
+    "kraken": 3,
+    "flash": 0.44148979591836734
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-ShielDBreaker",
+   "status": "Active",
+   "ratingTotal": 7.467178095238096,
+   "ratingBonus": 0,
+   "ratingAdjusted": 7.467178095238096,
+   "overallRank": 29,
+   "posterRank": 29,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.1390876190476193,
+    "space": 1.7871904761904762,
+    "kraken": 2.5409,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-HN",
+   "status": "Active",
+   "ratingTotal": 7.067149090909091,
+   "ratingBonus": 0,
+   "ratingAdjusted": 7.067149090909091,
+   "overallRank": 30,
+   "posterRank": 30,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.3100542857142858,
+    "space": 1.889837662337662,
+    "kraken": 3,
+    "flash": 0.867257142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-UANGELES",
+   "status": "Active",
+   "ratingTotal": 7.011642896825396,
+   "ratingBonus": 0,
+   "ratingAdjusted": 7.011642896825396,
+   "overallRank": 31,
+   "posterRank": 31,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.9818244444444444,
+    "space": 1.7939613095238096,
+    "kraken": 3,
+    "flash": 0.23585714285714288
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-AnotherRound",
+   "status": "Active",
+   "ratingTotal": 6.865,
+   "ratingBonus": 0.05,
+   "ratingAdjusted": 6.915,
+   "overallRank": 32,
+   "posterRank": 32,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 3,
+    "space": 3,
+    "kraken": 0,
+    "flash": 0.865
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 1
+   },
+   "crownMetrics": {
+    "spacePB": "silver"
+   }
+  },
+  {
+   "canonicalName": "AV-V8",
+   "status": "Active",
+   "ratingTotal": 6.907142857142857,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.907142857142857,
+   "overallRank": 33,
+   "posterRank": 33,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.907142857142857,
+    "space": 3,
+    "kraken": 0,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Dubai",
+   "status": "Active",
+   "ratingTotal": 6.8816161904761906,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.8816161904761906,
+   "overallRank": 34,
+   "posterRank": 34,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.126544761904762,
+    "space": 2.6547428571428573,
+    "kraken": 1.1089,
+    "flash": 0.9914285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV<STAR-LORD>",
+   "status": "Active",
+   "ratingTotal": 6.853952989729225,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.853952989729225,
+   "overallRank": 35,
+   "posterRank": 35,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.5365136507936508,
+    "space": 1.7733330532212888,
+    "kraken": 2.940534857142857,
+    "flash": 0.6035714285714285
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-KitKat",
+   "status": "Active",
+   "ratingTotal": 6.694207675070028,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.694207675070028,
+   "overallRank": 36,
+   "posterRank": 36,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.6904785714285713,
+    "space": 1.350687675070028,
+    "kraken": 2.989845,
+    "flash": 0.6631964285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Rita",
+   "status": "AV2",
+   "ratingTotal": 6.606634761904761,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.606634761904761,
+   "overallRank": 37,
+   "posterRank": 37,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.571740476190476,
+    "space": 1.5385371428571428,
+    "kraken": 3,
+    "flash": 0.4963571428571429
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV.Elgatogordo",
+   "status": "Active",
+   "ratingTotal": 6.589437904761905,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.589437904761905,
+   "overallRank": 38,
+   "posterRank": 38,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.547142857142857,
+    "space": 2.874833333333333,
+    "kraken": 0.29024742857142855,
+    "flash": 0.8772142857142857
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-J1M",
+   "status": "Active",
+   "ratingTotal": 6.58070827264239,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.58070827264239,
+   "overallRank": 39,
+   "posterRank": 39,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.7951369841269842,
+    "space": 1.2126070028011204,
+    "kraken": 3,
+    "flash": 0.5729642857142857
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Hoops",
+   "status": "Active",
+   "ratingTotal": 6.439608928571428,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.439608928571428,
+   "overallRank": 40,
+   "posterRank": 41,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.0405142857142857,
+    "space": 1.9438714285714287,
+    "kraken": 3,
+    "flash": 0.4552232142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-MotherboardBeans",
+   "status": "Active",
+   "ratingTotal": 6.4392978689937515,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.4392978689937515,
+   "overallRank": 41,
+   "posterRank": 42,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.4949620448179273,
+    "space": 1.7377314285714287,
+    "kraken": 2.7580714285714287,
+    "flash": 0.448532967032967
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV.atarIX",
+   "status": "Active",
+   "ratingTotal": 6.367807142857143,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.367807142857143,
+   "overallRank": 42,
+   "posterRank": 43,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.7185690476190474,
+    "space": 1.274952380952381,
+    "kraken": 3,
+    "flash": 0.37428571428571433
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Deviantdan",
+   "status": "Active",
+   "ratingTotal": 6.316025387488328,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.316025387488328,
+   "overallRank": 43,
+   "posterRank": 44,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.3194503174603174,
+    "space": 1.5035204481792717,
+    "kraken": 3,
+    "flash": 0.4930546218487395
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-BigPapi",
+   "status": "AV2",
+   "ratingTotal": 6.302703174603176,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.302703174603176,
+   "overallRank": 44,
+   "posterRank": 45,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.496157142857143,
+    "space": 1.5975873015873017,
+    "kraken": 2.643942857142857,
+    "flash": 0.5650158730158731
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-ColdCreeps",
+   "status": "Active",
+   "ratingTotal": 6.292178471521942,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.292178471521942,
+   "overallRank": 45,
+   "posterRank": 46,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.3920274603174603,
+    "space": 1.534017086834734,
+    "kraken": 2.931180142857143,
+    "flash": 0.434953781512605
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-J",
+   "status": "AV2",
+   "ratingTotal": 6.067086190476191,
+   "ratingBonus": 0.2,
+   "ratingAdjusted": 6.267086190476191,
+   "overallRank": 46,
+   "posterRank": 47,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.059057619047619,
+    "space": 1.5559571428571426,
+    "kraken": 3,
+    "flash": 0.45207142857142857
+   },
+   "crowns": {
+    "gold": 2,
+    "silver": 0
+   },
+   "crownMetrics": {
+    "krakenPB": "gold",
+    "krakenLatest": "gold"
+   }
+  },
+  {
+   "canonicalName": "AV-OblivX",
+   "status": "AV2",
+   "ratingTotal": 5.868778825396825,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.868778825396825,
+   "overallRank": 47,
+   "posterRank": 49,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.9556711111111111,
+    "space": 1.57955,
+    "kraken": 1.9090862857142856,
+    "flash": 0.4244714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-SMILINGBANDIT",
+   "status": "Active",
+   "ratingTotal": 5.802652238562092,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.802652238562092,
+   "overallRank": 48,
+   "posterRank": 50,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.1019211111111111,
+    "space": 1.2332815476190475,
+    "kraken": 3,
+    "flash": 0.4674495798319328
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Squishy",
+   "status": "AV2",
+   "ratingTotal": 5.664195523809524,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.664195523809524,
+   "overallRank": 49,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.845566,
+    "space": 1.8530438095238093,
+    "kraken": 2.3353,
+    "flash": 0.6302857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Adigarian",
+   "status": "Active",
+   "ratingTotal": 5.636237927170868,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.636237927170868,
+   "overallRank": 50,
+   "posterRank": 52,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.3713484033613446,
+    "space": 0.9024038095238096,
+    "kraken": 3,
+    "flash": 0.3624857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-DaG",
+   "status": "Active",
+   "ratingTotal": 5.553402557253205,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.553402557253205,
+   "overallRank": 51,
+   "posterRank": 54,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.2751401587301587,
+    "space": 1.0969313725490197,
+    "kraken": 2.8252855714285716,
+    "flash": 0.35604545454545455
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Derya",
+   "status": "AV2",
+   "ratingTotal": 5.5279,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.5279,
+   "overallRank": 52,
+   "posterRank": 55,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 2,
+    "space": 2,
+    "kraken": 1.1863285714285716,
+    "flash": 0.3415714285714285
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Mr.Mar.Berry",
+   "status": "Active",
+   "ratingTotal": 5.5070440000000005,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.5070440000000005,
+   "overallRank": 53,
+   "posterRank": 57,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.274887619047619,
+    "space": 1.0885809523809522,
+    "kraken": 2.7419325714285714,
+    "flash": 0.40164285714285713
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-KNAVEN",
+   "status": "Active",
+   "ratingTotal": 5.371211904761904,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.371211904761904,
+   "overallRank": 54,
+   "posterRank": 58,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 0.7640976190476191,
+    "space": 1.3201285714285715,
+    "kraken": 3,
+    "flash": 0.2869857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Jess-PT",
+   "status": "AV2",
+   "ratingTotal": 5.212448857142857,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.212448857142857,
+   "overallRank": 55,
+   "posterRank": 59,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.238337142857143,
+    "space": 1.0529942857142858,
+    "kraken": 2.8306888571428575,
+    "flash": 0.09042857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV#Rafa#Tun",
+   "status": "AV2",
+   "ratingTotal": 5.17721419020979,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.17721419020979,
+   "overallRank": 56,
+   "posterRank": 60,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.3565645714285712,
+    "space": 1.298527410989011,
+    "kraken": 2.06833,
+    "flash": 0.4537922077922078
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-ZIBBY",
+   "status": "AV2",
+   "ratingTotal": 5.102627142857142,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.102627142857142,
+   "overallRank": 57,
+   "posterRank": 61,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.2372914285714285,
+    "space": 2,
+    "kraken": 0.8653357142857143,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-neez",
+   "status": "AV2",
+   "ratingTotal": 5.076693968253967,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.076693968253967,
+   "overallRank": 58,
+   "posterRank": 62,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.953642380952381,
+    "space": 0.9521396825396824,
+    "kraken": 2.8233404761904763,
+    "flash": 0.3475714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Fred",
+   "status": "Active",
+   "ratingTotal": 4.945633619047619,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.945633619047619,
+   "overallRank": 59,
+   "posterRank": 65,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 0.8909431428571428,
+    "space": 1.3208,
+    "kraken": 2.5676999999999994,
+    "flash": 0.16619047619047622
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-no",
+   "status": "AV2",
+   "ratingTotal": 4.9433220652260905,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.9433220652260905,
+   "overallRank": 60,
+   "posterRank": 66,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.7196387114845939,
+    "space": 1.022764761904762,
+    "kraken": 2.9780104285714284,
+    "flash": 0.2229081632653061
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Dreadrixter-UA",
+   "status": "Active",
+   "ratingTotal": 4.907772380952381,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.907772380952381,
+   "overallRank": 61,
+   "posterRank": 67,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 1.8851485714285716,
+    "space": 2.369195238095238,
+    "kraken": 0,
+    "flash": 0.6534285714285715
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-JefhKintz05",
+   "status": "AV2",
+   "ratingTotal": 4.842749273109243,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.842749273109243,
+   "overallRank": 62,
+   "posterRank": 69,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.5619065826330532,
+    "space": 1.6796196428571428,
+    "kraken": 1.3382468571428572,
+    "flash": 0.2629761904761905
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-RkHendrix",
+   "status": "Active",
+   "ratingTotal": 4.691657619047619,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.691657619047619,
+   "overallRank": 63,
+   "posterRank": 70,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 0.9063233333333334,
+    "space": 0.66672,
+    "kraken": 3,
+    "flash": 0.11861428571428571
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Finnie",
+   "status": "AV2",
+   "ratingTotal": 4.686802952380952,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.686802952380952,
+   "overallRank": 64,
+   "posterRank": 71,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.3787455238095239,
+    "space": 1.208707142857143,
+    "kraken": 1.8021895714285714,
+    "flash": 0.2971607142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-EventHorizon",
+   "status": "AV2",
+   "ratingTotal": 4.591842738095238,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.591842738095238,
+   "overallRank": 65,
+   "posterRank": 72,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.8830991666666667,
+    "space": 1.0240928571428571,
+    "kraken": 2.427665,
+    "flash": 0.25698571428571426
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-TigerMx",
+   "status": "AV2",
+   "ratingTotal": 4.543668047619048,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.543668047619048,
+   "overallRank": 66,
+   "posterRank": 73,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.1609482857142859,
+    "space": 1.1443161904761905,
+    "kraken": 1.805132142857143,
+    "flash": 0.4332714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Caklet",
+   "status": "AV2",
+   "ratingTotal": 4.505063537414966,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.505063537414966,
+   "overallRank": 67,
+   "posterRank": 74,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.9536604761904762,
+    "space": 0.7012071428571429,
+    "kraken": 2.4458285714285712,
+    "flash": 0.4043673469387755
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Robcorp",
+   "status": "Active",
+   "ratingTotal": 4.405649714285714,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.405649714285714,
+   "overallRank": 68,
+   "posterRank": 75,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 2.146249523809524,
+    "space": 1.2583761904761905,
+    "kraken": 0.49523828571428574,
+    "flash": 0.5057857142857143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-TheOli",
+   "status": "AV2",
+   "ratingTotal": 4.337709761904761,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.337709761904761,
+   "overallRank": 69,
+   "posterRank": 76,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.5260085714285715,
+    "space": 0.8788619047619046,
+    "kraken": 2.6036821428571426,
+    "flash": 0.3291571428571428
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-TRINITY",
+   "status": "AV2",
+   "ratingTotal": 4.234538095238095,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.234538095238095,
+   "overallRank": 70,
+   "posterRank": 77,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.6917714285714286,
+    "space": 0.8140904761904763,
+    "kraken": 2.2916999999999996,
+    "flash": 0.43697619047619046
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-FrenchieUSA",
+   "status": "AV2",
+   "ratingTotal": 4.217613982683982,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.217613982683982,
+   "overallRank": 71,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.45809255411255406,
+    "space": 0.48545000000000005,
+    "kraken": 3,
+    "flash": 0.2740714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-EXCALIBUR",
+   "status": "AV2",
+   "ratingTotal": 3.8566471572475143,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.8566471572475143,
+   "overallRank": 72,
+   "posterRank": 78,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.1931061904761906,
+    "space": 0.9250509157509158,
+    "kraken": 1.5288267857142857,
+    "flash": 0.20966326530612245
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-OlRose",
+   "status": "AV2",
+   "ratingTotal": 3.8527647619047616,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.8527647619047616,
+   "overallRank": 73,
+   "posterRank": 79,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.030564761904762,
+    "space": 0.7677428571428571,
+    "kraken": 2.0356,
+    "flash": 0.018857142857142857
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-MONSTER",
+   "status": "AV2",
+   "ratingTotal": 3.7786454545454546,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.7786454545454546,
+   "overallRank": 74,
+   "posterRank": 81,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 1.2824883116883117,
+    "space": 1.1839428571428572,
+    "kraken": 1.1245571428571428,
+    "flash": 0.18765714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-DrDetroit",
+   "status": "AV2",
+   "ratingTotal": 3.4505369523809524,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.4505369523809524,
+   "overallRank": 75,
+   "posterRank": 84,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.17639666666666667,
+    "space": 0.4510857142857143,
+    "kraken": 2.5079117142857146,
+    "flash": 0.31514285714285717
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Starred",
+   "status": "AV2",
+   "ratingTotal": 3.432285428571429,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.432285428571429,
+   "overallRank": 76,
+   "posterRank": 85,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.32410714285714287,
+    "space": 0.3772285714285714,
+    "kraken": 2.662521142857143,
+    "flash": 0.06842857142857142
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Brisket",
+   "status": "AV2",
+   "ratingTotal": 3.0853545238095235,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.0853545238095235,
+   "overallRank": 77,
+   "posterRank": 88,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.851722380952381,
+    "space": 0.8335964285714286,
+    "kraken": 1.3114999999999999,
+    "flash": 0.08853571428571429
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-CRISPIN.97",
+   "status": "AV2",
+   "ratingTotal": 2.8824533333333338,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.8824533333333338,
+   "overallRank": 78,
+   "posterRank": 89,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.43712142857142855,
+    "space": 0.24779047619047617,
+    "kraken": 2.1342557142857146,
+    "flash": 0.06328571428571429
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Oakcliff",
+   "status": "AV2",
+   "ratingTotal": 2.7757152380952386,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.7757152380952386,
+   "overallRank": 79,
+   "posterRank": 92,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.24888190476190475,
+    "space": 0.2782952380952381,
+    "kraken": 2.2023,
+    "flash": 0.04623809523809523
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-2.SURVIVOR",
+   "status": "AV2",
+   "ratingTotal": 2.5914547619047617,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.5914547619047617,
+   "overallRank": 80,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.40314047619047616,
+    "space": 0.6665142857142858,
+    "kraken": 1.5217999999999998,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Fahad",
+   "status": "AV2",
+   "ratingTotal": 2.0951714285714282,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.0951714285714282,
+   "overallRank": 81,
+   "posterRank": 93,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.02737142857142857,
+    "space": 0.032228571428571426,
+    "kraken": 2.0135,
+    "flash": 0.02207142857142857
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-JOKER",
+   "status": "AV2",
+   "ratingTotal": 1.904502380952381,
+   "ratingBonus": 0,
+   "ratingAdjusted": 1.904502380952381,
+   "overallRank": 82,
+   "posterRank": 94,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.7469619047619047,
+    "space": 0.27295714285714284,
+    "kraken": 0.7415833333333333,
+    "flash": 0.143
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-KiraLoveZolika",
+   "status": "AV2",
+   "ratingTotal": 1.7625096190476193,
+   "ratingBonus": 0,
+   "ratingAdjusted": 1.7625096190476193,
+   "overallRank": 83,
+   "posterRank": 95,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.6052929523809524,
+    "space": 0.2520095238095238,
+    "kraken": 0.9052071428571429,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-ItsNospace",
+   "status": "AV2",
+   "ratingTotal": 1.4467294285714285,
+   "ratingBonus": 0,
+   "ratingAdjusted": 1.4467294285714285,
+   "overallRank": 84,
+   "posterRank": 96,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.08743038095238097,
+    "space": 0.1417990476190476,
+    "kraken": 1.2175,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Manballs!",
+   "status": "Active",
+   "ratingTotal": 1.1907761904761904,
+   "ratingBonus": 0,
+   "ratingAdjusted": 1.1907761904761904,
+   "overallRank": 85,
+   "posterRank": 97,
+   "posterPanel": "AVENGERS",
+   "categoryBasePoints": {
+    "piggy": 0,
+    "space": 1.1907761904761904,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "TheHemperor",
+   "status": "AV2",
+   "ratingTotal": 0.41602828571428574,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.41602828571428574,
+   "overallRank": 86,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.026942857142857143,
+    "space": 0.11916876190476192,
+    "kraken": 0.24646428571428572,
+    "flash": 0.023452380952380954
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-ayaz",
+   "status": "AV2",
+   "ratingTotal": 0.3822928571428571,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.3822928571428571,
+   "overallRank": 87,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.3822928571428571,
+    "space": 0,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Clueless",
+   "status": "AV2",
+   "ratingTotal": 0.3548461904761905,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.3548461904761905,
+   "overallRank": 88,
+   "posterRank": 98,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.3548461904761905,
+    "space": 0,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-KO",
+   "status": "AV2",
+   "ratingTotal": 0.2907228571428571,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.2907228571428571,
+   "overallRank": 89,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.06894428571428571,
+    "space": 0.09386190476190476,
+    "kraken": 0.08453571428571428,
+    "flash": 0.04338095238095238
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV2-Thoszi",
+   "status": "AV2",
+   "ratingTotal": 0.22231904761904764,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.22231904761904764,
+   "overallRank": 90,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.0024000000000000002,
+    "space": 0.21991904761904765,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-2-Babayaga",
+   "status": "AV2",
+   "ratingTotal": 0.12626904761904761,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.12626904761904761,
+   "overallRank": 91,
+   "posterRank": 99,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0.0967452380952381,
+    "space": 0,
+    "kraken": 0,
+    "flash": 0.029523809523809525
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV2-Froyo",
+   "status": "AV2",
+   "ratingTotal": 0.10399190476190476,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.10399190476190476,
+   "overallRank": 92,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.01730619047619048,
+    "space": 0.06288571428571428,
+    "kraken": 0.0238,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV2-MayyaZ",
+   "status": "AV2",
+   "ratingTotal": 0.09833142857142857,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.09833142857142857,
+   "overallRank": 93,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.049645714285714286,
+    "space": 0.048685714285714284,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-LittleZ",
+   "status": "AV2",
+   "ratingTotal": 0.07904571428571427,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.07904571428571427,
+   "overallRank": 94,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.061188571428571426,
+    "space": 0,
+    "kraken": 0,
+    "flash": 0.017857142857142856
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-2-XerO",
+   "status": "AV2",
+   "ratingTotal": 0.07407190476190476,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.07407190476190476,
+   "overallRank": 95,
+   "posterRank": null,
+   "posterPanel": null,
+   "categoryBasePoints": {
+    "piggy": 0.07407190476190476,
+    "space": 0,
+    "kraken": 0,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Frenchie2",
+   "status": "AV2",
+   "ratingTotal": 0.02125357142857143,
+   "ratingBonus": 0,
+   "ratingAdjusted": 0.02125357142857143,
+   "overallRank": 96,
+   "posterRank": 100,
+   "posterPanel": "AV-2",
+   "categoryBasePoints": {
+    "piggy": 0,
+    "space": 0,
+    "kraken": 0.02125357142857143,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Rex",
+   "status": "Inactive",
+   "ratingTotal": 6.540075,
+   "ratingBonus": 0,
+   "ratingAdjusted": 6.540075,
+   "overallRank": null,
+   "posterRank": 40,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 2,
+    "space": 2,
+    "kraken": 1.6256464285714285,
+    "flash": 0.9144285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-jacko",
+   "status": "Inactive",
+   "ratingTotal": 5.9513925,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.9513925,
+   "overallRank": null,
+   "posterRank": 48,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 2,
+    "space": 1.337257142857143,
+    "kraken": 1.998135357142857,
+    "flash": 0.616
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Animosity",
+   "status": "Inactive",
+   "ratingTotal": 5.6363677430902435,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.6363677430902435,
+   "overallRank": null,
+   "posterRank": 51,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.606058901098901,
+    "space": 1.5769818181818183,
+    "kraken": 1.6813032142857143,
+    "flash": 0.7720238095238094
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Bubba0816",
+   "status": "Inactive",
+   "ratingTotal": 5.635006857142857,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.635006857142857,
+   "overallRank": null,
+   "posterRank": 53,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.6792925714285714,
+    "space": 1.3957714285714284,
+    "kraken": 1.8365142857142858,
+    "flash": 0.7234285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-GNSK",
+   "status": "Inactive",
+   "ratingTotal": 5.515011952380952,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.515011952380952,
+   "overallRank": null,
+   "posterRank": 56,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.4790571428571428,
+    "space": 1.4309485714285715,
+    "kraken": 1.8536776666666666,
+    "flash": 0.7513285714285715
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-INFINITY",
+   "status": "Inactive",
+   "ratingTotal": 5.023467428571429,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5.023467428571429,
+   "overallRank": null,
+   "posterRank": 63,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.4365874285714286,
+    "space": 1.5087085714285715,
+    "kraken": 1.1498142857142857,
+    "flash": 0.9283571428571429
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-LuckY",
+   "status": "Inactive",
+   "ratingTotal": 5,
+   "ratingBonus": 0,
+   "ratingAdjusted": 5,
+   "overallRank": null,
+   "posterRank": 64,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 2,
+    "space": 2,
+    "kraken": 0,
+    "flash": 1
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-jacko-mini",
+   "status": "Inactive",
+   "ratingTotal": 4.888426452380952,
+   "ratingBonus": 0,
+   "ratingAdjusted": 4.888426452380952,
+   "overallRank": null,
+   "posterRank": 68,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.8981142857142856,
+    "space": 0.6743428571428571,
+    "kraken": 1.5979454999999998,
+    "flash": 0.7180238095238095
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-LEO",
+   "status": "Inactive",
+   "ratingTotal": 3.8040714285714285,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.8040714285714285,
+   "overallRank": null,
+   "posterRank": 80,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.7774285714285716,
+    "space": 1.9042857142857144,
+    "kraken": 0,
+    "flash": 0.12235714285714286
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Timmy",
+   "status": "Inactive",
+   "ratingTotal": 3.514951428571429,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.514951428571429,
+   "overallRank": null,
+   "posterRank": 82,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.29638,
+    "space": 1.8094285714285716,
+    "kraken": 0,
+    "flash": 0.40914285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-23",
+   "status": "Inactive",
+   "ratingTotal": 3.5123592380952378,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.5123592380952378,
+   "overallRank": null,
+   "posterRank": 83,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 0.7514925714285714,
+    "space": 0.9057904761904763,
+    "kraken": 1.5657428571428569,
+    "flash": 0.28933333333333333
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-AG",
+   "status": "Inactive",
+   "ratingTotal": 3.3225895000000003,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.3225895000000003,
+   "overallRank": null,
+   "posterRank": 86,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 1.5399862857142856,
+    "space": 0.4851428571428571,
+    "kraken": 0.9627460714285714,
+    "flash": 0.33471428571428574
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-BeerMan",
+   "status": "Inactive",
+   "ratingTotal": 3.1238262857142858,
+   "ratingBonus": 0,
+   "ratingAdjusted": 3.1238262857142858,
+   "overallRank": null,
+   "posterRank": 87,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 0.9285965714285715,
+    "space": 0.5501428571428572,
+    "kraken": 1.6450868571428572,
+    "flash": 0
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-CLJM",
+   "status": "Inactive",
+   "ratingTotal": 2.824880428571429,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.824880428571429,
+   "overallRank": null,
+   "posterRank": 90,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 0.7548982857142857,
+    "space": 0.9753428571428571,
+    "kraken": 0.5452107142857143,
+    "flash": 0.5494285714285714
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  },
+  {
+   "canonicalName": "AV-Suwako",
+   "status": "Inactive",
+   "ratingTotal": 2.806811238095238,
+   "ratingBonus": 0,
+   "ratingAdjusted": 2.806811238095238,
+   "overallRank": null,
+   "posterRank": 91,
+   "posterPanel": "ALUMNI",
+   "categoryBasePoints": {
+    "piggy": 0.886564761904762,
+    "space": 0.26059047619047615,
+    "kraken": 1.4789417142857144,
+    "flash": 0.18071428571428572
+   },
+   "crowns": {
+    "gold": 0,
+    "silver": 0
+   },
+   "crownMetrics": {}
+  }
+ ]
+}

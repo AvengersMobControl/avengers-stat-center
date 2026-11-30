@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "Canonical in-game names (no Discord IDs or usernames) that have a leader-confirmed Discord account binding, per the leader's 2026-11-23 Player Power Ratings poster rule: every AV-2 member on this list is shown on the poster, regardless of rating. Regenerated from the private discord_bindings table (avengers_identity_private, Neon) immediately before each weekly export -- see scripts/export-ratings-poster.cjs and docs/AUTOMATIC_DISCORD_POSTING.md. These names are already public on the live roster; this file only adds the fact that each one has a bound Discord account, which the published poster reveals anyway by including them.",
-  "generatedAt": "2026-11-23T23:43:00.000Z",
+  "generatedAt": "2026-11-30T02:30:00.000Z",
   "names": [
     "AV#Rafa#Tun",
     "AV-$JR.$",
@@ -92,6 +92,6 @@
     "AV.atarIX",
     "AV.ziyad",
     "AV<STAR-LORD>",
-    "AV.Elgatogordo"
+    "IrmaFerkengerd"
   ]
 }

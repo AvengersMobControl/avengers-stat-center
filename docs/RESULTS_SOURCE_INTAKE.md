@@ -10,6 +10,10 @@ and checks whether a guarded publication run reached the live website.
 
 Friday scanning and ChatGPT publication begin at **02:15 Central**, retaining the **07:30 final live-site verification**. On November 27 there will be **no Space Race**. Four AVENGERS numbered Flash sets and Friday **Big Pig** are required; do not scan/await Space or mark it missing. Process all final screenshots including lobbies/supplements and delayed AV-2 independently; send identity/roster exceptions before no-shows. Main goal is to PUBLISH verified eligible rows to the live site, not merely collect screenshots. Other Friday dates retain the ordinary Space/Piggy fallback. These directives supersede prior 02:00 start and Space-first instructions for the named Friday.
 
+## Machine-read rows (2026-11-30, shadow mode)
+
+When `AVENGERS_VISION_PARSE=on`, each tick also reads up to two already-proved originals with a vision model and stores the rows in the private `source_parses` table (see `server/result-vision.cjs`). It re-verifies the original SHA-256 first, skips Kraken, and is advisory only: nothing is published from it. `scripts/compare-vision-to-ledger.cjs` checks those rows against the live site. See the 2026-11-30 decision-log entry.
+
 ## Collection windows (America/Chicago; DST-aware)
 
 | Window | Priority, lookbacks and fallback |

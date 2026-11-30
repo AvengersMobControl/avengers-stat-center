@@ -12,7 +12,22 @@ const config=require('../../discord-ingest-config.json');
 const {scanChannel,safeError}=require('../../server/result-source-intake.cjs');
 const {makeStore}=require('../../server/result-source-store.cjs');
 const {activeWindow,channelCutoff,scopedKey,chooseNext,publicationCoverage}=require('../../server/result-intake-window.cjs');
+const {parsePending}=require('../../server/result-vision.cjs');
 const KEYS=Object.keys(config.channels);
+// Advisory machine-read of verified originals into private source_parses
+// (leader 2026-11-30). Off unless AVENGERS_VISION_PARSE=on. Never fails a tick,
+// never writes the public ledger, never sends Discord messages.
+async function vision(sql,req,{max,budgetMs}){
+  if(process.env.AVENGERS_VISION_PARSE!=='on')return {status:'off'};
+  try{
+    return await parsePending({query:(q,p)=>sql.query(q,p),token:process.env.DISCORD_BOT_TOKEN,
+      oidc:req.headers['x-vercel-oidc-token'],max,budgetMs});
+  }catch(err){
+    const errorCode=safeError(err);
+    console.error('[source-intake] '+JSON.stringify({status:'vision-parse-failed',errorCode}));
+    return {status:'failed',errorCode};
+  }
+}
 const PAGES='https://avengersmobcontrol.github.io/avengers-stat-center/';
 function authorized(actual,secret){
   if(!secret||typeof actual!=='string'||!actual.startsWith('Bearer '))return false;
@@ -68,9 +83,13 @@ async function handler(req,res){
       return respond(res,report.status==='busy'?202:200,report);
     }
     const existing=await store.websitePublished(window.id);
-    if(existing)return respond(res,200,{status:'stopped-after-website-publication',
-      window:window.id,publicCommit:existing.sourceSha,releaseVersion:existing.releaseVersion,
-      discordRequests:0,publication:'verified'});
+    if(existing){
+      // Scanning has stopped; only finish reading already-proved originals.
+      const parse=await vision(sql,req,{max:3,budgetMs:40000});
+      return respond(res,200,{status:'stopped-after-website-publication',
+        window:window.id,publicCommit:existing.sourceSha,releaseVersion:existing.releaseVersion,
+        channelScans:0,publication:'verified',parse});
+    }
     // Full previous-window publication checkpoint is used for delayed AV-2
     // posts. Recovered source attachments are SHA-deduplicated against history.
     const prior=await store.previousWebsitePublication();
@@ -124,7 +143,8 @@ async function handler(req,res){
         flashChannelsAwaitingPublication:coverage?.flashes?.filter(f=>!f.confirmed).map(f=>f.channel)||[],
         primaryAwaitingPublication:!coverage?.mainKind,
         av2Incomplete:coverage?.av2?.partial??null
-      },minutesRemaining:window.minutesLeft};
+      },minutesRemaining:window.minutesLeft,
+      parse:await vision(sql,req,{max:2,budgetMs:25000})};
     // This is the actionable failure signal for end-of-window ChatGPT
     // publication watchdogs; it does not claim to notify the user itself.
     if(window.minutesLeft<=5&&!verified){

@@ -1,3 +1,12 @@
+## 2026-11-30 — Machine-read screenshots in the collector (shadow week first)
+
+Leader: the ChatGPT import keeps stalling without manual help, so the Friday/Sunday posting jobs miss results. Approved plan: the Vercel collector reads each verified original screenshot itself, and Claude's existing posting runs apply the import, so Claude views images only when something is flagged.
+
+- New private table `avengers_results_private.source_parses` (migration `012_result_vision_parses.sql`). After the collector proves an original's bytes, `server/result-vision.cjs` re-downloads it, re-checks the SHA-256 against the stored proof, sends it to a vision model through the Vercel AI Gateway (`AVENGERS_VISION_MODEL`, default `anthropic/claude-sonnet-5.5`), and stores the rows it reads. Off unless `AVENGERS_VISION_PARSE=on`. Kraken is never parsed (manual-only). Up to 2 images per in-window tick, 3 per tick once a window is already published; failures retry up to 3 times and never fail a collector tick.
+- A parse is **advisory**: it is not an accepted result, approves nothing, never writes the public ledger, and never sends Discord messages. All existing gates (final-claim classification, identity rules, AV-2 pool rules, one-line Flash exclusion, dry-run/digest apply, Pages verification) still apply.
+- **Shadow week (Dec 4 and Dec 6 windows):** ChatGPT still imports. Claude's posting runs export the parses and run `node scripts/compare-vision-to-ledger.cjs parses.json --since=<date>`, which compares machine-read rows with what ChatGPT published for the same image SHAs, and report the match rate to the leader. Nothing is applied from parses during the shadow week.
+- After one clean week the leader retires the ChatGPT import tasks, and a follow-up PR lets the Claude posting runs build the review from parses and apply it (flagged rows only get a visual check).
+
 ## 2026-11-27 — Leader-confirmed 50/50 in-game current roster
 
 - Leader provided screenshots of 50 AVENGERS members. Correct current assignments only: AV-Chuck -> AV-2; AV-SiFra and AV-WolfLegend -> AVENGERS; AV-FARTING-ALBERT is a new AVENGERS member. Earlier leader-confirmed IrmaFerkengerd is the same existing account now displayed as AV.Elgatogordo, preserving its past results.

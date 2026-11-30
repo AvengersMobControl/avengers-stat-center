@@ -305,6 +305,19 @@
         "snapshot": "data/ratings-history/ratings-2026-11-29.json",
         "snapshotSha256": "fdf73fd249d32035a08bbcbc4cd5449b9003bd850346091f7a3f79242a9c3724"
       }
+    },
+    "flash|flash|2026-11-24-A-corrected|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-11-24-A-corrected",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_November_24_2026_Corrected.png",
+      "sha256": "25aae2689684049c8a23a04e249eafdf3f5f6b10ad8b4b360582df0833b52973",
+      "size": 1373970,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Piggy Flashes — November 24–25 (updated with pots)** <:AV_Piggy:1557571539392663593>\n\nOur earlier Flash poster went out with the pot boxes blank — here's the full version with every pot, share and rank filled in!\n\n💰 **The Pots**\n• PF1 — **3.36M** Stars · AVENGERS share **72.6%** · #1 PF1 pot ever (1 of 44)\n• PF2 — **4.18M** Stars · AVENGERS share **95.1%** · #2 of 189 across all PFs\n• PF3 — **3.11M** Stars · AVENGERS share **87.6%** · #1 PF3 pot ever (1 of 46)\n• PF4 — **3.31M** Stars · AVENGERS share **87.8%** · #1 PF4 pot ever (1 of 43)\n\n<:AV_Crown:1557571339500392568> Three of the four Flashes set all-time pot records for their slot, and PF2's 4.18M is the second-biggest Flash pot on the site. 42 racers, **175,601 lines** and **12,228,042 Stars** earned!\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes November 24 2026 results"
     }
   }
 }

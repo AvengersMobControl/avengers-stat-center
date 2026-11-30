@@ -91,3 +91,13 @@ test('AV-2 rows do not contaminate calculated AVENGERS scores, pot rake, rank or
  assert.equal(after.days.length,before.days.length);
  assert.equal(after.pots.reduce((a,b)=>a+b.awardedStars,0),before.pots.reduce((a,b)=>a+b.awardedStars,0));
 });
+
+test('main lobby case cannot suppress estimated pot awards and solo results are excluded from verified headers',()=>{
+ const event={id:'new',date:'2026-11-24',setId:'2026-11-24-A',flash:1,clan:'AVENGERS',potStars:3000000,
+   entries:[{name:'A',clan:'AVENGERS',rank:1,lobby:'MAIN',lines:1000,stars:300000,share:0.1},
+            {name:'B',clan:'AVENGERS',rank:2,lobby:'Main',lines:900,stars:270000,share:0.09},
+            {name:'C',clan:'AVENGERS',rank:1,lobby:'L2',lines:800,stars:10000,share:0.1}]};
+ for(const meta of [{estimatedPotStars:true},{potStarsSourceImageSha256:'a'.repeat(64),estimatedPotStars:false}]){
+   const p=analyze([{...event,...meta}]).pots[0];assert.equal(p.awardedStars,570000);assert.equal(p.awardedCount,2);
+ }
+});

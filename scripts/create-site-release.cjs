@@ -47,12 +47,25 @@ function rehomeVerifiedAv2FlashRows(ledger){
   }
 }
 
+// Rounded main-lobby Star pot headers transcribed from already reviewed original finals.
+// A header is eligible only while the event retains its exact original image proof.
+const reviewedFlashPotHeaders=require('../data/reviewed-flash-pot-headers.json');
+const isMainFlashLobby=row=>String(row.metadata?.lobby||'').trim().toLowerCase()==='main';
 function fillFlashPotEstimates(ledger){
   for(const event of ledger.events){
     const metadata=event.metadata;
     if(event.kind!=='flash'||event.status==='revoked'||metadata?.pool||metadata?.potStars!=null||
       ![1,2,3,4].includes(metadata?.flash))continue;
-    const candidates=event.rows.filter(row=>row.clan==='AVENGERS'&&row.metadata?.lobby==='main'&&
+    const header=reviewedFlashPotHeaders[event.id];
+    if(header&&event.sources.includes('reviewed-image-sha256:'+header.sourceImageSha256)&&
+       event.rows.some(row=>row.clan==='AVENGERS'&&isMainFlashLobby(row)&&
+         row.metadata?.sourceImageSha256===header.sourceImageSha256)){
+      event.metadata={...metadata,clan:'AVENGERS',potStars:header.potStars,
+        potStarsDisplay:header.potStarsDisplay,potStarsBasis:'Rounded Star pot displayed in original main-lobby final screenshot.',
+        potStarsSourceImageSha256:header.sourceImageSha256,estimatedPotStars:false};
+      continue;
+    }
+    const candidates=event.rows.filter(row=>row.clan==='AVENGERS'&&isMainFlashLobby(row)&&
       Number.isFinite(row.stars)&&row.stars>0&&Number.isFinite(row.metadata.share)&&
       row.metadata.share>0&&row.metadata.share<=1)
       .map(row=>({share:row.metadata.share,rank:row.metadata.rank,estimate:row.stars/row.metadata.share}));

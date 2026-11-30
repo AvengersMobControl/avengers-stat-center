@@ -55,16 +55,16 @@
   ],
   "functions": {
     "api/discord/result-intake.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     },
     "api/discord/result-intake-friday.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     },
     "api/discord/result-intake-sunday.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     },
     "api/discord/result-intake-monday.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     }
   }
 }

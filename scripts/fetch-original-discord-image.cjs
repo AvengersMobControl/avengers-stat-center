@@ -50,7 +50,7 @@ function verifyDiscordUrl(raw,{channelId,attachmentId,expectedContentType}){
   return u;
 }
 async function retrieveOriginal({url,channelId,attachmentId,expectedContentType,
-  fetchImpl=globalThis.fetch,timeoutMs=15000}){
+  fetchImpl=globalThis.fetch,timeoutMs=15000,returnBytes=false}){
   const parsed=verifyDiscordUrl(url,{channelId,attachmentId,expectedContentType});
   ensure(typeof fetchImpl==='function','HTTP fetch unavailable');
   ensure(Number.isInteger(timeoutMs)&&timeoutMs>=100&&timeoutMs<=120000,'Invalid timeout');
@@ -99,7 +99,8 @@ async function retrieveOriginal({url,channelId,attachmentId,expectedContentType,
     return {imageSha256:result.sha256,byteLength:result.byteLength,
       contentType:result.contentType,provenance:'authorized-original-discord-cdn-response',
       verifiedFinal:false,approved:false,
-      warning:'Byte integrity is verified for the fetched authorized CDN response; human final-claim and result review remain mandatory.'};
+      warning:'Byte integrity is verified for the fetched authorized CDN response; human final-claim and result review remain mandatory.',
+      ...(returnBytes?{bytes:Buffer.concat(buffers,size)}:{})};
   }finally{clearTimeout(timer);}
 }
 module.exports={verifyDiscordUrl,retrieveOriginal};

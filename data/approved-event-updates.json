@@ -42993,14 +42993,15 @@
             "player": "AV-Zolika.x.TheBoss",
             "clan": "AVENGERS",
             "score": 1059,
-            "sparks": null,
-            "stars": null,
+            "sparks": 1130000,
+            "stars": 11290000,
             "metadata": {
               "rank": 1,
               "share": 0.25,
               "lobby": "S9",
               "sourceDisplayName": "AV/S9/-Zoliika.#1",
-              "starsProvenance": "rounded-source-reward-unresolved"
+              "starsProvenance": "direct-visible-rounded-millions",
+              "sparksProvenance": "direct-visible-rounded-millions"
             }
           },
           {

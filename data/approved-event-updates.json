@@ -42584,20 +42584,6 @@
             }
           },
           {
-            "player": "AV-HarryBallsagna",
-            "clan": "AVENGERS",
-            "score": 420,
-            "sparks": 353165,
-            "stars": 3531650,
-            "metadata": {
-              "rank": 2,
-              "share": 0.2,
-              "lobby": "L3",
-              "sourceDisplayName": "AV-HarryBallsa...",
-              "starsProvenance": "derived-exact-sparks-x10"
-            }
-          },
-          {
             "player": "AV-HN",
             "clan": "AVENGERS",
             "score": 113.3,
@@ -42609,6 +42595,20 @@
               "lobby": "L3",
               "sourceDisplayName": "AV-HN",
               "starsProvenance": "direct-visible-integer-stars"
+            }
+          },
+          {
+            "player": "AV-HarryBallsagna",
+            "clan": "AVENGERS",
+            "score": 420,
+            "sparks": 353165,
+            "stars": 3531650,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "L3",
+              "sourceDisplayName": "AV-HarryBallsa...",
+              "starsProvenance": "derived-exact-sparks-x10"
             }
           },
           {
@@ -42654,20 +42654,6 @@
             }
           },
           {
-            "player": "AV-istanbuL",
-            "clan": "AVENGERS",
-            "score": 211.4,
-            "sparks": 82516,
-            "stars": 824175,
-            "metadata": {
-              "rank": 1,
-              "share": 0.25,
-              "lobby": "L4",
-              "sourceDisplayName": "AV-istanbuL",
-              "starsProvenance": "direct-visible-integer-stars"
-            }
-          },
-          {
             "player": "AV-J1M",
             "clan": "AVENGERS",
             "score": 114.6,
@@ -42693,20 +42679,6 @@
               "lobby": "L2",
               "sourceDisplayName": "AV-JAMO",
               "starsProvenance": "derived-exact-sparks-x10"
-            }
-          },
-          {
-            "player": "AV-KitKat",
-            "clan": "AVENGERS",
-            "score": 85.9,
-            "sparks": 36355,
-            "stars": 363247,
-            "metadata": {
-              "rank": 7,
-              "share": 0.04,
-              "lobby": "L6",
-              "sourceDisplayName": "AV-KitKat",
-              "starsProvenance": "direct-visible-integer-stars"
             }
           },
           {
@@ -42738,6 +42710,20 @@
             }
           },
           {
+            "player": "AV-KitKat",
+            "clan": "AVENGERS",
+            "score": 85.9,
+            "sparks": 36355,
+            "stars": 363247,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "L6",
+              "sourceDisplayName": "AV-KitKat",
+              "starsProvenance": "direct-visible-integer-stars"
+            }
+          },
+          {
             "player": "AV-Lin",
             "clan": "AVENGERS",
             "score": 493.5,
@@ -42748,6 +42734,20 @@
               "share": 0.01,
               "lobby": "S9",
               "sourceDisplayName": "AV/S9/LIN",
+              "starsProvenance": "direct-visible-integer-stars"
+            }
+          },
+          {
+            "player": "AV-Manballs!",
+            "clan": "AVENGERS",
+            "score": 139.7,
+            "sparks": 66013,
+            "stars": 659340,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "L4",
+              "sourceDisplayName": "AV-Manballs!",
               "starsProvenance": "direct-visible-integer-stars"
             }
           },
@@ -42892,6 +42892,20 @@
             }
           },
           {
+            "player": "AV-SMILINGBANDIT",
+            "clan": "AVENGERS",
+            "score": 105,
+            "sparks": 20126,
+            "stars": 200854,
+            "metadata": {
+              "rank": 1,
+              "share": 0.258,
+              "lobby": "L7",
+              "sourceDisplayName": "AV-SMiLiNgBaN...",
+              "starsProvenance": "direct-visible-integer-stars"
+            }
+          },
+          {
             "player": "AV-ShielDBreaker",
             "clan": "AVENGERS",
             "score": 197.6,
@@ -42916,20 +42930,6 @@
               "share": 0.1,
               "lobby": "L6",
               "sourceDisplayName": "AV-SiFra",
-              "starsProvenance": "direct-visible-integer-stars"
-            }
-          },
-          {
-            "player": "AV-SMILINGBANDIT",
-            "clan": "AVENGERS",
-            "score": 105,
-            "sparks": 20126,
-            "stars": 200854,
-            "metadata": {
-              "rank": 1,
-              "share": 0.258,
-              "lobby": "L7",
-              "sourceDisplayName": "AV-SMiLiNgBaN...",
               "starsProvenance": "direct-visible-integer-stars"
             }
           },
@@ -43004,17 +43004,17 @@
             }
           },
           {
-            "player": "AV.atarIX",
+            "player": "AV-istanbuL",
             "clan": "AVENGERS",
-            "score": 151.6,
-            "sparks": 109065,
-            "stars": 1090650,
+            "score": 211.4,
+            "sparks": 82516,
+            "stars": 824175,
             "metadata": {
-              "rank": 4,
-              "share": 0.12,
-              "lobby": "L6",
-              "sourceDisplayName": "AV.atarIX",
-              "starsProvenance": "derived-exact-sparks-x10"
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "L4",
+              "sourceDisplayName": "AV-istanbuL",
+              "starsProvenance": "direct-visible-integer-stars"
             }
           },
           {
@@ -43042,6 +43042,20 @@
               "share": 0.04,
               "lobby": "S9",
               "sourceDisplayName": "AV/S9/Saberkong",
+              "starsProvenance": "derived-exact-sparks-x10"
+            }
+          },
+          {
+            "player": "AV.atarIX",
+            "clan": "AVENGERS",
+            "score": 151.6,
+            "sparks": 109065,
+            "stars": 1090650,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "L6",
+              "sourceDisplayName": "AV.atarIX",
               "starsProvenance": "derived-exact-sparks-x10"
             }
           },

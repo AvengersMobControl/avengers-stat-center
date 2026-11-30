@@ -29,8 +29,10 @@ function analyze(events,options={}){
   }
   const pots=source.filter(e=>integer(e.potStars)!==null&&Number(e.potStars)>0&&e.clan==='AVENGERS').map(e=>{
     const pot=Number(e.potStars);
-    const awards=rows.filter(r=>r.eventId===e.id&&(!e.estimatedPotStars||
-      (r.lobby==='main'&&r.stars>0&&r.share>0&&Math.abs(r.stars/r.share/pot-1)<=0.03)));
+    const mainLobby=r=>r.lobby.trim().toLowerCase()==='main';
+    const awards=rows.filter(r=>r.eventId===e.id&&(
+      e.potStarsSourceImageSha256?mainLobby(r):
+      (!e.estimatedPotStars||(mainLobby(r)&&r.stars>0&&r.share>0&&Math.abs(r.stars/r.share/pot-1)<=0.03))));
     const stars=awards.reduce((n,r)=>n+(r.stars||0),0);
     return {eventId:String(e.id),setId:e.setId,date:String(e.date),flash:e.flash,
       lobby:e.estimatedPotStars?'AVENGERS main (reward ÷ share)':'AVENGERS main (source header)',potStars:pot,potStarsDisplay:String(e.potStarsDisplay||''),

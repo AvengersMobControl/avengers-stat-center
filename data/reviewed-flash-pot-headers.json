@@ -1,0 +1,22 @@
+{
+  "flash|2026-11-24|1": {
+    "potStars": 3360000,
+    "potStarsDisplay": "3.36M",
+    "sourceImageSha256": "b5313450d826a87404da4c306f84d62e1acf74d0093fb802337b1906a8d0e68c"
+  },
+  "flash|2026-11-24|2": {
+    "potStars": 4180000,
+    "potStarsDisplay": "4.18M",
+    "sourceImageSha256": "999167d8eeb21cbbef514d40a9dd5e5ecf0f6291d13b708cb61bfee043c69001"
+  },
+  "flash|2026-11-24|3": {
+    "potStars": 3110000,
+    "potStarsDisplay": "3.11M",
+    "sourceImageSha256": "206cbedc370a3c2677d115150855d6db433e5d8e8b3aea34f19c0f78905eb696"
+  },
+  "flash|2026-11-25|4": {
+    "potStars": 3310000,
+    "potStarsDisplay": "3.31M",
+    "sourceImageSha256": "35c005c0b6f4705944c4beef344a194888acbe90a88c9a20917f169704929439"
+  }
+}

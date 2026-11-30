@@ -1044,3 +1044,40 @@ test('November 24 Flash set and AV-2 weekly pool preserve reviewed final results
     else {assert.equal(e.metadata.setId,'2026-11-24-A');assert(e.rows.every(r=>r.clan==='AVENGERS'));}
   }
 });
+
+
+test('November 24 Flash pots use four original main-lobby headers, not solo or AV-2 pools',()=>{
+  const history=require('../piggy-flash-history.js');
+  const headers=require('../data/reviewed-flash-pot-headers.json');
+  const expected=[3360000,4180000,3110000,3310000];
+  const numbered=BASE.globals.AVENGERS_PIGGY_FLASH_DATA.events.filter(e=>e.setId==='2026-11-24-A').sort((a,b)=>a.flash-b.flash);
+  assert.deepEqual(numbered.map(e=>e.potStars),expected);
+  assert.deepEqual(numbered.map(e=>e.potStarsDisplay),['3.36M','4.18M','3.11M','3.31M']);
+  const pots=history.analyze(numbered).pots;
+  assert.equal(pots.length,4);
+  for(const e of numbered){
+    const ledgerEvent=BASE.ledger.events.find(x=>x.id==='flash|'+e.id);
+    assert(ledgerEvent);
+    assert.equal(ledgerEvent.metadata.potStars,expected[e.flash-1]);
+    assert.equal(e.estimatedPotStars,false);
+    assert.equal(e.potStarsSourceImageSha256,headers[ledgerEvent.id].sourceImageSha256);
+    assert(ledgerEvent.sources.includes('reviewed-image-sha256:'+e.potStarsSourceImageSha256));
+    const main=ledgerEvent.rows.filter(r=>r.clan==='AVENGERS'&&String(r.metadata?.lobby).toLowerCase()==='main');
+    const pot=pots.find(p=>p.flash===e.flash);
+    assert.equal(pot.awardedStars,main.reduce((a,r)=>a+r.stars,0));
+    assert.equal(pot.awardedCount,main.length);
+  }
+  assert.equal(BASE.ledger.events.find(e=>e.id==='flash|2026-11-27|av2pool').metadata.potStars,undefined);
+});
+test('new uppercase main-lobby imports estimate missing pots even without a transcribed header',()=>{
+  const updates=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/approved-event-updates.json'),'utf8')).updates;
+  const event={id:'flash|2026-12-01|1',kind:'flash',date:'2026-12-01',status:'partial',unit:'lines',
+    metadata:{flash:1,setId:'2026-12-01-A'},sources:['test-only-proof'],
+    rows:[{player:'AV-INTEN',clan:'AVENGERS',score:5000,stars:300000,sparks:30000,metadata:{rank:1,lobby:'MAIN',share:0.1}},
+          {player:'AV-KKD',clan:'AVENGERS',score:4000,stars:270000,sparks:27000,metadata:{rank:2,lobby:'Main',share:0.09}},
+          {player:'AV-HarryBallsagna',clan:'AVENGERS',score:1000,stars:10000,sparks:1000,metadata:{rank:1,lobby:'L2',share:0.1}}]};
+  const release=createRelease({updates:updates.concat({approved:true,expectedRevision:0,event})});
+  const e=release.ledger.events.find(e=>e.id===event.id);
+  assert.equal(e.metadata.potStars,3000000);
+  assert.equal(e.metadata.estimatedPotStars,true);
+});

@@ -1,9 +1,3 @@
-## 2026-11-27 — Leader-confirmed 50/50 in-game current roster
-
-- Leader provided screenshots of 50 AVENGERS members. Correct current assignments only: AV-Chuck -> AV-2; AV-SiFra and AV-WolfLegend -> AVENGERS; AV-FARTING-ALBERT is a new AVENGERS member. Earlier leader-confirmed IrmaFerkengerd is the same existing account now displayed as AV.Elgatogordo, preserving its past results.
-- Apply these corrections after protected roster-editor revisions 1–24 without consuming a new private editor revision; later owner-entered changes take precedence. Preserve all historical event-time clans, source evidence and rewards. Projected roster: 50 Active, 46 AV-2. No fictional performance rows for Farting Albert.
-- Scheduler reasoning effort is not controllable using the available automation update controls: do not claim that High/Think has been forced. Website source capture is not proof of publication; require independently verified Pages commit, release and player-row audit.
-
 ## 2026-11-30 — Machine-read screenshots in the collector (shadow week first)
 
 Leader: the ChatGPT import keeps stalling without manual help, so the Friday/Sunday posting jobs miss results. Approved plan: the Vercel collector reads each verified original screenshot itself, and Claude's existing posting runs apply the import, so Claude views images only when something is flagged.
@@ -12,6 +6,12 @@ Leader: the ChatGPT import keeps stalling without manual help, so the Friday/Sun
 - A parse is **advisory**: it is not an accepted result, approves nothing, never writes the public ledger, and never sends Discord messages. All existing gates (final-claim classification, identity rules, AV-2 pool rules, one-line Flash exclusion, dry-run/digest apply, Pages verification) still apply.
 - **Shadow week (Dec 4 and Dec 6 windows):** ChatGPT still imports. Claude's posting runs export the parses and run `node scripts/compare-vision-to-ledger.cjs parses.json --since=<date>`, which compares machine-read rows with what ChatGPT published for the same image SHAs, and report the match rate to the leader. Nothing is applied from parses during the shadow week.
 - After one clean week the leader retires the ChatGPT import tasks, and a follow-up PR lets the Claude posting runs build the review from parses and apply it (flagged rows only get a visual check).
+
+## 2026-11-27 — Leader-confirmed 50/50 in-game current roster
+
+- Leader provided screenshots of 50 AVENGERS members. Correct current assignments only: AV-Chuck -> AV-2; AV-SiFra and AV-WolfLegend -> AVENGERS; AV-FARTING-ALBERT is a new AVENGERS member. Earlier leader-confirmed IrmaFerkengerd is the same existing account now displayed as AV.Elgatogordo, preserving its past results.
+- Apply these corrections after protected roster-editor revisions 1–24 without consuming a new private editor revision; later owner-entered changes take precedence. Preserve all historical event-time clans, source evidence and rewards. Projected roster: 50 Active, 46 AV-2. No fictional performance rows for Farting Albert.
+- Scheduler reasoning effort is not controllable using the available automation update controls: do not claim that High/Think has been forced. Website source capture is not proof of publication; require independently verified Pages commit, release and player-row audit.
 
 ## 2026-11-26 — Friday Nov 27 publication exception and 02:15 collection start
 

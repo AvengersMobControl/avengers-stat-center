@@ -671,7 +671,7 @@ test('Nov 6 Space original screenshot tail, Zolika and AV-2 identity reconciliat
   assert.equal(r['AV-JAMO'].status,'Active');
   assert.equal(r['AV-Oakcliff'].status,'AV2');
   assert.equal(e.rows.find(x=>x.player==='AV-Oakcliff')?.clan,'AVENGERS','Oakcliff original event-time clan retained');
-  assert.equal(BASE.projection.people.find(p=>p.name==='AV-Zolika.x.TheBoss').kinds.space.pb,1030.7,'Existing Space PB remains higher');
+  assert.equal(BASE.projection.people.find(p=>p.name==='AV-Zolika.x.TheBoss').kinds.space.pb,1059,'November 29 record supersedes historical PB');
   for(const [name,rank,score,sparks] of [
     ['AV.ziyad',2,241,268520],
     ['AV.atarIX',5,181.4,134260]
@@ -793,7 +793,7 @@ test('November 13 Space lobby 5 rank 2 AV-Zoliika is recorded once under histori
   assert.equal(p[0].status,'Active');
   assert(p[0].history.some(h=>h.date<'2026-11-13'),'historical results retained');
   assert.equal(p[0].history.filter(h=>h.date==='2026-11-13'&&h.kind==='space').length,1);
-  assert.equal(p[0].kinds.space.pb,1030.7,'pre-existing record remains the PB');
+  assert.equal(p[0].kinds.space.pb,1059,'November 29 record supersedes historical PB');
 });
 
 test('November 15 Big Pig final screenshots preserve source completeness, canonical identities and one-line rules',()=>{
@@ -1006,7 +1006,7 @@ test('November 27 authoritative in-game roster corrections retain historical rec
     assert.equal(matches.length,1,'exactly one profile '+name);
     assert.equal(matches[0].status,status,name+' current assignment');
   }
-  assert.equal(actual.projection.people.filter(p=>p.status==='Active').length,49);
+  assert.equal(actual.projection.people.filter(p=>p.status==='Active').length,50);
   assert.equal(actual.projection.people.filter(p=>p.status==='AV2').length,46);
   assert(!actual.projection.people.some(p=>p.name==='IrmaFerkengerd'),'old Irma alias does not split historical profile');
   assert.equal(actual.projection.people.find(p=>p.name==='AV.Elgatogordo').history.filter(h=>h.date<'2026-11-23').length,2,'pre-November 23 Irma events retained');
@@ -1014,7 +1014,7 @@ test('November 27 authoritative in-game roster corrections retain historical rec
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['AV-RobCorps'],'AV-Robcorp');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['IrmaFerkengerd'],'AV.Elgatogordo');
   const approved=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/roster-changes.json'),'utf8'));
-  assert.equal(approved.revision,24,'private roster editor revision remains unchanged');
+  assert.equal(approved.revision,25,'leader-approved Manballs addition advances revision');
   const next={revision:approved.revision+1,changes:[...approved.changes,{kind:'status',name:'AV-WolfLegend',status:'AV2'}]};
   const projected=createRelease({rosterChanges:next});
   assert.equal(projected.projection.people.find(p=>p.name==='AV-WolfLegend').status,'AV2','a future signed-in owner edit can supersede the correction');

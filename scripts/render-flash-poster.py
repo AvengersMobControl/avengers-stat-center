@@ -31,6 +31,12 @@ PF_CHARS = {1: 'AV_GCIron.png', 2: 'AV_SirionGamora.png', 3: 'AV_ExplodonSpider.
 def lines(v): return fmt(v)
 def klines(v): return f'{v/1000:g}K'
 def rk(n, of): return f'{n} / {fmt(of)}'
+def is_main_lobby(lobby):
+    # metadata.lobby for the main lobby has appeared as None, 'main' (historical),
+    # and 'MAIN' (first seen with the 2026-11-24/25 import) — compare case-insensitively
+    # so a label-casing change doesn't blank out the main-lobby winner (seen first on
+    # flash|2026-11-24|1..3 / flash|2026-11-25|4).
+    return lobby is None or str(lobby).strip().lower() == 'main'
 
 
 def set_label(dates):
@@ -134,8 +140,8 @@ def build_model(R, clan, set_id=None):
     for e in cur:
         md = e['metadata']; p = md.get('potStars')
         cr = [r for r in e['rows'] if r['clan'] == clan and r.get('score') is not None]
-        main = [r for r in cr if (r.get('metadata') or {}).get('lobby') in (None, 'main')]
-        sec = [r for r in cr if (r.get('metadata') or {}).get('lobby') not in (None, 'main')]
+        main = [r for r in cr if is_main_lobby((r.get('metadata') or {}).get('lobby'))]
+        sec = [r for r in cr if not is_main_lobby((r.get('metadata') or {}).get('lobby'))]
         top = min(main, key=lambda r: r['metadata'].get('rank') or 99) if main else None
         stop = min(sec, key=lambda r: r['metadata'].get('rank') or 99) if sec else None
         def prk(pool): return (1 + sum(1 for q in pool if q[0] > p), len(pool)) if p else None
@@ -350,7 +356,7 @@ def render(m, out):
             (1250, 'FINISH', 'ra'), (1515, 'ALL-TIME RANK', 'ra'), (W - M - 36, 'ARENA-ERA RANK', 'ra')]
     data = [[s['name'], (640, f'PF{s["pf"]}', PF_COLORS.get(s['pf'], 'fg')), (845, lines(s['score']), 'fg'),
              (1060, fmt(s['stars']) if s['stars'] is not None else '—', 'gold'),
-             (1250, (ordinal(s['place']) if s['place'] else '—') + (' (2nd lobby)' if s['lobby'] not in (None, 'main') else ''), 'mut'),
+             (1250, (ordinal(s['place']) if s['place'] else '—') + ('' if is_main_lobby(s['lobby']) else ' (2nd lobby)'), 'mut'),
              (1515, rk(s['allR'], m['everyOneN']), 'fg'), (W - M - 36, rk(s['arR'], m['arenaOneN']), 'cyan')] for s in m['singles']]
     y = table(y, 'TOP 10  /  SINGLE-FLASH LINES', f'ALL TIME (ARENA ERA) RANK AMONG {fmt(m["everyOneN"])} ({fmt(m["arenaOneN"])}) FLASH RESULTS', cols, data, 'mag')
 

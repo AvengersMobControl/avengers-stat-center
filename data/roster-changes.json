@@ -1,5 +1,5 @@
 {
-  "revision": 24,
+  "revision": 25,
   "changes": [
     {
       "kind": "add",
@@ -119,6 +119,11 @@
     {
       "kind": "status",
       "name": "IrmaFerkengerd",
+      "status": "Active"
+    },
+    {
+      "kind": "add",
+      "name": "AV-Manballs!",
       "status": "Active"
     }
   ]

@@ -44081,6 +44081,1412 @@
         "id": "leader-standing-website-publication-2026-10-22",
         "date": "2026-10-22"
       }
+    },
+    {
+      "approved": true,
+      "expectedRevision": 1,
+      "event": {
+        "id": "flash|2026-11-30|2",
+        "kind": "flash",
+        "date": "2026-11-30",
+        "status": "partial",
+        "unit": "lines",
+        "metadata": {
+          "flash": 2,
+          "complete": false,
+          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown.",
+          "setId": "2026-11-30-A"
+        },
+        "sources": [
+          "reviewed-image-sha256:6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f",
+          "reviewed-image-sha256:9917afe06bd0b00921f2d36020aecb4336571e58cdd4906f2ade17d05f2ce7d5",
+          "reviewed-image-sha256:9ef03ea141603ddd4d00681ec840b357965745d26d6639736f730a046e37226d"
+        ],
+        "rows": [
+          {
+            "player": "AV-7-STAR",
+            "clan": "AVENGERS",
+            "score": 392,
+            "sparks": 2425,
+            "stars": 24249,
+            "metadata": {
+              "rank": 4,
+              "share": 0.05,
+              "lobby": "B",
+              "sourceImageSha256": "9917afe06bd0b00921f2d36020aecb4336571e58cdd4906f2ade17d05f2ce7d5"
+            }
+          },
+          {
+            "player": "AV-8!l...Bil",
+            "clan": "AVENGERS",
+            "score": 997,
+            "sparks": 7078,
+            "stars": 70776,
+            "metadata": {
+              "rank": 12,
+              "share": 0.027999999999999997,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Abu//npjp",
+            "clan": "AVENGERS",
+            "score": 131,
+            "sparks": 4803,
+            "stars": 48027,
+            "metadata": {
+              "rank": 21,
+              "share": 0.019,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Addicted",
+            "clan": "AVENGERS",
+            "score": 392,
+            "sparks": 5561,
+            "stars": 55610,
+            "metadata": {
+              "rank": 18,
+              "share": 0.022000000000000002,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-BigPapi",
+            "clan": "AVENGERS",
+            "score": 1263,
+            "sparks": 2578,
+            "stars": 25776,
+            "metadata": {
+              "rank": 1,
+              "share": 0.1,
+              "lobby": "C",
+              "sourceImageSha256": "9ef03ea141603ddd4d00681ec840b357965745d26d6639736f730a046e37226d"
+            }
+          },
+          {
+            "player": "AV-CHEN1972",
+            "clan": "AVENGERS",
+            "score": 2011,
+            "sparks": 10869,
+            "stars": 108692,
+            "metadata": {
+              "rank": 7,
+              "share": 0.043,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Dreadrixter-UA",
+            "clan": "AVENGERS",
+            "score": 1806,
+            "sparks": 9353,
+            "stars": 93526,
+            "metadata": {
+              "rank": 8,
+              "share": 0.037000000000000005,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Dubai",
+            "clan": "AVENGERS",
+            "score": 1183,
+            "sparks": 4365,
+            "stars": 43649,
+            "metadata": {
+              "rank": 2,
+              "share": 0.09,
+              "lobby": "B",
+              "sourceImageSha256": "9917afe06bd0b00921f2d36020aecb4336571e58cdd4906f2ade17d05f2ce7d5"
+            }
+          },
+          {
+            "player": "AV-HarryBallsagna",
+            "clan": "AVENGERS",
+            "score": 3170,
+            "sparks": 22750,
+            "stars": 227495,
+            "metadata": {
+              "rank": 2,
+              "share": 0.09,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-I.S.O",
+            "clan": "AVENGERS",
+            "score": 1044,
+            "sparks": 7330,
+            "stars": 73304,
+            "metadata": {
+              "rank": 11,
+              "share": 0.028999999999999998,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-INTEN",
+            "clan": "AVENGERS",
+            "score": 4282,
+            "sparks": 25278,
+            "stars": 252773,
+            "metadata": {
+              "rank": 1,
+              "share": 0.10099999999999999,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-istanbuL",
+            "clan": "AVENGERS",
+            "score": 2180,
+            "sparks": 11122,
+            "stars": 111220,
+            "metadata": {
+              "rank": 6,
+              "share": 0.044000000000000004,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-McNasty",
+            "clan": "AVENGERS",
+            "score": 1241,
+            "sparks": 8847,
+            "stars": 88470,
+            "metadata": {
+              "rank": 9,
+              "share": 0.035,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Mendoria",
+            "clan": "AVENGERS",
+            "score": 950,
+            "sparks": 6572,
+            "stars": 65721,
+            "metadata": {
+              "rank": 14,
+              "share": 0.026000000000000002,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Mr.Mar.Berry",
+            "clan": "AVENGERS",
+            "score": 355,
+            "sparks": 2183,
+            "stars": 21824,
+            "metadata": {
+              "rank": 5,
+              "share": 0.045,
+              "lobby": "B",
+              "sourceImageSha256": "9917afe06bd0b00921f2d36020aecb4336571e58cdd4906f2ade17d05f2ce7d5"
+            }
+          },
+          {
+            "player": "AV-ShielDBreaker",
+            "clan": "AVENGERS",
+            "score": 995,
+            "sparks": 6825,
+            "stars": 68249,
+            "metadata": {
+              "rank": 13,
+              "share": 0.027000000000000003,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-SMILINGBANDIT",
+            "clan": "AVENGERS",
+            "score": 1087,
+            "sparks": 7583,
+            "stars": 75832,
+            "metadata": {
+              "rank": 10,
+              "share": 0.03,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Squishy",
+            "clan": "AVENGERS",
+            "score": 718,
+            "sparks": 6319,
+            "stars": 63193,
+            "metadata": {
+              "rank": 15,
+              "share": 0.025,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-UANGELES",
+            "clan": "AVENGERS",
+            "score": 360,
+            "sparks": 5308,
+            "stars": 53082,
+            "metadata": {
+              "rank": 19,
+              "share": 0.021,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-V8",
+            "clan": "AVENGERS",
+            "score": 2818,
+            "sparks": 12639,
+            "stars": 126386,
+            "metadata": {
+              "rank": 4,
+              "share": 0.05,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV-Vadik-UA",
+            "clan": "AVENGERS",
+            "score": 2702,
+            "sparks": 11375,
+            "stars": 113748,
+            "metadata": {
+              "rank": 5,
+              "share": 0.045,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV.Elgatogordo",
+            "clan": "AVENGERS",
+            "score": 2546,
+            "sparks": 4850,
+            "stars": 48499,
+            "metadata": {
+              "rank": 1,
+              "share": 0.10099999999999999,
+              "lobby": "B",
+              "sourceImageSha256": "9917afe06bd0b00921f2d36020aecb4336571e58cdd4906f2ade17d05f2ce7d5"
+            }
+          },
+          {
+            "player": "AV.ziyad",
+            "clan": "AVENGERS",
+            "score": 3143,
+            "sparks": 20222,
+            "stars": 202218,
+            "metadata": {
+              "rank": 3,
+              "share": 0.08,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          },
+          {
+            "player": "AV<STAR-LORD>",
+            "clan": "AVENGERS",
+            "score": 541,
+            "sparks": 6067,
+            "stars": 60665,
+            "metadata": {
+              "rank": 16,
+              "share": 0.024,
+              "lobby": "main",
+              "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "kind": "standing-website-only",
+        "id": "leader-standing-website-publication-2026-10-22",
+        "date": "2026-10-22"
+      }
+    },
+    {
+      "approved": true,
+      "expectedRevision": 0,
+      "event": {
+        "id": "space|2026-12-04",
+        "kind": "space",
+        "date": "2026-12-04",
+        "status": "partial",
+        "unit": "billion-lightyears",
+        "metadata": {
+          "complete": false,
+          "coverageNote": "50 AVENGERS scores: 48 screenshot-backed, two leader-confirmed score-only; 14 AV-2 screenshot-backed. Unverified rewards and other AV-2 results remain unknown."
+        },
+        "sources": [
+          "reviewed-image-sha256:25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1",
+          "reviewed-image-sha256:baf7e990358b747f0f8e4b57a0021a1d59cdd866e7d73de6ad850982516709d8",
+          "reviewed-image-sha256:c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88",
+          "reviewed-image-sha256:05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332",
+          "reviewed-image-sha256:1f39cb694ee5a1b5e9a62728406f56b3042bcdec17bdc9ca6630017e76ff7b1f",
+          "reviewed-image-sha256:54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d",
+          "reviewed-image-sha256:5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235",
+          "reviewed-image-sha256:65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c",
+          "reviewed-image-sha256:7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686",
+          "reviewed-image-sha256:ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5",
+          "reviewed-image-sha256:b60906e157b520d438e196c92f31b6244f161ecbcb4b8d65f3a2f75e5b139a99",
+          "reviewed-image-sha256:bf3fc05be9535d2c8fe977a41ba6f1593c4952c06e31725a6d53acbe3d7cd6ac",
+          "leader-confirmed:2026-12-04:space-lobby-D-scores"
+        ],
+        "rows": [
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 13.8,
+            "sparks": 10337,
+            "stars": 103226,
+            "metadata": {
+              "rank": 8,
+              "share": 0.02,
+              "lobby": "G",
+              "sourceImageSha256": "baf7e990358b747f0f8e4b57a0021a1d59cdd866e7d73de6ad850982516709d8"
+            }
+          },
+          {
+            "player": "AV-Brisket",
+            "clan": "AV-2",
+            "score": 19.5,
+            "sparks": 16944,
+            "stars": 168862,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-Clueless",
+            "clan": "AV-2",
+            "score": 22.7,
+            "sparks": 25417,
+            "stars": 253292,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-EXCALIBUR",
+            "clan": "AV-2",
+            "score": 90,
+            "sparks": 93036,
+            "stars": 929035,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "G",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-J",
+            "clan": "AV-2",
+            "score": 55.7,
+            "sparks": 28241,
+            "stars": 281436,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-Lin",
+            "clan": "AV-2",
+            "score": 98.5,
+            "sparks": 35301,
+            "stars": 351795,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-no",
+            "clan": "AV-2",
+            "score": 9.5,
+            "sparks": 14120,
+            "stars": 140718,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-OlRose",
+            "clan": "AV-2",
+            "score": 116.7,
+            "sparks": 103374,
+            "stars": 1033740,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "G",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-Pablin",
+            "clan": "AV-2",
+            "score": 300.7,
+            "sparks": 129217,
+            "stars": 1292170,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "G",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-Rita",
+            "clan": "AV-2",
+            "score": 22.7,
+            "sparks": 20675,
+            "stars": 206452,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "G",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 81.6,
+            "sparks": 62024,
+            "stars": 619357,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "G",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-TigerMx",
+            "clan": "AV-2",
+            "score": 41,
+            "sparks": 41350,
+            "stars": 412904,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "G",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV-TRINITY",
+            "clan": "AV-2",
+            "score": 50.2,
+            "sparks": 51687,
+            "stars": 516130,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "G",
+              "sourceImageSha256": "c38b60b5f292ceef615f4eb1114b0df25ca914e76222987ec9bdcfbee8570e88"
+            }
+          },
+          {
+            "player": "AV#Rafa#Tun",
+            "clan": "AV-2",
+            "score": 2.2,
+            "sparks": 11296,
+            "stars": 112574,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "H",
+              "sourceImageSha256": "25348068ff3d548340965e2fc7f15651657e5bad02fc1edbb05df8d0194ef1d1"
+            }
+          },
+          {
+            "player": "AV-7-STAR",
+            "clan": "AVENGERS",
+            "score": 133.4,
+            "sparks": 80552,
+            "stars": 804914,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "A",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-8!l...Bil",
+            "clan": "AVENGERS",
+            "score": 300,
+            "sparks": 239925,
+            "stars": 2399250,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-Abu//npjp",
+            "clan": "AVENGERS",
+            "score": 190.3,
+            "sparks": 188615,
+            "stars": 1886150,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "C",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "bf3fc05be9535d2c8fe977a41ba6f1593c4952c06e31725a6d53acbe3d7cd6ac"
+            }
+          },
+          {
+            "player": "AV-Addicted",
+            "clan": "AVENGERS",
+            "score": 172.4,
+            "sparks": 113169,
+            "stars": 1131690,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "C",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-Adigarian",
+            "clan": "AVENGERS",
+            "score": 18.6,
+            "sparks": 11298,
+            "stars": 112907,
+            "metadata": {
+              "rank": 9,
+              "share": 0.01,
+              "lobby": "E",
+              "sourceImageSha256": "1f39cb694ee5a1b5e9a62728406f56b3042bcdec17bdc9ca6630017e76ff7b1f"
+            }
+          },
+          {
+            "player": "AV-AnotherRound",
+            "clan": "AVENGERS",
+            "score": 407.3,
+            "sparks": 225965,
+            "stars": 2259650,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "E",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-BigPapi",
+            "clan": "AVENGERS",
+            "score": 111,
+            "sparks": 90386,
+            "stars": 903254,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "E",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-CHEN1972",
+            "clan": "AVENGERS",
+            "score": 216.2,
+            "sparks": 39987,
+            "stars": 399724,
+            "metadata": {
+              "rank": 8,
+              "share": 0.02,
+              "lobby": "B",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-DaG",
+            "clan": "AVENGERS",
+            "score": 27.3,
+            "sparks": 22596,
+            "stars": 225814,
+            "metadata": {
+              "rank": 8,
+              "share": 0.02,
+              "lobby": "E",
+              "sourceImageSha256": "1f39cb694ee5a1b5e9a62728406f56b3042bcdec17bdc9ca6630017e76ff7b1f"
+            }
+          },
+          {
+            "player": "AV-Deviantdan",
+            "clan": "AVENGERS",
+            "score": 134,
+            "sparks": 106760,
+            "stars": 1067600,
+            "metadata": {
+              "rank": 2,
+              "share": 0.20199999999999999,
+              "lobby": "D",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Dreadrixter-UA",
+            "clan": "AVENGERS",
+            "score": 266.5,
+            "sparks": 159950,
+            "stars": 1599500,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-Dubai",
+            "clan": "AVENGERS",
+            "score": 199.3,
+            "sparks": 181242,
+            "stars": 1812420,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "A",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-HarryBallsagna",
+            "clan": "AVENGERS",
+            "score": 261.3,
+            "sparks": 251725,
+            "stars": 2517250,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "A",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-HN",
+            "clan": "AVENGERS",
+            "score": 76.7,
+            "sparks": 53380,
+            "stars": 533119,
+            "metadata": {
+              "rank": 5,
+              "share": 0.10099999999999999,
+              "lobby": "D",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Hoops",
+            "clan": "AVENGERS",
+            "score": 112,
+            "sparks": 40276,
+            "stars": 402457,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "A",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-I.S.O",
+            "clan": "AVENGERS",
+            "score": 262.6,
+            "sparks": 79975,
+            "stars": 799447,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "B",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-INTEN",
+            "clan": "AVENGERS",
+            "score": 216.8,
+            "sparks": 235768,
+            "stars": 2357680,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "C",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "bf3fc05be9535d2c8fe977a41ba6f1593c4952c06e31725a6d53acbe3d7cd6ac"
+            }
+          },
+          {
+            "player": "AV-istanbuL",
+            "clan": "AVENGERS",
+            "score": 278.4,
+            "sparks": 199937,
+            "stars": 1999370,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-J1M",
+            "clan": "AVENGERS",
+            "score": 65,
+            "sparks": 19994,
+            "stars": 199862,
+            "metadata": {
+              "rank": 9,
+              "share": 0.01,
+              "lobby": "B",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-JAMO",
+            "clan": "AVENGERS",
+            "score": 460.9,
+            "sparks": 499844,
+            "stars": 4998440,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-KitKat",
+            "clan": "AVENGERS",
+            "score": 81.4,
+            "sparks": 18861,
+            "stars": 188464,
+            "metadata": {
+              "rank": 8,
+              "share": 0.02,
+              "lobby": "C",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-KKD",
+            "clan": "AVENGERS",
+            "score": 173.2,
+            "sparks": 203368,
+            "stars": 2033680,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "E",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-Manballs!",
+            "clan": "AVENGERS",
+            "score": 64,
+            "sparks": 9431,
+            "stars": 94232,
+            "metadata": {
+              "rank": 9,
+              "share": 0.01,
+              "lobby": "C",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-McNasty",
+            "clan": "AVENGERS",
+            "score": 107.1,
+            "sparks": 96084,
+            "stars": 959615,
+            "metadata": {
+              "rank": 3,
+              "share": 0.182,
+              "lobby": "D",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Megalodon",
+            "clan": "AVENGERS",
+            "score": 117.6,
+            "sparks": 37723,
+            "stars": 376927,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "C",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-Mendoria",
+            "clan": "AVENGERS",
+            "score": 150.2,
+            "sparks": 94307,
+            "stars": 942318,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "C",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-MotherboardBeans",
+            "clan": "AVENGERS",
+            "score": 165.4,
+            "sparks": 133450,
+            "stars": 1334500,
+            "metadata": {
+              "rank": 1,
+              "share": 0.253,
+              "lobby": "D",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Mr.Mar.Berry",
+            "clan": "AVENGERS",
+            "score": 51.4,
+            "sparks": 45193,
+            "stars": 451627,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "E",
+              "sourceImageSha256": "1f39cb694ee5a1b5e9a62728406f56b3042bcdec17bdc9ca6630017e76ff7b1f"
+            }
+          },
+          {
+            "player": "AV-Nicefellow",
+            "clan": "AVENGERS",
+            "score": 36.2,
+            "sparks": 52158,
+            "stars": 521071,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "F",
+              "sourceImageSha256": "ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5"
+            }
+          },
+          {
+            "player": "AV-RkHendrix",
+            "clan": "AVENGERS",
+            "score": 64.8,
+            "sparks": 42704,
+            "stars": 426496,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "D",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Robcorp",
+            "clan": "AVENGERS",
+            "score": 116,
+            "sparks": 112982,
+            "stars": 1129820,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "E",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-SB",
+            "clan": "AVENGERS",
+            "score": 166.9,
+            "sparks": 120828,
+            "stars": 1208280,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "A",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-ShielDBreaker",
+            "clan": "AVENGERS",
+            "score": 110.7,
+            "sparks": 20138,
+            "stars": 201229,
+            "metadata": {
+              "rank": 8,
+              "share": 0.02,
+              "lobby": "A",
+              "sourceImageSha256": "b60906e157b520d438e196c92f31b6244f161ecbcb4b8d65f3a2f75e5b139a99"
+            }
+          },
+          {
+            "player": "AV-SiFra",
+            "clan": "AVENGERS",
+            "score": 112.3,
+            "sparks": 78238,
+            "stars": 781607,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "F",
+              "sourceImageSha256": "ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5"
+            }
+          },
+          {
+            "player": "AV-SMILINGBANDIT",
+            "clan": "AVENGERS",
+            "score": 80,
+            "sparks": 64056,
+            "stars": 639743,
+            "metadata": {
+              "rank": 4,
+              "share": 0.121,
+              "lobby": "D",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-Squishy",
+            "clan": "AVENGERS",
+            "score": 222.5,
+            "sparks": 201380,
+            "stars": 2013800,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "A",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c"
+            }
+          },
+          {
+            "player": "AV-Supreeth",
+            "clan": "AVENGERS",
+            "score": 125.3,
+            "sparks": 75446,
+            "stars": 753854,
+            "metadata": {
+              "rank": 6,
+              "share": 0.08,
+              "lobby": "C",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV-UANGELES",
+            "clan": "AVENGERS",
+            "score": 129,
+            "sparks": 135579,
+            "stars": 1355790,
+            "metadata": {
+              "rank": 4,
+              "share": 0.12,
+              "lobby": "E",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-V8",
+            "clan": "AVENGERS",
+            "score": 510,
+            "sparks": 282456,
+            "stars": 2824560,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "E",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "7de3f930ba9ffdfa6d9e34155eb59a0f0b532f80e0f376e30de162c3fad09686"
+            }
+          },
+          {
+            "player": "AV-Vadik-UA",
+            "clan": "AVENGERS",
+            "score": 400,
+            "sparks": 359887,
+            "stars": 3598870,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV-WolfLegend",
+            "clan": "AVENGERS",
+            "score": 8.1,
+            "sparks": 43465,
+            "stars": 434226,
+            "metadata": {
+              "rank": 5,
+              "share": 0.1,
+              "lobby": "F",
+              "sourceImageSha256": "ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5"
+            }
+          },
+          {
+            "player": "AV-Zolika.x.TheBoss",
+            "clan": "AVENGERS",
+            "score": 26.1,
+            "sparks": 10069,
+            "stars": 100614,
+            "metadata": {
+              "rank": 9,
+              "share": 0.01,
+              "lobby": "A",
+              "sourceImageSha256": "b60906e157b520d438e196c92f31b6244f161ecbcb4b8d65f3a2f75e5b139a99"
+            }
+          },
+          {
+            "player": "AV.atarIX",
+            "clan": "AVENGERS",
+            "score": 176.8,
+            "sparks": 169753,
+            "stars": 1697530,
+            "metadata": {
+              "rank": 3,
+              "share": 0.18,
+              "lobby": "C",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "54e3838ad6b6f15ac8c581a39ce15797c99dff26e33834b534d8f5bfd7c7272d"
+            }
+          },
+          {
+            "player": "AV.Elgatogordo",
+            "clan": "AVENGERS",
+            "score": 310.2,
+            "sparks": 108663,
+            "stars": 1086630,
+            "metadata": {
+              "rank": 1,
+              "share": 0.25,
+              "lobby": "F",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5"
+            }
+          },
+          {
+            "player": "AV.Saberkong",
+            "clan": "AVENGERS",
+            "score": 132.2,
+            "sparks": 86931,
+            "stars": 868452,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "F",
+              "sourceImageSha256": "ae4379d99bd24a5b9d28f8aa2923c5cc6c6ec137004149aa04cddb2375863de5"
+            }
+          },
+          {
+            "player": "AV.ziyad",
+            "clan": "AVENGERS",
+            "score": 453.6,
+            "sparks": 399875,
+            "stars": 3998750,
+            "metadata": {
+              "rank": 2,
+              "share": 0.2,
+              "lobby": "B",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceImageSha256": "5e2ab4893b4a60b4aca218ea48bd51718550dc159933d53e0bc3e593a1fb3235"
+            }
+          },
+          {
+            "player": "AV<STAR-LORD>",
+            "clan": "AVENGERS",
+            "score": 58.2,
+            "sparks": 21352,
+            "stars": 213248,
+            "metadata": {
+              "rank": 7,
+              "share": 0.04,
+              "lobby": "D",
+              "sourceImageSha256": "05a79072cc029f7413c23763a304b48087744a58b6519ec9c078004169c51332"
+            }
+          },
+          {
+            "player": "AV-ColdCreeps",
+            "clan": "AVENGERS",
+            "score": 50,
+            "stars": null,
+            "sparks": null,
+            "metadata": {
+              "rank": 8,
+              "lobby": "D",
+              "rankBasis": "Descending score; leader-confirmed final lobby scores",
+              "scoreProvenance": "leader-confirmed:2026-12-04"
+            }
+          },
+          {
+            "player": "AV-KNAVEN",
+            "clan": "AVENGERS",
+            "score": 0,
+            "stars": null,
+            "sparks": null,
+            "metadata": {
+              "rank": 9,
+              "lobby": "D",
+              "rankBasis": "Descending score; leader-confirmed final lobby scores",
+              "scoreProvenance": "leader-confirmed:2026-12-04"
+            }
+          },
+          {
+            "player": "AV-Robert",
+            "clan": "AVENGERS",
+            "score": 147.7,
+            "stars": 1006900,
+            "sparks": 100690,
+            "metadata": {
+              "rank": 5,
+              "lobby": "A",
+              "share": 0.1,
+              "sourceImageSha256": "65c3a9e3aa5b7294f28543ac5818deb5d44cb5f188b31f5b2f0637b32562b27c",
+              "starsProvenance": "derived-10x-sparks",
+              "sourceDisplayName": "AV-Robert"
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "kind": "standing-website-only",
+        "id": "leader-standing-website-publication-2026-10-22",
+        "date": "2026-10-22"
+      }
+    },
+    {
+      "approved": true,
+      "expectedRevision": 0,
+      "event": {
+        "id": "flash|2026-12-04|av2pool",
+        "kind": "flash",
+        "date": "2026-12-04",
+        "status": "partial",
+        "unit": "lines",
+        "metadata": {
+          "pool": "av2-week",
+          "poolWeek": "2026-12-04",
+          "complete": false,
+          "coverageNote": "Partial final screenshot coverage; absent or cropped results remain unknown."
+        },
+        "sources": [
+          "reviewed-image-sha256:0313e1a30b691e840c6133e656d64342b5978a22d45673d82605b83de9b6a3cc",
+          "reviewed-image-sha256:614e8bf22203cbef09796a946fd65daa6b5c65a26e7972aa3043674ad13d7de2",
+          "reviewed-image-sha256:b5b76ea0971f8f4525c686cb0b7cbcb08a0652be1dcd35d9419495ae232db038",
+          "reviewed-image-sha256:fcfb2609c01fc19cf63cec3c69f102411ac17403b7747409a015d70f21715c5e"
+        ],
+        "rows": [
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 221,
+            "sparks": 1831,
+            "stars": 18307,
+            "metadata": {
+              "rank": 10,
+              "share": 0.03,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "b5b76ea0971f8f4525c686cb0b7cbcb08a0652be1dcd35d9419495ae232db038"
+            }
+          },
+          {
+            "player": "AV-2-XerO",
+            "clan": "AV-2",
+            "score": 102,
+            "sparks": 1510,
+            "stars": 15097,
+            "metadata": {
+              "rank": 6,
+              "share": 0.045,
+              "lobby": "B",
+              "poolSlot": 1,
+              "sourceImageSha256": "0313e1a30b691e840c6133e656d64342b5978a22d45673d82605b83de9b6a3cc"
+            }
+          },
+          {
+            "player": "AV-Clueless",
+            "clan": "AV-2",
+            "score": 659,
+            "sparks": 4882,
+            "stars": 48818,
+            "metadata": {
+              "rank": 3,
+              "share": 0.081,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "fcfb2609c01fc19cf63cec3c69f102411ac17403b7747409a015d70f21715c5e"
+            }
+          },
+          {
+            "player": "AV-Fred",
+            "clan": "AV-2",
+            "score": 427,
+            "sparks": 2746,
+            "stars": 27460,
+            "metadata": {
+              "rank": 5,
+              "share": 0.046,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "fcfb2609c01fc19cf63cec3c69f102411ac17403b7747409a015d70f21715c5e"
+            }
+          },
+          {
+            "player": "AV-Fred",
+            "clan": "AV-2",
+            "score": 652,
+            "sparks": 3088,
+            "stars": 30880,
+            "metadata": {
+              "rank": 2,
+              "share": 0.091,
+              "lobby": "B",
+              "poolSlot": 2,
+              "sourceImageSha256": "0313e1a30b691e840c6133e656d64342b5978a22d45673d82605b83de9b6a3cc"
+            }
+          },
+          {
+            "player": "AV-JefhKintz05",
+            "clan": "AV-2",
+            "score": 398,
+            "sparks": 2685,
+            "stars": 26850,
+            "metadata": {
+              "rank": 6,
+              "share": 0.045,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "fcfb2609c01fc19cf63cec3c69f102411ac17403b7747409a015d70f21715c5e"
+            }
+          },
+          {
+            "player": "AV-Oakcliff",
+            "clan": "AV-2",
+            "score": 170,
+            "sparks": 2745,
+            "stars": 27449,
+            "metadata": {
+              "rank": 3,
+              "share": 0.081,
+              "lobby": "B",
+              "poolSlot": 1,
+              "sourceImageSha256": "0313e1a30b691e840c6133e656d64342b5978a22d45673d82605b83de9b6a3cc"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 2575,
+            "sparks": 6102,
+            "stars": 61022,
+            "metadata": {
+              "rank": 1,
+              "share": 0.102,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "fcfb2609c01fc19cf63cec3c69f102411ac17403b7747409a015d70f21715c5e"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 2321,
+            "sparks": 3431,
+            "stars": 34311,
+            "metadata": {
+              "rank": 1,
+              "share": 0.10099999999999999,
+              "lobby": "B",
+              "poolSlot": 2,
+              "sourceImageSha256": "0313e1a30b691e840c6133e656d64342b5978a22d45673d82605b83de9b6a3cc"
+            }
+          },
+          {
+            "player": "AV-TRINITY",
+            "clan": "AV-2",
+            "score": 58,
+            "sparks": 976,
+            "stars": 9764,
+            "metadata": {
+              "rank": 24,
+              "share": 0.016,
+              "lobby": "A",
+              "poolSlot": 1,
+              "sourceImageSha256": "614e8bf22203cbef09796a946fd65daa6b5c65a26e7972aa3043674ad13d7de2"
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "kind": "standing-website-only",
+        "id": "leader-standing-website-publication-2026-10-22",
+        "date": "2026-10-22"
+      }
     }
   ]
 }

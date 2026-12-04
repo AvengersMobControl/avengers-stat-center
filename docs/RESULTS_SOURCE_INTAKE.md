@@ -87,3 +87,6 @@ access for explicitly directed recovery, including action=status. The cron
 never uses manual POST. Private tokens, Discord source URLs, message IDs and
 raw images must never enter public checkpoints, release manifests, PR
 summaries, or user-facing failure alerts.
+
+## Stitched screenshot advisory reading (2026-12-04)
+Tall PNG originals are split in memory into overlapping full-width tiles (bounded pixels, tile count and bytes), with one gateway request per original. No additional images are retained. The original-byte SHA is still checked before any model input; tile bytes never serve as evidence. The reader records printed score text, deterministic absolute Space units/integer lines, model discrepancies, and displayed rounded Star-pot headers. Exact duplicate overlap rows are removed; conflicting rank reads fail into private review. The read-only shadow comparison normalizes Space to the ledger's billion-lightyear unit, filters unrelated clans, counts unique matched rows and only labels a missing read where its accepted image was actually parsed. This is still advisory: visual finality, source proof, event-time clan, alias resolution and guarded apply remain mandatory. Other formats continue using the single original image; no new polling or model requests are added.

@@ -18,5 +18,20 @@
     "potStars": 3310000,
     "potStarsDisplay": "3.31M",
     "sourceImageSha256": "35c005c0b6f4705944c4beef344a194888acbe90a88c9a20917f169704929439"
+  },
+  "flash|2026-11-30|1": {
+    "potStars": 2060000,
+    "potStarsDisplay": "2.06M",
+    "sourceImageSha256": "e791d70cc753357c83e6f6db4b86cb415995f02a649094d159009021ecd7c0f9"
+  },
+  "flash|2026-11-30|3": {
+    "potStars": 2740000,
+    "potStarsDisplay": "2.74M",
+    "sourceImageSha256": "be26591b180a6b657255225273ad55c3bb8eec2e345a0d435e16b12ebf37d261"
+  },
+  "flash|2026-12-01|4": {
+    "potStars": 2360000,
+    "potStarsDisplay": "2.36M",
+    "sourceImageSha256": "bbe1d70280c9300ff1dfd671e249d502f4620aa0d6dc74e4e3c08b7a52dfc86f"
   }
 }

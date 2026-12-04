@@ -1,0 +1,30 @@
+name: Guarded reviewed results handoff
+# No polling, new schedules, Discord access, or vision calls. Only exact-head
+# successful result PR checks trigger this narrow website-only release job.
+on:
+  workflow_run:
+    workflows: ["Required checks", "Test staged event projection"]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  statuses: write
+concurrency:
+  group: avengers-guarded-reviewed-results
+  cancel-in-progress: false
+jobs:
+  handoff:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && startsWith(github.event.workflow_run.head_branch, 'results/auto-') && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # workflow_run is privileged: checkout trusted default-branch SHA only.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            await require('./scripts/guarded-result-handoff.cjs').run({github,context,core});

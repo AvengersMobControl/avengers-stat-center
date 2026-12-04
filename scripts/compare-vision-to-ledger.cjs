@@ -11,6 +11,7 @@ const fs=require('node:fs');
 const {create}=require('./create-site-release.cjs');
 const {canonical}=require('./event-projection-core.cjs');
 const {matchExistingAv2Identity}=require('./assemble-result-review.cjs');
+const {parsePrintedScore}=require('../server/printed-result-score.cjs');
 
 function compare(parses,{events,aliases,knownPlayers,since='0000-00-00'}){
   const bySha=new Map();
@@ -18,7 +19,7 @@ function compare(parses,{events,aliases,knownPlayers,since='0000-00-00'}){
     if(e.date<since)continue;
     for(const s of e.sources||[]){
       const m=/^reviewed-image-sha256:([a-f0-9]{64})$/.exec(s);
-      if(m)bySha.set(m[1],e);
+      if(m){if(bySha.has(m[1])&&bySha.get(m[1])?.id!==e.id)bySha.set(m[1],null);else if(!bySha.has(m[1]))bySha.set(m[1],e);}
     }
   }
   // Display spellings already accepted on the site (sourceDisplayName -> player),
@@ -40,39 +41,50 @@ function compare(parses,{events,aliases,knownPlayers,since='0000-00-00'}){
     return lower.get(a.toLowerCase())||null;
   };
   const perEvent=new Map();
-  let unmatchedImages=0,nonFinal=0;
+  let unmatchedImages=0,nonFinal=0,excludedOtherClanRows=0,unresolvedClanRows=0;
   for(const p of parses){
     const out=typeof p.parsed==='string'?JSON.parse(p.parsed):p.parsed;
     if(!out)continue;
     if(out.classification!=='final-claim'){nonFinal++;continue;}
     const e=bySha.get(p.image_sha256);
     if(!e){unmatchedImages++;continue;}
-    const bucket=perEvent.get(e.id)||{event:e,rows:[]};
-    for(const r of out.rows)bucket.rows.push({...r,sha:p.image_sha256});
+    const bucket=perEvent.get(e.id)||{event:e,rows:[],hashes:new Set()};
+    bucket.hashes.add(p.image_sha256);
+    for(const r of out.rows){
+      const tag=String(r.clanTag||'').trim().toUpperCase();
+      if(!tag){unresolvedClanRows++;continue;}
+      if(!['AVENGERS','AV-2'].includes(tag)){excludedOtherClanRows++;continue;}
+      if(e.kind==='flash'&&(e.id.endsWith('|av2pool')?tag!=='AV-2':tag!=='AVENGERS')){excludedOtherClanRows++;continue;}
+      const printed=parsePrintedScore(r.scoreText,e.kind);
+      const score=printed===null?null:e.kind==='space'?printed/1e9:printed;
+      if(e.kind==='flash'&&score===1)continue;
+      bucket.rows.push({...r,score,clanTag:tag,sha:p.image_sha256});
+    }
     perEvent.set(e.id,bucket);
   }
   const report=[];
-  for(const {event,rows} of perEvent.values()){
+  for(const {event,rows,hashes} of perEvent.values()){
     const pool=event.id.endsWith('|av2pool');
     const published=event.rows.filter(r=>r.player);
     let exact=0;const mismatches=[],unknownNames=[],extra=[];
-    const matchedPublished=new Set();
+    const matchedPublished=new Set(),exactPublished=new Set();
     for(const r of rows){
       const player=resolve(r.name);
-      if(!player){unknownNames.push({name:r.name,rank:r.rank,score:r.score});continue;}
-      const candidates=published.filter(x=>x.player===player&&
+      if(!player){unknownNames.push({name:r.name,rank:r.rank,score:r.score,imageSha256:r.sha});continue;}
+      const candidates=published.filter(x=>x.player===player&&x.clan===r.clanTag&&
         (!pool||x.metadata?.sourceImageSha256===r.sha));
-      if(!candidates.length){extra.push({player,score:r.score,stars:r.stars,sparks:r.sparks});continue;}
+      if(!candidates.length){extra.push({player,rank:r.rank,score:r.score,stars:r.stars,sparks:r.sparks,imageSha256:r.sha});continue;}
       const hit=candidates.find(x=>x.score===r.score&&(x.stars===null||x.stars===r.stars)&&
         (x.sparks===null||x.sparks===r.sparks));
-      if(hit){exact++;matchedPublished.add(hit);continue;}
+      if(hit){if(!exactPublished.has(hit)){exact++;exactPublished.add(hit);}matchedPublished.add(hit);continue;}
       const x=candidates[0];
       matchedPublished.add(x);
       mismatches.push({player,site:{score:x.score,stars:x.stars,sparks:x.sparks},
         read:{score:r.score,stars:r.stars,sparks:r.sparks}});
     }
-    const missed=published.filter(x=>!matchedPublished.has(x)).map(x=>x.player);
-    report.push({eventId:event.id,publishedRows:published.length,readRows:rows.length,
+    const covered=published.filter(x=>hashes.has(x.metadata?.sourceImageSha256));
+    const missed=covered.filter(x=>!matchedPublished.has(x)).map(x=>x.player);
+    report.push({eventId:event.id,publishedRows:published.length,sourceCoveredRows:covered.length,readRows:rows.length,
       exactMatches:exact,mismatches,unknownNames,readButNotPublished:extra,
       publishedButNotRead:[...new Set(missed)]});
   }
@@ -80,7 +92,7 @@ function compare(parses,{events,aliases,knownPlayers,since='0000-00-00'}){
   const totals=report.reduce((t,r)=>({published:t.published+r.publishedRows,
     exact:t.exact+r.exactMatches,mismatched:t.mismatched+r.mismatches.length}),
     {published:0,exact:0,mismatched:0});
-  return {mode:'shadow-read-only',nonFinalImages:nonFinal,imagesNotOnSite:unmatchedImages,
+  return {mode:'shadow-read-only',nonFinalImages:nonFinal,imagesNotOnSite:unmatchedImages,excludedOtherClanRows,unresolvedClanRows,
     totals:{...totals,exactRate:totals.published?+(totals.exact/totals.published).toFixed(3):null},
     events:report};
 }

@@ -7,6 +7,8 @@
 const crypto=require('node:crypto');
 const config=require('../discord-ingest-config.json');
 const {retrieveOriginal}=require('../scripts/fetch-original-discord-image.cjs');
+const {visionImages}=require('./result-vision-tiles.cjs');
+const {parsePrintedScore}=require('./printed-result-score.cjs');
 const SQL='avengers_results_private';
 const GATEWAY='https://ai-gateway.vercel.sh/v1/chat/completions';
 const DEFAULT_MODEL='anthropic/claude-sonnet-5.5';
@@ -19,7 +21,7 @@ const PROMPT=[
  'Return ONLY one JSON object, no prose, with exactly these keys:',
  '{"classification":"final-claim"|"preliminary"|"progress"|"not-results",',
  ' "eventKind":"space"|"piggy"|"flash"|"kraken"|"unknown",',
- ' "headerText":string|null, "cropped":boolean, "notes":string,',
+ ' "headerText":string|null, "starPotText":string|null, "cropped":boolean, "notes":string,',
  ' "rows":[{"rank":integer|null,"name":string,"clanTag":string|null,"scoreText":string,',
  '   "score":number|null,"stars":number|null,"sparks":number|null,"sharePct":number|null}]}',
  'Rules:',
@@ -29,6 +31,10 @@ const PROMPT=[
  '- stars, sparks: exact integers as printed; null when not visible. sharePct: the share percent as a number (12.5 for 12.5%); null if absent.',
  '- clanTag: the clan name shown on that row if the screen shows one, else null.',
  '- cropped = true if any row is cut off at the top or bottom edge.',
+ '- Piggy/Flash lines are the small number directly BELOW the rank, not the rank, player tier or trophy count. Read each full row across all columns.',
+ '- starPotText is the top prize beside the STAR icon in the event header (e.g. 2.50M or 338,37K); not the coin pot, a player reward or account balance. Preserve the displayed rounding and decimal separator; null if not visible.',
+ '- For a rounded player Stars/Sparks reward such as 1.29M, exact integer is unknown; return null. For a localized tier-not-reached message, return null reward values; still read the visible line count.',
+ '- Multiple images are overlapping vertical tiles from ONE original screenshot, in top-to-bottom order. Use the first header and final claim footer across all tiles. Return each visible rank exactly once; never double-count overlap. If a tile contains a partially cropped row, read it in the adjacent tile when possible. Do not invent missing ranks or text.',
  '- Do not compute, total, or infer values that are not printed.'
 ].join('\n');
 
@@ -38,6 +44,7 @@ function validate(out){
  if(!CLASSES.includes(out.classification))throw Error('vision-output-bad-classification');
  if(!KINDS.includes(out.eventKind))throw Error('vision-output-bad-kind');
  if(!Array.isArray(out.rows)||out.rows.length>120)throw Error('vision-output-bad-rows');
+ const seenRanks=new Map();let scoreMismatches=0,duplicates=0;
  const rows=out.rows.map(r=>{
   if(!r||typeof r.name!=='string'||!r.name.trim()||r.name.length>64)throw Error('vision-output-bad-name');
   const row={rank:Number.isInteger(r.rank)&&r.rank>=1&&r.rank<=1000?r.rank:null,
@@ -45,11 +52,25 @@ function validate(out){
    scoreText:String(r.scoreText??'').slice(0,32),score:num(r.score),stars:num(r.stars),
    sparks:num(r.sparks),sharePct:num(r.sharePct)};
   for(const k of ['score','stars','sparks','sharePct'])if(Number.isNaN(row[k]))throw Error('vision-output-bad-number');
+  if(['space','piggy','flash'].includes(out.eventKind)){
+   const printed=parsePrintedScore(row.scoreText,out.eventKind);
+   if(printed!==row.score){row.modelScore=row.score;row.scoreModelMismatch=true;scoreMismatches++;}
+   row.score=printed;
+  }
+  if(row.rank!==null){
+   const prior=seenRanks.get(row.rank);
+   if(prior){if(JSON.stringify(prior)!==JSON.stringify(row))throw Error('vision-overlap-conflict');duplicates++;return null;}
+   seenRanks.set(row.rank,row);
+  }
   return row;
- });
+ }).filter(Boolean);
+ const starPotText=typeof out.starPotText==='string'?out.starPotText.trim().slice(0,32):null;
+ const potStars=parsePrintedScore(starPotText,'space');
+ const notes=[String(out.notes||''),scoreMismatches?scoreMismatches+' printed-score/model discrepancies; review original.':'',duplicates?duplicates+' identical overlap rows deduplicated.':''].filter(Boolean).join(' ');
  return {classification:out.classification,eventKind:out.eventKind,
   headerText:typeof out.headerText==='string'?out.headerText.slice(0,200):null,
-  cropped:out.cropped===true,notes:String(out.notes||'').slice(0,500),rows};
+  starPotText,potStars:potStars>0?potStars:null,potStarsBasis:potStars>0?'displayed-rounded-header':null,
+  cropped:out.cropped===true,notes:notes.slice(0,500),rows};
 }
 function extractJson(text){
  const s=String(text||''),a=s.indexOf('{'),b=s.lastIndexOf('}');
@@ -57,13 +78,16 @@ function extractJson(text){
  return JSON.parse(s.slice(a,b+1));
 }
 async function readImage({bytes,contentType,key,model,fetchImpl=fetch,timeoutMs=40000}){
+ const images=visionImages(bytes,contentType);
+ const content=[{type:'text',text:images.length>1?'One stitched original, supplied as '+images.length+' overlapping tiles. Read each rank once. JSON only.':'Read this screenshot. JSON only.'}];
+ for(const [i,img] of images.entries()){
+  if(images.length>1)content.push({type:'text',text:'Tile '+(i+1)+' of '+images.length+' (top-to-bottom).'});
+  content.push({type:'image_url',image_url:{url:'data:'+img.contentType+';base64,'+img.bytes.toString('base64')}});
+ }
  const r=await fetchImpl(GATEWAY,{method:'POST',signal:AbortSignal.timeout(timeoutMs),
   headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
-  body:JSON.stringify({model,max_tokens:6000,temperature:0,messages:[
-   {role:'system',content:PROMPT},
-   {role:'user',content:[
-    {type:'image_url',image_url:{url:'data:'+contentType+';base64,'+Buffer.from(bytes).toString('base64')}},
-    {type:'text',text:'Read this screenshot. JSON only.'}]}]})});
+  body:JSON.stringify({model,max_tokens:images.length>1?12000:6000,temperature:0,messages:[
+   {role:'system',content:PROMPT},{role:'user',content}]})});
  if(!r.ok)throw Error('vision-gateway-http-'+r.status);
  const j=await r.json();
  return validate(extractJson(j?.choices?.[0]?.message?.content));

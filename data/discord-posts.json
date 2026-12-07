@@ -318,6 +318,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Piggy Flashes November 24 2026 results"
+    },
+    "piggy|piggy|2026-12-06|AVENGERS": {
+      "kind": "piggy",
+      "eventId": "piggy|2026-12-06",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Big_Pig_December_6_2026.png",
+      "sha256": "fcc6413b76854a7d7824a3f2179acb5341e5d83d608dc7a47df29a48757a7360",
+      "size": 1057696,
+      "template": "bigpig-poster-v3-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Big Pig — December 6** <:AV_Piggy:1557571539392663593>\n\n📊 **The Numbers**\n50 racers banked **1,007,487 lines** (avg **20,150**/racer) — up **+24.3%** on lines and **+20.6%** on average vs our last-4 Big Pig average! The AVENGERS lobby pot hit **101.00M Stars** — #1 of 19 lobby pots in the Arena era (#1 of 28 all-time)!\n\n<:AV_Crown:1557571339500392568> **Podium**\n🥇 AnotherRound — 60,387 lines (10,060,000 Stars) — league Big Pig lines AND Sparks leader\n🥈 ziyad — 48,678 lines (9,058,380 Stars)\n🥉 HarryBallsagna — 45,146 lines (8,051,900 Stars)\n\n🌟 **Standout Story**\nSquishy blew up their own 5-race average by **+737.9%** (4,635 → 38,838) for a brand-new PB, up +168.6% on their old best!\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests** — 11 new line PBs!\n1. Squishy — 38,838 (+168.6%)\n2. 2.SURVIVOR — 16,983 (+105.4%)\n3. ziyad — 48,678 (+90.2%)\n4. OlRose — 19,845 (+53.7%)\n5. I.S.O — 29,450 (+32.3%)\n6. V8 — 41,599 (+31.0%)\n7. McNasty — 28,369 (+26.0%)\n29 of 48 returning racers beat their own average tonight!\n\n<:AV_ThumbsUp:1557571088488206356> **Welcome to the Clan**\nRobert — straight in at 10th place, 31,572 lines!\nManballs! — 24th place, 18,586 lines!\n\n🚩 **Milestones**\nArena-era ties: most racers EVER to clear 5K+ lines (49) and 30K+ lines (11) in one Big Pig — tied #1 of 19 on both!\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Big Pig December 6 2026 results"
     }
   }
 }

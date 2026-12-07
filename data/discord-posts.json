@@ -331,6 +331,32 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Big Pig December 6 2026 results"
+    },
+    "flash|flash|2026-11-30-A|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-11-30-A",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_November_30_2026.png",
+      "sha256": "3a1c0e1ff3dfefefa9019546de6a5c7f56ed3bb9ece947adeba96b2a92ee017d",
+      "size": 1334854,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Piggy Flashes — November 30–December 1** <:Goldenglasspiggybankemoji2:1566910563437649951>\n\n📊 **The Headline**\n40 racers piled up **125,861 lines** across the four Flashes — **3,147 per racer** — basically flat with our 4-set average (+0.7% total lines, -1.8% per racer).\n\n🏆 **Flash Winners**\nPF1 — INTEN (3,340) · PF2 — INTEN (4,282) · PF3 — I.S.O (4,156) · PF4 — HarryBallsagna (4,727)\n\n👑 **HarryBallsagna Tops the Set Board**\nHarryBallsagna's **10,993-line set** (3 of 4 PFs) edges INTEN's 10,427 for the top spot this cycle, and his PF4 total of 4,727 lines is the **#19 single-Flash performance of all time** (19/3,416). INTEN still leads the league this cycle in both Flash lines (34,217) and Flash Sparks (216,389). I.S.O posted the set's biggest jump over his own average: **+288.8%** (6,100 vs. a 1,569 average over 48 sets).\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n6 set-total PBs and 5 single-Flash PBs:\n• ziyad — 6,217 set (+61.1%) and 3,143 in PF2 (+25.1%)\n• Vadik-UA — 3,862 set (+35.9%) and 2,702 in PF2 (+19.3%)\n• Dreadrixter-UA — 4,670 set (+32.1%) and 1,939 in PF1 (+2.5%)\n• Elgatogordo — 6,841 set (+29.5%)\n• BigPapi — 4,484 set (+23.5%)\n• I.S.O — 6,100 set (+3.6%) and 4,156 in PF3 (+43.7%)\n• AnotherRound — 3,793 in PF4 (+25.6%)\n18 of 39 set totals and 37 of 85 single-Flash results beat the player's own average.\n\n<:AV_HighFive:1557570978815414322> **New Face**\nWelcome Manballs! — 2,033 lines in his best PF (PF3), 123,033 Stars.\n\n🎯 **Milestones**\n31 racers cleared 1K, 22 cleared 2K, 16 cleared 3K, 10 cleared 5K, 3 cleared 7.5K and 2 cleared 10K this set — the 10K+ count ties for #2 in the Arena era.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes November 30 2026 results"
+    },
+    "space|space|2026-12-04|AVENGERS": {
+      "kind": "space",
+      "eventId": "space|2026-12-04",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Space_Race_December_4_2026.png",
+      "sha256": "904cba05d1c40b57076edbfa27d11a9cca614886a63d5a4dc3158fef2a5350e2",
+      "size": 1304214,
+      "template": "space-poster-v4-20261026-candidate",
+      "body": "@everyone\n<:Silvericebluerocketemojicutout3:1566910561059475456> **AVENGERS Space Race — December 4** <:Silvericebluerocketemojicutout3:1566910561059475456>\n\n📊 **The Numbers**\n50 racers covered **8,256.9B lightyears** across 6 lobbies — averaging **165.1B** per racer, down 17.7% from our last-4-race pace (per-racer average down 22.3%). Lobby B ran away with the week's standout pot: **19.99M Stars**!\n\n<:AV_Crown:1557571339500392568> **Podium**\n🥇 V8 — 510.0B\n🥈 JAMO — 460.9B\n🥉 ziyad — 453.6B\n\n🌟 **Standout Story**\nVadik-UA blew up his own 15-race average by **+244.3%** (116.2B → 400.0B) for a fresh PB. AnotherRound leads the league this cycle in both Space distance (1,678.3B) and Space Sparks (1,429,305).\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n3 new distance PBs:\n1. ziyad — 453.6B (+26.3%)\n2. Dreadrixter-UA — 266.5B (+4.7%)\n3. V8 — 510.0B (+4.1%)\n23 of 49 returning racers beat their own average.\n\n<:AV_ThumbsUp:1557571088488206356> **Effort Shoutout**\nBiggest grind for the smallest payout: ShielDBreaker covered 110.7B lightyears at just 181.9 Sparks per billion — going hard with a smaller draw.\n\n<:AV_HighFive:1557570978815414322> **Welcome!**\nRobert — straight in at 5th place, 147.7B lightyears, 1,006,900 Stars!\n\n🎯 **Milestones**\n35 racers cleared 100B+, 14 cleared 200B+, 7 cleared 300B+ and 5 cleared 400B+ this race.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Space Race December 4 2026 results"
     }
   }
 }

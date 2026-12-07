@@ -357,6 +357,41 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Space Race December 4 2026 results"
+    },
+    "weekly|weekly|2026-11-30|AVENGERS": {
+      "kind": "weekly",
+      "eventId": "weekly|2026-11-30",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Weekly_Recap_November_30_2026.png",
+      "sha256": "90fca1729f1eebf4e831046d30a3e015d69883ac2cf19bd3c4a27a4451170346",
+      "size": 2960542,
+      "template": "weekly-recap-poster-v1-20261109",
+      "body": "@everyone\n\n🗓️ **AVENGERS Weekly Recap — November 30–December 6** 🗓️\n\n**📊 The Week**\n16,818,005 known Sparks from 6 events (Space, four Flashes, Big Pig) — 52 distinct AVENGERS, 186 results, partial coverage.\n\n**🏆 Top 5 Spark Contributors**\n1. ziyad — 1,342,557\n2. AnotherRound — 1,255,014\n3. HarryBallsagna — 1,117,457\n4. V8 — 833,744\n5. INTEN — 735,392\n\n**🚀 Space Race (Dec 4)**\n49 racers, 6 lobbies — 5,966,411 Sparks, 23/48 above own average, 3 new distance PBs.\n\n**⚡ Four Piggy Flashes (Nov 30–Dec 1)**\n86 results, 40 unique racers — 783,210 Sparks, 40/81 above day average.\nPF1 INTEN 3,340 • PF2 INTEN 4,282 • PF3 I.S.O 4,156 • PF4 HarryBallsagna 4,727 lines\n\n**🐷 Big Pig (Dec 6)**\n50 AVENGERS results (partial coverage) — 10,068,384 Sparks, 1,007,487 team lines, 26/46 above own average.\nTop 5: AnotherRound 60,387 • ziyad 48,678 • HarryBallsagna 45,146 • V8 41,599 • Squishy 38,838\n\n**💥 Milestones**\nziyad — 453.6B Space PB (+26.3%)\nSquishy — 38,838 Piggy lines (+168.6%)\nElgatogordo — 6,841 combined Flash Set lines (+29.5%)\nziyad — Big Pig rank 12th → 2nd\n\n3 new Space distance PBs • 6 new Flash Set day PBs • 11 new Piggy line PBs • 4 improved Piggy rank PBs\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-weekly-2026-11-09",
+      "description": "AVENGERS Weekly Recap November 30 2026 results",
+      "weekRefs": {
+        "space": "space|2026-12-04",
+        "flashSetId": "2026-11-30-A",
+        "piggy": "piggy|2026-12-06"
+      }
+    },
+    "ratings|ratings|2026-12-06|AVENGERS": {
+      "kind": "ratings",
+      "eventId": "ratings|2026-12-06",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Player_Ratings_December_6_2026.png",
+      "sha256": "b18722102ca06fefd1d9a73400d0295ee415f252ddddb6d211e762466ad6877a",
+      "size": 3619457,
+      "template": "ratings-poster-v1-20261119",
+      "body": "@everyone\n\n⭐ **AVENGERS Player Power Ratings — December 6** ⭐\n\n**🏆 The Leaders**\n1. INTEN — 10.250\n2. HarryBallsagna — 10.150\n3. Addicted — 10.128\n\n**🔟 Perfect 10s**\nINTEN, HarryBallsagna, KKD\n\n**📈 Big Movers**\nSquishy 49th → 37th (+12)\nDreadrixter-UA 61st → 50th (+11)\nziyad 21st → 11th (+10)\nOlRose 73rd → 64th (+9)\nManballs! 85th → 78th (+7)\nElgatogordo 38th → 31st (+7)\n\n**👑 New Crowns**\nAnotherRound — Gold: Piggy Arena, Piggy (Last 3), Space Arena, Space (Last 3)\nINTEN — Silver: Piggy Arena, Piggy (Last 3)\nZolika.x.TheBoss — Silver: Space Arena, Space (Last 3)\n\n100 rated accounts — 50 current AVENGERS, 35 AV-2, 15 selected alumni.\n\nFull ratings: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-ratings-2026-11-19",
+      "description": "AVENGERS Player Power Ratings December 6 2026",
+      "ratingsRef": {
+        "snapshot": "data/ratings-history/ratings-2026-12-06.json",
+        "snapshotSha256": "b19728e4a9b7d498a68ae2cd510f459ce9a293d6797a1946da99f95713316686"
+      }
     }
   }
 }

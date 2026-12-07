@@ -31,7 +31,9 @@ test('thresholds extend automatically if a future racer exceeds 80K',()=>{
 });
 test('records and date are derived from approved 2026 historical Piggy event data',()=>{
   const {globals}=create();
-  const x=benchmarks.compute(globals.AVENGERS_DATA.piggy.events);
+  // Freeze historical assertions at the date of the historical fixture, so new valid records do not block releases.
+  const events=globals.AVENGERS_DATA.piggy.events;
+  const x=benchmarks.compute(Object.fromEntries(Object.entries(events).filter(([date])=>date<='2026-11-22')));
   const actual=x.records.map(r=>[r.threshold,r.count,r.firstDate]);
   assert.deepEqual(actual,[
     [5000,49,'2026-11-22'],
@@ -44,6 +46,13 @@ test('records and date are derived from approved 2026 historical Piggy event dat
     [70000,1,'2026-09-13']
   ]);
   assert.deepEqual(x.records[0].tiedDates,['2026-11-22']);
+  const current=benchmarks.compute(events);
+  const dec=current.weekly.find(w=>w.date==='2026-12-06');
+  assert.equal(dec.players,50);
+  assert.equal(dec.counts[0],49);
+  const max=Math.max(...current.weekly.map(w=>w.counts[0]));
+  assert.equal(current.records[0].count,max);
+  assert.deepEqual(current.records[0].tiedDates,current.weekly.filter(w=>w.counts[0]===max).map(w=>w.date).sort());
   const nov=x.weekly.find(w=>w.date==='2026-11-01');
   assert.equal(nov.players,49,'Nov 1 final main-lobby import includes canonical rank 41 and excludes outsider');
   assert.deepEqual(nov.counts,[39,35,16,9,7,4,2,0]);

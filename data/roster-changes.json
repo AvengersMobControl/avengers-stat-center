@@ -1,5 +1,5 @@
 {
-  "revision": 25,
+  "revision": 26,
   "changes": [
     {
       "kind": "add",
@@ -125,6 +125,11 @@
       "kind": "add",
       "name": "AV-Manballs!",
       "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-Fred",
+      "status": "AV2"
     }
   ]
 }

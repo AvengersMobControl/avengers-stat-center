@@ -392,6 +392,32 @@
         "snapshot": "data/ratings-history/ratings-2026-12-06.json",
         "snapshotSha256": "b19728e4a9b7d498a68ae2cd510f459ce9a293d6797a1946da99f95713316686"
       }
+    },
+    "flash|flash|2026-12-08-A|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-12-08-A",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_December_8_2026.png",
+      "sha256": "a97a030ba5dfa0f0c5f795ff24842baa090462d32a4bd204206d35f8cf4036f0",
+      "size": 1338805,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Piggy Flashes — December 8–9** <:Goldenglasspiggybankemoji2:1566910563437649951>\n\n📊 **The Headline**\n43 racers piled up **145,533 lines** across the four Flashes — **3,384 per racer** — up 11.6% on our 4-set average (+3.2% per racer).\n\n<:AV_Crown:1557571339500392568> **Flash Winners**\nPF1 — INTEN (4,321) · PF2 — INTEN (4,844) · PF3 — Mendoria (3,002) · PF4 — Nicefellow (6,043)\n\n<:AV_100:1557570343173099620> **Records Falling**\nINTEN's **14,765-line set** is the **#1 set total of all time** (1/1,827) — a new PB by +16.8%. Nicefellow's PF4 haul of **6,043 lines** is the **#2 single-Flash result ever** (2/3,525). McNasty posted the biggest jump over his own average: **+274.4%** (6,242 vs. a 1,667 average over 8 sets).\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n7 set-total PBs and 5 single-Flash PBs:\n• McNasty — 6,242 set (+117.6%) and 4,370 in PF2 (+56.9%)\n• Dreadrixter-UA — 3,214 in PF2 (+65.8%) and 5,358 set (+14.7%)\n• Nicefellow — 6,043 in PF4 (+39.6%) and 6,043 set (+9.9%)\n• ziyad — 4,312 in PF1 (+37.2%)\n• INTEN — 14,765 set (+16.8%)\n• J — 4,358 set (+10.7%)\n• J1M — 3,282 set (+4.5%)\n21 of 40 set totals and 47 of 91 single-Flash results beat the player's own average.\n\n<:AV_HighFive:1557570978815414322> **New Faces**\nWelcome Robert (6,533 lines over 3 PFs), Havoc (3,205 over 3 PFs) and AV>Smile (882 over 2 PFs)!\n\n🎯 **Milestones**\n34 racers cleared 1K, 25 cleared 2K, 21 cleared 3K, 11 cleared 5K, 2 cleared 7.5K and 1 cleared 10K — the 3K+ count **ties the Arena-era record**!\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes December 8 2026 results"
+    },
+    "space|space|2026-12-11|AVENGERS": {
+      "kind": "space",
+      "eventId": "space|2026-12-11",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Space_Race_December_11_2026.png",
+      "sha256": "475c6ee051bafa5dcf067e6225d956df44ccf64ad74b8177faa33a5771de7322",
+      "size": 1267227,
+      "template": "space-poster-v4-20261026-candidate",
+      "body": "@everyone\n<:Silvericebluerocketemojicutout3:1566910561059475456> **AVENGERS Space Race — December 11** <:Silvericebluerocketemojicutout3:1566910561059475456>\n\n📊 **The Numbers**\n49 racers covered **7,466.5B lightyears** across 6 lobbies — averaging **152.4B** per racer, down 23.8% from our last-4-race pace (per-racer average down 25.0%). Lobby C carried the week's standout pot: **13.69M Stars**!\n\n<:AV_Crown:1557571339500392568> **Podium**\n🥇 AnotherRound — 504.1B\n🥈 ziyad — 370.8B\n🥉 Supreeth — 327.8B\n\n🌟 **Standout Story**\nJ blew past his own 37-race average by **+166.8%** (74.8B → 199.4B). AnotherRound also leads the league this cycle in both Space distance (2,182.4B) and Space Sparks (1,771,592).\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Best**\nOlRose — 156.4B (+34.0%)\n22 of 47 returning racers beat their own average.\n\n<:AV_ThumbsUp:1557571088488206356> **Effort Shoutout**\nBiggest grind for the smallest payout: SiFra covered 126.3B lightyears at just 210.3 Sparks per billion — she went hard with a smaller draw.\n\n<:AV_HighFive:1557570978815414322> **Welcome!**\nHavoc — straight in at 3rd place, 101.2B lightyears, 1,124,050 Stars! AV>Smile — 32.9B lightyears, 94,007 Stars.\n\n🎯 **Milestones**\n36 racers cleared 100B+, 9 cleared 200B+, 4 cleared 300B+ and 1 cleared 500B+ this race.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Space Race December 11 2026 results"
     }
   }
 }

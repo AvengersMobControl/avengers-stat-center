@@ -993,7 +993,9 @@ test('archived AV-2 Flash results are counted once in the corresponding weekly p
 });
 
 test('November 27 authoritative in-game roster corrections retain historical records and editor revision',()=>{
-  const actual=createRelease();
+  const current=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/roster-changes.json'),'utf8'));
+  const historical={revision:25,changes:current.changes.slice(0,25)};
+  const actual=createRelease({rosterChanges:historical});
   const expected={
     'AV-Chuck':'AV2',
     'AV-SiFra':'Active',
@@ -1014,7 +1016,8 @@ test('November 27 authoritative in-game roster corrections retain historical rec
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['AV-RobCorps'],'AV-Robcorp');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['IrmaFerkengerd'],'AV.Elgatogordo');
   const approved=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/roster-changes.json'),'utf8'));
-  assert.equal(approved.revision,25,'leader-approved Manballs addition advances revision');
+  assert(approved.revision>=25,'leader-approved Manballs addition advances revision');
+  assert.equal(approved.changes.length,approved.revision,'owner edits are retained in revision order');
   const next={revision:approved.revision+1,changes:[...approved.changes,{kind:'status',name:'AV-WolfLegend',status:'AV2'}]};
   const projected=createRelease({rosterChanges:next});
   assert.equal(projected.projection.people.find(p=>p.name==='AV-WolfLegend').status,'AV2','a future signed-in owner edit can supersede the correction');

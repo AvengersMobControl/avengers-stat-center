@@ -1,5 +1,5 @@
 {
-  "revision": 26,
+  "revision": 28,
   "changes": [
     {
       "kind": "add",
@@ -130,6 +130,16 @@
       "kind": "status",
       "name": "AV-Fred",
       "status": "AV2"
+    },
+    {
+      "kind": "add",
+      "name": "AV>Smile",
+      "status": "Active"
+    },
+    {
+      "kind": "add",
+      "name": "AV-Havoc",
+      "status": "Active"
     }
   ]
 }

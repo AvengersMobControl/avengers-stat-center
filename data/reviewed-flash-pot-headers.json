@@ -38,5 +38,25 @@
     "potStars": 2500000,
     "potStarsDisplay": "2.50M",
     "sourceImageSha256": "6f8968ef09d1bb287f1f5c57b54ee382ab7e4a8948267a550357a16166c5703f"
+  },
+  "flash|2026-12-08|1": {
+    "potStars": 2330000,
+    "potStarsDisplay": "2.33M",
+    "sourceImageSha256": "c185c8ec37d6fa370c9767603761d7e1a7c6c58c77179ea3679dcd4896ab23e0"
+  },
+  "flash|2026-12-08|2": {
+    "potStars": 3660000,
+    "potStarsDisplay": "3.66M",
+    "sourceImageSha256": "c177bc702fd7de4601412d1749e9892785e372c9490ed158614bf54a6727b5cf"
+  },
+  "flash|2026-12-08|3": {
+    "potStars": 2710000,
+    "potStarsDisplay": "2.71M",
+    "sourceImageSha256": "8a9541f86070abbb7277093b09250b40a0fa469ba60c37ebf8fc2b6a54076c18"
+  },
+  "flash|2026-12-09|4": {
+    "potStars": 3100000,
+    "potStarsDisplay": "3.1M",
+    "sourceImageSha256": "8d349fe823beb8d432e173188c2571fb02e4bb33d19cce33cd65d6eccbfcaf7c"
   }
 }

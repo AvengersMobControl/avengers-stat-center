@@ -373,6 +373,38 @@ async function pullDiscord(args) {
   };
 }
 
+const SUMMARY_CHANNEL_ID = '1470175579058999386';
+
+// Read-only look at recent posts in #Performance Statistics, so a run can
+// see whether an uncertain ("possible-send") report actually landed. Text and
+// attachment metadata only; never sends, edits or deletes.
+async function checkPostedReports(args) {
+  const configured = String(process.env.AVENGERS_DISCORD_SUMMARY_CHANNEL_ID || SUMMARY_CHANNEL_ID);
+  if (configured !== SUMMARY_CHANNEL_ID) throw new Error('Summary channel is not the allowlisted #Performance Statistics channel');
+  const bot = process.env.DISCORD_BOT_TOKEN;
+  if (!bot) throw new Error('DISCORD_BOT_TOKEN is not configured');
+  const limit = Math.max(1, Math.min(Number(args.max_messages) || 20, 50));
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (args.before_message_id) params.set('before', String(args.before_message_id));
+  if (args.after_message_id) params.set('after', String(args.after_message_id));
+  const r = await fetch(`https://discord.com/api/v10/channels/${SUMMARY_CHANNEL_ID}/messages?${params}`, {
+    headers: { Authorization: `Bot ${bot}` }
+  });
+  if (!r.ok) throw new Error(`Discord API ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const messages = await r.json();
+  const posts = messages.map(m => ({
+    messageId: m.id,
+    link: `https://discord.com/channels/${config.guildId}/${SUMMARY_CHANNEL_ID}/${m.id}`,
+    timestamp: m.timestamp,
+    author: { username: m.author?.username || null, bot: !!m.author?.bot },
+    text: String(m.content || '').slice(0, 300),
+    textLength: String(m.content || '').length,
+    attachments: (m.attachments || []).map(a => ({ filename: a.filename, size: a.size, contentType: a.content_type || null }))
+  }));
+  const out = { mode: 'read_only', channelId: SUMMARY_CHANNEL_ID, scannedMessages: posts.length, posts };
+  return { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }], structuredContent: out };
+}
+
 async function handleMcp(req, res) {
   cors(res);
   noStore(res);
@@ -476,13 +508,29 @@ async function handleMcp(req, res) {
           idempotentHint: true,
           openWorldHint: false
         },
+      }, {
+        name: 'check_posted_reports',
+        title: 'Check posted reports in #Performance Statistics',
+        description:
+          'Read-only list of recent messages in #Performance Statistics (text preview, author, attachment filenames and sizes; no images). Use to confirm whether a report post actually landed. Never sends, edits or deletes.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            max_messages: { type: 'integer', minimum: 1, maximum: 50, default: 20, description: 'Number of recent messages to list.' },
+            before_message_id: { type: 'string', description: 'Optional Discord message ID for paging to older posts.' },
+            after_message_id: { type: 'string', description: 'Optional Discord message ID for listing only newer posts.' }
+          },
+          additionalProperties: false
+        },
+        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
         securitySchemes: [{ type: 'oauth2', scopes: [SCOPE] }]
       }]
     }));
   }
 
   if (method === 'tools/call') {
-    if (body.params?.name !== 'pull_discord_results') {
+    const toolName = body.params?.name;
+    if (toolName !== 'pull_discord_results' && toolName !== 'check_posted_reports') {
       return res.status(200).json(rpcError(id, -32601, 'Unknown tool'));
     }
 
@@ -498,7 +546,9 @@ async function handleMcp(req, res) {
     }
 
     try {
-      const result = await pullDiscord(body.params?.arguments || {});
+      const result = toolName === 'check_posted_reports'
+        ? await checkPostedReports(body.params?.arguments || {})
+        : await pullDiscord(body.params?.arguments || {});
       return res.status(200).json(rpc(id, result));
     } catch (e) {
       return res.status(200).json(rpc(id, {

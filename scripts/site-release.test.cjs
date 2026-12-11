@@ -181,7 +181,7 @@ test('linked Lin and corrected Jeff canonical history and first AVENGERS Piggy a
   for(const name of ['AV-OlRose','AV-2.SURVIVOR','AV2-Thoszi']){
     assert.equal(R.byName[name]?.status,'AV2',name+' confirmed AV-2 roster');
     assert.equal(people.filter(p=>p.name===name&&p.status==='AV2').length,1,name+' existing event identity is current AV-2 member');
-    assert.deepEqual(people.find(p=>p.name===name).history.filter(h=>h.date>='2026-11-06'&&h.date<='2026-11-18').map(h=>h.kind).sort(),name==='AV-2.SURVIVOR'?['kraken','piggy','space']:name==='AV2-Thoszi'?['kraken','piggy','space','space']:['kraken','piggy','space','space'],name+' source-verified results retained, including November 13 when present, and OlRose\'s released rank-14 Kraken hold (2026-11-18)');
+    assert.deepEqual(people.find(p=>p.name===name).history.filter(h=>h.date>='2026-11-06'&&h.date<='2026-11-18').map(h=>h.kind).sort(),name==='AV-2.SURVIVOR'?['kraken','piggy','space']:name==='AV2-Thoszi'?['kraken','piggy','space','space']:['kraken','piggy','piggy','space','space'],name+' source-verified results retained, including November 13 when present, and OlRose\'s released rank-14 Kraken hold (2026-11-18)');
   }
   assert.equal(R.byName['TheHemperor']?.status,'AV2','TheHemperor is a current AV-2 participant');
   assert.equal(BASEW.AVENGERS_DATA.resolvePlayerName('AV2-TheHemperor'),'TheHemperor');
@@ -309,10 +309,11 @@ test('November 13 AV-2 departures retain inactive profiles and history',()=>{
    assert(D.members.some(m=>m.name===name&&m.status==='Inactive'));
  }
  const mick=BASE.projection.people.find(p=>p.name==='Mickzzz');
- assert.deepEqual(mick.history.map(h=>h.eventId).sort(),['kraken|nov','piggy|2026-10-23','piggy|2026-11-22','space|2026-10-25']);
+ assert.deepEqual(mick.history.map(h=>h.eventId).sort(),['kraken|nov','piggy|2026-10-23','piggy|2026-11-22','piggy|2026-11-27','space|2026-10-25']);
  assert.equal(mick.history.find(h=>h.eventId==='kraken|nov')?.score,0,'Nov 15 AV-2 zero-damage row preserves history without inventing Sparks');
  assert.equal(mick.history.find(h=>h.eventId==='piggy|2026-11-22')?.score,135,'Nov 22 AV-2 source result is retained under historical Mickzzz profile');
- assert.equal(mick.totalSparks,16519+11357+15769,'Mickzzz historical and new Piggy Sparks retained');
+ assert.equal(mick.history.find(h=>h.eventId==='piggy|2026-11-27')?.score,119,'November 27 original AV-2 final rank 29 retained');
+  assert.equal(mick.totalSparks,16519+11357+15769+15865,'Mickzzz historical and new Piggy Sparks retained');
  assert.equal(D.members.find(m=>m.name==='Basecreature').spacePB,9.45);
  assert.equal(R.byName['AV-Royal']?.status,'AV2','Royal exempt');
  assert.equal(BASE.projection.people.find(p=>p.name==='AV-Royal')?.status,'AV2');
@@ -773,9 +774,9 @@ test('November 13 Space lobby 5 rank 2 AV-Zoliika is recorded once under histori
     'explicit identity proof is an alias, not a new profile');
   const e=BASE.ledger.events.find(e=>e.id==='space|2026-11-13');
   assert(e,'November 13 final claim evidence exists');
-  assert.equal(e.rows.length,54);
+  assert.equal(e.rows.length,61);
   assert.equal(e.rows.filter(r=>r.clan==='AVENGERS').length,45);
-  assert.equal(e.rows.filter(r=>r.clan==='AV-2').length,9);
+  assert.equal(e.rows.filter(r=>r.clan==='AV-2').length,16);
   const match=e.rows.filter(r=>r.player===canonical);
   assert.equal(match.length,1,'the held source row is credited once');
   const row=match[0];
@@ -799,11 +800,12 @@ test('November 13 Space lobby 5 rank 2 AV-Zoliika is recorded once under histori
 test('November 15 Big Pig final screenshots preserve source completeness, canonical identities and one-line rules',()=>{
   const e=BASE.ledger.events.find(x=>x.id==='piggy|2026-11-15');
   assert(e&&e.status==='partial','unretrieved ninth AV-2 attachment requires partial status');
-  assert.equal(e.rows.length,68,'67 original player rows plus independently verified rank-5 AV-KKD');
+  assert.equal(e.rows.length,69,'68 previously accepted rows plus original-backed AV-OlRose');
   assert.equal(e.rows.filter(r=>r.metadata?.lobby==='MAIN').length,47);
   assert.equal(e.rows.filter(r=>r.metadata?.lobby==='AV2-MAIN').length,21);
   assert.equal(e.rows.filter(r=>r.clan==='AVENGERS').length,48);
-  assert.equal(e.rows.filter(r=>r.clan==='AV-2').length,20);
+  assert.equal(e.rows.filter(r=>r.clan==='AV-2').length,21);
+  assert.equal(e.rows.filter(r=>r.clan==='AV-2'&&r.player==='AV-OlRose').length,1);
   assert.equal(e.sources.filter(x=>x.startsWith('reviewed-image-sha256:')).length,13,'includes one overlapping seven-row supplement');
   assert.equal(e.rows.filter(r=>r.player==='AV-Abu//npjp').length,1);
   assert.equal(e.rows.find(r=>r.player==='AV-Abu//npjp').metadata.sourceDisplayName,'AV-Abu');
@@ -894,7 +896,7 @@ test('November 20 confirmed identity variants, two new members, and exact origin
   }
   const space=BASE.ledger.events.find(e=>e.id==='space|2026-11-20');
   assert.equal(space.rows.filter(row=>row.clan==='AVENGERS').length,49);
-  assert.equal(space.rows.filter(row=>row.clan==='AV-2').length,19);
+  assert.equal(space.rows.filter(row=>row.clan==='AV-2').length,20);
   assert.equal(space.rows.find(row=>row.player==='AV-SiFra')?.clan,'AVENGERS');
   for(const [name,rank,lobby,score,sparks,stars,sha] of [
     ['AV-V8',1,'A',490,375006,3750060,'2ddc7c3002779eb6402fe7c9b260b66fa12ce8bd226dd96962e644a1a891ce60'],
@@ -1027,9 +1029,11 @@ test('November 27 authoritative in-game roster corrections retain historical rec
 test('November 27 Big Pig preserves 49 eligible final ranks and canonical identities',()=>{
   const release=createRelease();
   const e=release.ledger.events.find(x=>x.id==='piggy|2026-11-27');
-  assert(e); assert.equal(e.rows.length,49); assert.equal(e.sources.length,2);
-  assert.equal(e.rows.reduce((s,r)=>s+r.score,0),902944);
-  assert.equal(e.rows.reduce((s,r)=>s+r.sparks,0),9025141);
+  assert(e); assert.equal(e.rows.length,72); assert.equal(e.sources.length,7);
+  const main=e.rows.filter(r=>r.clan==='AVENGERS');
+  assert.equal(main.length,49); assert.equal(e.rows.filter(r=>r.clan==='AV-2').length,23);
+  assert.equal(main.reduce((s,r)=>s+r.score,0),902944);
+  assert.equal(main.reduce((s,r)=>s+r.sparks,0),9025141);
   assert.equal(e.rows.find(r=>r.player==='AV.Elgatogordo').score,34200);
   assert.equal(e.rows.find(r=>r.player==='AV-Robcorp').score,14260);
   assert(!e.rows.some(r=>/FARTING/i.test(r.player)));

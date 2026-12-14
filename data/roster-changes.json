@@ -1,5 +1,5 @@
 {
-  "revision": 28,
+  "revision": 29,
   "changes": [
     {
       "kind": "add",
@@ -139,6 +139,11 @@
     {
       "kind": "add",
       "name": "AV-Havoc",
+      "status": "Active"
+    },
+    {
+      "kind": "add",
+      "name": "AV-BORNEO",
       "status": "Active"
     }
   ]

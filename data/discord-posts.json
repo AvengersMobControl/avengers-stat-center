@@ -431,6 +431,41 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Big Pig December 13 2026 results"
+    },
+    "weekly|weekly|2026-12-07|AVENGERS": {
+      "kind": "weekly",
+      "eventId": "weekly|2026-12-07",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Weekly_Recap_December_7_2026.png",
+      "sha256": "7b7b861f544edf3617d22126885adf8ec5afb3198fd80b1e6d6c81d3a3d5cbea",
+      "size": 2921403,
+      "template": "weekly-recap-poster-v1-20261109",
+      "body": "@everyone\n\n🗓️ **AVENGERS Weekly Recap — December 7–13** 🗓️\n\n**📊 The Week**\n16,253,697 known Sparks from 6 events (Space, four Flashes, Big Pig) — 53 distinct AVENGERS, 197 results, partial coverage.\n\n<:AV_Crown:1557571339500392568> **Top 5 Spark Contributors**\n1. AnotherRound — 1,355,784\n2. KKD — 1,163,375\n3. INTEN — 992,451\n4. ziyad — 845,769\n5. istanbuL — 743,404\n\n<:Silvericebluerocketemojicutout3:1566910561059475456> **Space Race (Dec 11)**\n49 racers, 6 lobbies — 5,381,650 Sparks, 20/46 above own average, 0 new distance PBs.\n\n<:Goldenglasspiggybankemoji2:1566910563437649951> **Four Piggy Flashes (Dec 8–9)**\n99 results, 43 unique racers — 1,028,335 Sparks, 48/90 above day average.\nPF1 INTEN 4,321 • PF2 INTEN 4,844 • PF3 Mendoria 3,002 • PF4 Nicefellow 6,043 lines\n\n<:AV_Piggy:1557571539392663593> **Big Pig (Dec 13)**\n49 AVENGERS results (partial coverage) — 9,843,712 Sparks, 976,363 team lines, 21/48 above own average.\nTop 5: AnotherRound 67,878 • KKD 65,651 • INTEN 63,565 • ziyad 51,810 • Nicefellow 46,004\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Milestones**\nKKD — 65,651 Piggy lines, a new PB (+50.3%)\nINTEN — 14,765 combined Flash Set lines, a new PB (+16.8%)\nDubai — Big Pig rank 16th → 9th\nAnotherRound — 1,355,784 Sparks this week, the clan's top earner\n\n0 new Space distance PBs • 7 new Flash Set day PBs • 6 new Piggy line PBs • 4 improved Piggy rank PBs\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-weekly-2026-11-09",
+      "description": "AVENGERS Weekly Recap December 7 2026 results",
+      "weekRefs": {
+        "space": "space|2026-12-11",
+        "flashSetId": "2026-12-08-A",
+        "piggy": "piggy|2026-12-13"
+      }
+    },
+    "ratings|ratings|2026-12-13|AVENGERS": {
+      "kind": "ratings",
+      "eventId": "ratings|2026-12-13",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Player_Ratings_December_13_2026.png",
+      "sha256": "ed2b846dab21a0f810a010816fe7cf51ae8dee48db1c99edcc5bfaab65366fd6",
+      "size": 3773273,
+      "template": "ratings-poster-v1-20261119",
+      "body": "@everyone\n\n⭐ **AVENGERS Player Power Ratings — December 13** ⭐\n\n**🏆 The Leaders**\n1. INTEN — 10.250\n2. Addicted — 10.125\n2. HarryBallsagna — 10.125\n\n**🔟 Perfect 10s**\nINTEN, Addicted, HarryBallsagna, KKD — Addicted joins the Perfect 10 club this week!\n\n**📈 Big Movers**\nJ 46th → 33rd (+13)\nOlRose 64th → 52nd (+12)\nJefhKintz05 66th → 56th (+10)\nno 60th → 53rd (+7)\nSquishy 37th → 30th (+7)\nEXCALIBUR 73rd → 67th (+6)\n\n**👑 New Crowns**\nINTEN — Gold: Flash Daily PB\nAddicted — Silver: Flash Daily PB\nAnotherRound — Silver: Piggy PB\n\n**👋 Welcome to the board**\nHavoc, Smile\n\n100 rated accounts — 51 current AVENGERS, 36 AV-2, 13 selected alumni.\n\nFull ratings: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-ratings-2026-11-19",
+      "description": "AVENGERS Player Power Ratings December 13 2026",
+      "ratingsRef": {
+        "snapshot": "data/ratings-history/ratings-2026-12-13.json",
+        "snapshotSha256": "fb84f0bc4e88ba7fc45d176b14646b8b4ba0423a450f6eb45b7bf727176f70fa"
+      }
     }
   }
 }

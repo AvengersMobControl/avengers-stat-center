@@ -418,6 +418,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Space Race December 11 2026 results"
+    },
+    "piggy|piggy|2026-12-13|AVENGERS": {
+      "kind": "piggy",
+      "eventId": "piggy|2026-12-13",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Big_Pig_December_13_2026.png",
+      "sha256": "16887b530623fd102b3fd9e148c8b9a8555e71ba9534de57203d3b418ec15a5a",
+      "size": 986322,
+      "template": "bigpig-poster-v3-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Big Pig — December 13** <:AV_Piggy:1557571539392663593>\n\n📊 **The Numbers**\n49 racers banked **976,363 lines** (avg **19,926**/racer) — up **+12.9%** on lines and **+12.9%** on average vs our last-4 Big Pig average! The AVENGERS lobby pot hit **98.54M Stars** — #4 of 20 lobby pots in the Arena era.\n\n<:AV_Crown:1557571339500392568> **Podium**\n🥇 AnotherRound — 67,878\n🥈 KKD — 65,651\n🥉 INTEN — 63,565\n\n<:AV_100:1557570343173099620> **Standout Story**\nKKD blew past her own PB by **+50.3%**, rocketing from 43,687 to **65,651** — now **#3 all-time**, while climbing from 3rd to 2nd place!\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n6 line PBs this race:\n• KKD — 65,651 (+50.3%)\n• Dubai — 28,761 (+30.8%)\n• no — 17,916 (+24.8%)\n• AnotherRound — 67,878 (+12.4%)\n• Nicefellow — 46,004 (+8.6%)\n• ziyad — 51,810 (+6.4%)\n24 of 48 returning racers beat their own average.\n\n<:AV_HighFive:1557570978815414322> **Welcome!**\nHavoc — straight in with 14,065 lines!\n\n🎯 **Milestones**\n49 cleared 5K, 38 cleared 10K, 16 cleared 20K, 8 cleared 30K, 5 cleared 40K, 4 cleared 50K (tied Arena-era best) and 3 cleared 60K — a new outright Arena-era high!\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Big Pig December 13 2026 results"
     }
   }
 }

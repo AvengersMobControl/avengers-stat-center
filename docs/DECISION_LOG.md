@@ -1,3 +1,9 @@
+## 2026-12-16 — Leader-directed roster changes and in-game comparison
+
+- Apply four confirmed current-status changes from the leader: AV-BigPapi, AV>Smile, and AV-ShielDBreaker to Inactive; AV-HarryBallsagna to AV-2. AV>Smile is a separate account from AV-SMILINGBANDIT, who appears on the supplied AVENGERS roster.
+- The in-game AVENGERS list has 48 names. After applying known aliases and the four directed changes, the December 13 ratings snapshot still lists AV-OlRose, AV-no, AV-J, and AV-Rita in AV-2 and AV-Robert as Inactive. AV-BORNEO is absent from the snapshot. It still lists AV-Adigarian, AV-DaG, AV-HN, AV-KNAVEN, AV-SiFra, and AV-Vadik-UA as Active. These are comparison findings for the leader to review.
+- Changes apply to current assignment. Historical event-time clans, scores, and rewards are preserved.
+
 ## 2026-12-13 (follow-up, posted 2026-12-14 ~01:55 UTC) — Weekly Recap + Ratings sent; leader confirmed the three earlier stuck slots; reconcile bug recurred a 4th time on the weekly recap
 
 - Leader confirmed live, mid-session: "They are confirmed posted. I thought we fixed that earlier this week. Do the remaining posts" — referring to the three slots this run's earlier pass had left `manual_reconciliation_required` (`piggy|2026-12-13`, `flash|2026-12-08-A`, `space|2026-12-11`; message IDs `1581842816449908766`, `1580964420262039742`, `1580964428591923201`, all already independently confirmed via `check_posted_reports`). Recorded all three as `active` using the schema-sanctioned `message_receipts.proof_method='human_attestation'` path (`verified_by='leader-human-attestation'`), the only path for a human to manually close a slot that automated reconciliation can't verify. Verified via a follow-up join query that all three now show `status:'active'`.

@@ -1,3 +1,7 @@
+## 2026-12-16 — Leader-directed roster changes and in-game comparison
+
+The four leader-directed status changes are recorded in roster revisions 29–32. The current comparison and open membership discrepancies are in [DECISION_LOG.md](DECISION_LOG.md#2026-12-16--leader-directed-roster-changes-and-in-game-comparison).
+
 ## 2026-11-27 — Leader-confirmed 50/50 in-game current roster
 
 - Leader provided screenshots of 50 AVENGERS members. Correct current assignments only: AV-Chuck -> AV-2; AV-SiFra and AV-WolfLegend -> AVENGERS; AV-FARTING-ALBERT is a new AVENGERS member. Earlier leader-confirmed IrmaFerkengerd is the same existing account now displayed as AV.Elgatogordo, preserving its past results.

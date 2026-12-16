@@ -1,5 +1,5 @@
 {
-  "revision": 28,
+  "revision": 32,
   "changes": [
     {
       "kind": "add",
@@ -140,6 +140,26 @@
       "kind": "add",
       "name": "AV-Havoc",
       "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-BigPapi",
+      "status": "Inactive"
+    },
+    {
+      "kind": "status",
+      "name": "AV>Smile",
+      "status": "Inactive"
+    },
+    {
+      "kind": "status",
+      "name": "AV-ShielDBreaker",
+      "status": "Inactive"
+    },
+    {
+      "kind": "status",
+      "name": "AV-HarryBallsagna",
+      "status": "AV2"
     }
   ]
 }

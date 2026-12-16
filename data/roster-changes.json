@@ -1,5 +1,5 @@
 {
-  "revision": 32,
+  "revision": 44,
   "changes": [
     {
       "kind": "add",
@@ -159,6 +159,66 @@
     {
       "kind": "status",
       "name": "AV-HarryBallsagna",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-OlRose",
+      "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-no",
+      "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-J",
+      "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-Rita",
+      "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-Robert",
+      "status": "Active"
+    },
+    {
+      "kind": "add",
+      "name": "AV-BORNEO",
+      "status": "Active"
+    },
+    {
+      "kind": "status",
+      "name": "AV-Adigarian",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-DaG",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-HN",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-KNAVEN",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-SiFra",
+      "status": "AV2"
+    },
+    {
+      "kind": "status",
+      "name": "AV-Vadik-UA",
       "status": "AV2"
     }
   ]

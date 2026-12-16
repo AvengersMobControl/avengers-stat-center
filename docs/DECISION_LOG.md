@@ -1,3 +1,8 @@
+## 2026-12-16 — AVENGERS and AV-2 roster reconciliation
+
+- At the leader’s direction, set AV-OlRose, AV-no, AV-J, AV-Rita, and AV-Robert to Active and add AV-BORNEO as a new Active member. Move AV-Adigarian, AV-DaG, AV-HN, AV-KNAVEN, AV-SiFra, and AV-Vadik-UA to AV-2. The changes are roster revisions 33–44.
+- AV-Robert appears in approved December AVENGERS event results. No earlier explicit inactive decision for AV-Robert was found in the roster changes or project records. The release builder defaults event-only roster candidates to Inactive until they receive a current assignment.
+
 ## 2026-12-16 — Leader-directed roster changes and in-game comparison
 
 - Apply four confirmed current-status changes from the leader: AV-BigPapi, AV>Smile, and AV-ShielDBreaker to Inactive; AV-HarryBallsagna to AV-2. AV>Smile is a separate account from AV-SMILINGBANDIT, who appears on the supplied AVENGERS roster.

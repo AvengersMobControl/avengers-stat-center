@@ -1,3 +1,8 @@
+## 2026-12-16 — Private Kraken analytical reconciliation
+
+- Resumed the leader-requested November private battle-data reconciliation. Keep raw member submissions and published actual event scores unchanged; leader-directed analytical adjustments are separate from the source records. Missing observations are not zero damage, and estimates are identified separately from recorded observations.
+- Analysis was returned privately to the leader. No master workbook import or public strategy publication was performed; detailed inputs, classifications, adjustments and outputs remain private under the existing Kraken strategy access policy.
+
 ## 2026-12-16 — AVENGERS and AV-2 roster reconciliation
 
 - At the leader’s direction, set AV-OlRose, AV-no, AV-J, AV-Rita, and AV-Robert to Active and add AV-BORNEO as a new Active member. Move AV-Adigarian, AV-DaG, AV-HN, AV-KNAVEN, AV-SiFra, and AV-Vadik-UA to AV-2. The changes are roster revisions 33–44.

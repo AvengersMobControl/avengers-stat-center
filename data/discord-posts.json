@@ -466,6 +466,32 @@
         "snapshot": "data/ratings-history/ratings-2026-12-13.json",
         "snapshotSha256": "fb84f0bc4e88ba7fc45d176b14646b8b4ba0423a450f6eb45b7bf727176f70fa"
       }
+    },
+    "flash|flash|2026-12-15-A|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-12-15-A",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_December_15_2026.png",
+      "sha256": "5a81bb731667ad742df807f45ce8fb43e666b03b2d78990d8ac4b843fb5608ea",
+      "size": 1271826,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n⚡ **AVENGERS Piggy Flashes — December 15–16** ⚡\n\n<:Goldenglasspiggybankemoji2:1566910563437649951> **The Numbers**\n39 racers • 94 PF results • 130,359 total lines (-3.0% vs 4-set avg) • avg/player 3,343 lines (-0.5% vs avg)\n9,078,976 Stars earned • 907,903 Sparks earned\n\n👑 **Standout Pot**\nPF4: 3.17M Stars — #1 AV-INTEN, 87.2% AVENGERS share, all-time rank #11/201, Arena-era #11/77\n\n**PF Winners**\nPF1: AV-JAMO (2.03M pot) · PF2: AV-INTEN (2.52M pot) · PF3: AV-V8 (2.92M pot) · PF4: AV-INTEN (3.17M pot)\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nAV-INTEN led the whole set with 12,022 lines and 728,615 Stars — all-time rank #9/1,867, Arena-era #9/866, 37 all-time 1sts, 85 podiums.\nAV-JAMO logged the set's biggest jump: +172.8% vs his own average (6,198 vs 2,272 avg over 6 sets).\nLeague Flash Lines & Sparks leader: AV-INTEN, 61,004 lines / 383,885 Sparks.\n\n<:Polishedbluesparkemoji1:1566910553358598175> **Personal Bests** — 5 new\nSet totals: AV-JAMO 6,198 (+74.0%), AV-Havoc 4,374 (+36.5%), AV-Nicefellow 6,365 (+5.3%)\nSingle-Flash: AV-Havoc PF3 2,261 (+43.6%), AV-SB PF4 4,158 (+1.1%)\n22/38 beat their own set average; 47/91 beat their own single-Flash average.\n\n<:AV_ThumbsUp:1557571088488206356> **Welcome** AV-BORNEO — first tracked Piggy Flash, 2,518 lines across 3 PFs (best PF4: 1,391 lines, 178,699 Stars)!\n\n<:AV_100:1557570343173099620> **Milestones** — 34 players cleared 1K+ lines (T-#4/21), 15 cleared 3K+ (T-#9/21), 1 cleared 10K+ (T-#5/21)\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes December 15 2026 results"
+    },
+    "space|space|2026-12-18|AVENGERS": {
+      "kind": "space",
+      "eventId": "space|2026-12-18",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Space_Race_December_18_2026.png",
+      "sha256": "b98b233430ecb8070fe8e4781f7032fbcd9937b8f8488d9e20b31d47ded3a2e0",
+      "size": 1367266,
+      "template": "space-poster-v4-20261026-candidate",
+      "body": "@everyone\n🚀 **AVENGERS Space Race — December 18** 🚀\n\n<:Silvericebluerocketemojicutout3:1566910561059475456> **The Numbers**\n48 racers • 7 lobbies • 6,792.6B lightyears (-30.2% vs 4-race avg) • avg/racer 141.5B (-28.4% vs avg)\n48,594,321 Stars earned • 4,860,563 Sparks earned\n\n👑 **Standout Lobby Pot**\nL5: 11.92M Stars — #1 AV-istanbuL, 100% AVENGERS share, 9/9 racers, 1,626.5B lightyears\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nAV-istanbuL topped the whole race at 419.3B lightyears — all-time rank #63/1,997, Arena-era #63/1,114.\nAV-Mr.Mar.Berry posted the race's biggest jump: +113.7% vs his own average (83.0B vs 38.8B across 40 races).\nLeague Space leaders this cycle: AV-AnotherRound — 2,583.9B distance and 2,046,736 Sparks.\n\n<:Polishedbluesparkemoji1:1566910553358598175> **Personal Bests** — 4 new\nAV-Havoc 185.2B (+83.0%), AV-Dubai 339.8B (+25.2%), AV-istanbuL 419.3B (+15.6%), AV-Robert 157.2B (+6.4%)\n18/47 returning racers beat their own average.\n\n<:AV_ThumbsUp:1557571088488206356> **Welcome** AV-BORNEO — first tracked Space Race, 2nd in lobby at 96.9B lightyears, 437,670 Stars!\n\n<:AV_HighFive:1557570978815414322> **Effort Shoutout** (lowest Sparks/billion LY, 100B+ raced): AV-SB (380.8 Sp/B), AV-SMILINGBANDIT (476.0 Sp/B), AV-Rita (586.5 Sp/B) — grinding hard for smaller payouts, nice work!\n\n<:AV_100:1557570343173099620> **Milestones** — 29 racers cleared 100B+ (T-#14/20), 9 cleared 200B+ (T-#18/20), 2 cleared 400B+ (T-#13/20)\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Space Race December 18 2026 results"
     }
   }
 }

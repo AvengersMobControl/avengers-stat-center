@@ -2,6 +2,25 @@
 const auth=require('../../server/kraken-entry-auth.cjs');
 const store=require('../../server/kraken-entry-store.cjs');
 const identities=require('../../server/kraken-entry-identity.cjs');
+async function profilesFor(q,user,event){
+ const existing=await store.existingProfiles(q,user.id,event);
+ let linked;
+ try{linked=await identities.linkedProfiles(user.id);}
+ catch{
+  // An identity lookup outage is not a membership denial. Resume only
+  // this Discord user's existing event runs; allow self-reported new names.
+  linked=existing.filter(x=>typeof x==='string'&&!identities.isReportedProfile(x));
+  console.warn('Private Kraken identity lookup temporarily unavailable; allowing member-owned entry');
+ }
+ return identities.entryProfiles(linked,existing);
+}
+async function initState(q,user,event,requested){
+ const profiles=await profilesFor(q,user,event);
+ const selected=identities.selectEntryProfile(profiles,requested);
+ return {event,testMode:process.env.AVENGERS_KRAKEN_TEST_MODE==='true',who:{name:user.username,admin:await auth.isReviewer(user)},
+  profiles,selectedProfile:selected,routes:await store.routes(q,event),loadouts:await store.loadouts(q),
+  ...(selected?await store.current(q,user.id,event,identities.storageProfile(selected)):{run:null,battles:[],next:null,lookupIssue:null})};
+}
 module.exports=async function handler(req,res){
  auth.headers(res);
  if(!['GET','POST'].includes(req.method))return auth.json(res,405,{error:'Method not allowed'});
@@ -14,12 +33,7 @@ module.exports=async function handler(req,res){
   if(req.method==='GET'){
    const mode=String(req.query?.mode||'init');
    if(mode==='init'){
-    const profiles=await identities.linkedProfiles(user.id);
-    const selected=identities.selectProfile(profiles,req.query?.profile);
-    return auth.json(res,200,{
-     event,testMode:process.env.AVENGERS_KRAKEN_TEST_MODE==='true',who:{name:user.username,admin:await auth.isReviewer(user)},
-     profiles,selectedProfile:selected,
-     routes:await store.routes(q,event),loadouts:await store.loadouts(q),...(await store.current(q,user.id,event,selected))});
+    return auth.json(res,200,await initState(q,user,event,req.query?.profile));
    }
    if(!await auth.isReviewer(user))return auth.json(res,403,{error:'Reviewer access required'});
    const selected=await store.reviewEvent(q,event,req.query?.event);
@@ -47,8 +61,20 @@ module.exports=async function handler(req,res){
    if(!await auth.isReviewer(user))return auth.json(res,403,{error:'Reviewer access required'});
    return auth.json(res,200,{runs:await store.reviewAction(q,user,event,body.action,body)});
   }
-  const profiles=await identities.linkedProfiles(user.id);
-  const profile=identities.selectProfile(profiles,body.profile,body.action==='start');
+  const profiles=await profilesFor(q,user,event);
+  if(body.action==='nameAccount'){
+   let key=identities.reportedProfileKey(body.name);
+   const attach=body.attachLegacy===true;
+   const matching=profiles.find(p=>p!==identities.LEGACY_PROFILE&&
+    (identities.reportedName(p)||p).toLowerCase()===identities.reportedName(key).toLowerCase());
+   if(matching&&!attach)return auth.json(res,200,await initState(q,user,event,matching));
+   if(matching&&attach)return auth.json(res,409,{error:'That name already has an account option. Select it or enter a different name to preserve the unnamed run.'});
+   if(attach&&!profiles.includes(identities.LEGACY_PROFILE))return auth.json(res,409,{error:'No unnamed run to rename'});
+   await store.nameAccount(q,user,event,key,attach);
+   return auth.json(res,200,await initState(q,user,event,key));
+  }
+  const selected=identities.selectEntryProfile(profiles,body.profile,true);
+  const profile=identities.storageProfile(selected);
   let result;
   if(body.action==='start')result=await store.start(q,user,event,String(body.routeId||''),profile);
   else if(body.action==='save')result=await store.save(q,user,event,profile,body);

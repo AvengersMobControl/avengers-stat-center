@@ -19,11 +19,16 @@ function sessionFromRequest(req,env=process.env){
 async function authenticate(req,env=process.env,httpFetch=fetch){
  const member=sessionFromRequest(req,env);
  if(!member)return null;
- if(!/^\d{17,22}$/.test(String(env.DISCORD_GUILD_ID||''))||!env.DISCORD_BOT_TOKEN)return null;
+ return verifyMembership(member,env,httpFetch);
+}
+async function verifyMembership(member,env=process.env,httpFetch=fetch){
+ if(!member||!/^\d{17,22}$/.test(String(member.id||'')))return null;
+ if(!/^\d{17,22}$/.test(String(env.DISCORD_GUILD_ID||''))||!env.DISCORD_BOT_TOKEN)throw Error('Discord membership service not configured');
  const r=await httpFetch('https://discord.com/api/v10/guilds/'+env.DISCORD_GUILD_ID+
   '/members/'+member.id,{headers:{Authorization:'Bot '+env.DISCORD_BOT_TOKEN},
     signal:AbortSignal.timeout(8000)});
- if(r.status!==200)return null;
+ if(r.status===404)return null;
+ if(r.status!==200)throw Error('Discord membership verification temporarily unavailable ('+r.status+')');
  const guildMember=await r.json();
  if(String(guildMember?.user?.id)!==member.id)return null;
  return {...member,roles:Array.isArray(guildMember.roles)?guildMember.roles:[]};
@@ -51,4 +56,4 @@ function headers(res){
  res.setHeader('X-Frame-Options','DENY');
 }
 function json(res,status,data){headers(res);return res.status(status).json(data);}
-module.exports={sessionFromRequest,authenticate,isReviewer,guardPost,headers,json};
+module.exports={sessionFromRequest,authenticate,verifyMembership,isReviewer,guardPost,headers,json};

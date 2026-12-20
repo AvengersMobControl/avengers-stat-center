@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const krakenAuth=require('../../../server/kraken-entry-auth.cjs');
 
 function origin(req){
   const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
@@ -73,19 +74,27 @@ module.exports = async function handler(req,res){
   const token=await tokenRes.json();
   const headers={Authorization:`Bearer ${token.access_token}`};
 
+  const krakenEntry=stored.returnTo==='/api/kraken/form';
   const [userRes,guildsRes]=await Promise.all([
     fetch('https://discord.com/api/v10/users/@me',{headers}),
-    fetch('https://discord.com/api/v10/users/@me/guilds',{headers})
+    krakenEntry?Promise.resolve(null):fetch('https://discord.com/api/v10/users/@me/guilds',{headers})
   ]);
-  if(!userRes.ok || !guildsRes.ok){
+  if(!userRes.ok || (!krakenEntry&&!guildsRes.ok)){
     res.setHeader('Set-Cookie',clearState());
     res.status(401).send('Discord account information could not be verified.');
     return;
   }
 
   const user=await userRes.json();
-  const guilds=await guildsRes.json();
-  const isMember=Array.isArray(guilds) && guilds.some(g=>String(g.id)===String(guildId));
+  let isMember=false;
+  if(krakenEntry){
+    // Check the target guild directly instead of relying on the potentially paginated guild list.
+    try{isMember=Boolean(await krakenAuth.verifyMembership({id:String(user.id),username:user.global_name||user.username||'Discord member'}));}
+    catch{res.setHeader('Set-Cookie',clearState());return res.status(503).send('Discord membership verification temporarily unavailable. Reopen the Kraken entry link to retry.');}
+  }else{
+    const guilds=await guildsRes.json();
+    isMember=Array.isArray(guilds) && guilds.some(g=>String(g.id)===String(guildId));
+  }
   if(!isMember){
     res.setHeader('Set-Cookie',clearState());
     res.status(403).send('Access is limited to members of the AVENGERS Discord server.');

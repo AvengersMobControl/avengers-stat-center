@@ -1,3 +1,7 @@
+## 2026-12-20 — Private Kraken member access and self-reported identities
+
+- Leader requested that verified server members be able to enter private scores without a pre-existing game-account binding. Added event- and submitter-scoped self-reported game names, separate additional account runs, and an explicit way to name an existing unnamed draft/pending run without discarding its battles. Self-reported names stay unverified in review and CSV; no identity links are created and historical or other members' submissions are not changed. Kraken-specific sign-in directly verifies target-server membership and distinguishes temporary Discord verification failure from nonmembership. Guest sessions remain denied and leader-only export remains unchanged.
+
 ## 2026-12-19 — Event-isolated private Kraken intake
 
 - Leader requested a fresh event and archive of November submissions. Added event-scoped private route/map catalogs and an additional loadout selection, plus leader-only read-only historical review and event-specific CSV downloads. Existing submissions and route snapshots remain unchanged; test exports remain explicitly marked. Private route details and data are not committed to the public repository. No master import or Discord posting.

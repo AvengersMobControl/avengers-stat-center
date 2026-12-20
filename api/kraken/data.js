@@ -19,21 +19,22 @@ module.exports=async function handler(req,res){
     return auth.json(res,200,{
      event,testMode:process.env.AVENGERS_KRAKEN_TEST_MODE==='true',who:{name:user.username,admin:await auth.isReviewer(user)},
      profiles,selectedProfile:selected,
-     routes:await store.routes(q),...(await store.current(q,user.id,event,selected))});
+     routes:await store.routes(q,event),loadouts:await store.loadouts(q),...(await store.current(q,user.id,event,selected))});
    }
    if(!await auth.isReviewer(user))return auth.json(res,403,{error:'Reviewer access required'});
-   if(mode==='review')return auth.json(res,200,{event,runs:await store.reviewList(q,event)});
+   const selected=await store.reviewEvent(q,event,req.query?.event);
+   if(mode==='review')return auth.json(res,200,{event:selected.key,archived:selected.archived,events:selected.events,runs:await store.reviewList(q,selected.key,selected.archived)});
    if(mode==='review-csv'){
-    const csv=await store.exportReview(q,event);
+    const csv=await store.exportReview(q,selected.key,selected.archived);
     res.setHeader('Content-Type','text/csv; charset=utf-8');
     res.setHeader('Content-Disposition','attachment; filename="avengers-kraken-'+
-     (process.env.AVENGERS_KRAKEN_TEST_MODE==='true'?'TEST-REVIEW-DO-NOT-IMPORT-':'review-')+event+'.csv"');
+     (selected.testMode?'TEST-REVIEW-DO-NOT-IMPORT-':'review-')+selected.key+'.csv"');
     return res.status(200).send(csv);
    }
    if(mode==='csv'){
-    const csv=await store.exportApproved(q,event);
+    const csv=await store.exportApproved(q,selected.key);
     res.setHeader('Content-Type','text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition','attachment; filename="avengers-kraken-'+(process.env.AVENGERS_KRAKEN_TEST_MODE==='true'?'TEST-DO-NOT-IMPORT-':'approved-')+event+'.csv"');
+    res.setHeader('Content-Disposition','attachment; filename="avengers-kraken-'+(selected.testMode?'TEST-DO-NOT-IMPORT-':'approved-')+selected.key+'.csv"');
     return res.status(200).send(csv);
    }
    return auth.json(res,404,{error:'Unknown mode'});
@@ -41,6 +42,7 @@ module.exports=async function handler(req,res){
   const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
   if(!body||typeof body!=='object'||Array.isArray(body)||JSON.stringify(body).length>3500)
    return auth.json(res,400,{error:'Invalid request body'});
+  if(body.event!==event)return auth.json(res,409,{error:'Kraken event changed. Refresh the form before continuing.'});
   if(['edit','approve','reject','exported'].includes(body.action)){
    if(!await auth.isReviewer(user))return auth.json(res,403,{error:'Reviewer access required'});
    return auth.json(res,200,{runs:await store.reviewAction(q,user,event,body.action,body)});

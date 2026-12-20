@@ -17,12 +17,17 @@ function checkEvent(env){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(k))fault('Kraken event is not opened for entries yet',503);
  return k;
 }
-async function routes(q){
- const rows=await q('SELECT route_id,title,revision FROM '+SCHEMA+'.routes WHERE active=true ORDER BY title');
+async function routes(q,event){
+ const rows=await q('SELECT route_id,title,revision FROM '+SCHEMA+'.event_routes WHERE event_key=$1 AND active=true ORDER BY title',[event]);
  return [{id:'custom',title:'Custom Route'},...rows.map(r=>({id:r.route_id,title:r.title,revision:r.revision}))];
 }
-async function sequence(q){
- const rows=await q('SELECT tickets_left,map_code FROM '+SCHEMA+'.map_sequence');
+async function loadouts(q){
+ const rows=await q('SELECT code,title FROM '+SCHEMA+'.loadout_catalog ORDER BY code');
+ return rows.map(r=>({code:r.code,title:r.title}));
+}
+async function loadoutCodes(q){return (await loadouts(q)).map(r=>r.code);}
+async function sequence(q,event){
+ const rows=await q('SELECT tickets_left,map_code FROM '+SCHEMA+'.event_map_sequence WHERE event_key=$1',[event]);
  return Object.fromEntries(rows.map(r=>[String(r.tickets_left),r.map_code]));
 }
 function privateLastMapChoices(env=process.env){
@@ -45,7 +50,7 @@ async function current(q,user,event,canonicalName=null){
  const battles=await getBattles(q,run.id);
  let next=null,lookupIssue=null;
  if(run.status==='draft'){
-  try{next=nextBattle(run,battles,await sequence(q),privateLastMapChoices());}
+  try{next=nextBattle(run,battles,await sequence(q,event),privateLastMapChoices(),await loadoutCodes(q));}
   catch(e){lookupIssue=e.message;}
  }
  return {run:{id:run.id,status:run.status,routeId:run.customized?'custom':run.route_id||'custom',
@@ -57,10 +62,10 @@ async function start(q,user,event,routeId,canonicalName=null){
  if(!/^(custom|[a-z0-9_-]{2,40})$/.test(routeId||''))fault('Select a valid route');
  let name=null,version=null,snapshot=null;
  if(routeId!=='custom'){
-  const rows=await q('SELECT revision,steps FROM '+SCHEMA+'.routes WHERE route_id=$1 AND active=true',[routeId]);
+  const rows=await q('SELECT revision,steps FROM '+SCHEMA+'.event_routes WHERE route_id=$1 AND event_key=$2 AND active=true',[routeId,event]);
   if(rows.length!==1)fault('That route is not available',404);
   name=routeId;version=Number(rows[0].revision);
-  snapshot=stepsFor(rows[0].steps).map(s=>({map:s.map,ticketsUsed:s.ticketsUsed,loadout:s.loadout}));
+  snapshot=stepsFor(rows[0].steps,await loadoutCodes(q)).map(s=>({map:s.map,ticketsUsed:s.ticketsUsed,loadout:s.loadout}));
  }
  const existing=await own(q,user.id,event,canonicalName);
  if(existing){
@@ -82,8 +87,8 @@ async function save(q,user,event,canonicalName,input){
  const run=await own(q,user.id,event,canonicalName);
  if(!run||run.status!=='draft')fault('No editable Kraken draft',409);
  const battles=await getBattles(q,run.id);
- const next=nextBattle(run,battles,await sequence(q),privateLastMapChoices());
- const b=validateBattle(input,next);
+ const next=nextBattle(run,battles,await sequence(q,event),privateLastMapChoices(),await loadoutCodes(q));
+ const b=validateBattle(input,next,await loadoutCodes(q));
  const becomesCustom=Boolean(run.route_snapshot&&!run.customized&&
   next.autoTickets!==null&&b.ticketsUsed!==next.autoTickets);
  // The server recomputes all fields; client-supplied map, player or battle numbers are ignored.
@@ -112,7 +117,7 @@ async function submit(q,user,event,canonicalName){
  if(!run||run.status!=='draft')fault('No editable draft',409);
  const battles=await getBattles(q,run.id);
  if(!progress(battles).complete)fault('Use all 56 tickets before submitting',409);
- if(run.route_snapshot&&!run.customized&&battles.length!==stepsFor(run.route_snapshot).length)
+ if(run.route_snapshot&&!run.customized&&battles.length!==stepsFor(run.route_snapshot,await loadoutCodes(q)).length)
   fault('Preset route is incomplete',409);
  const rows=await q("UPDATE "+SCHEMA+".runs SET status='pending',submitted_at=now(),updated_at=now() WHERE id=$1 AND discord_user_id=$2 AND status='draft' RETURNING id",
   [run.id,user.id]);
@@ -145,7 +150,7 @@ async function editBattle(q,user,event,canonicalName,input){
  const previous=progress(earlier);
  if(previous.remaining!==Number(old.tickets_left))fault('Stored ticket balances are inconsistent',409);
  const changed=validateBattle(input,{complete:false,nextNumber:number,
-  remaining:previous.remaining,map:old.map_code,autoTickets:null,autoLoadout:null});
+  remaining:previous.remaining,map:old.map_code,autoTickets:null,autoLoadout:null},await loadoutCodes(q));
  const changedTickets=changed.ticketsUsed!==Number(old.tickets_used);
  const later=battles.length-number;
  const becomesCustom=Boolean(changedTickets&&run.route_snapshot&&!run.customized);
@@ -183,8 +188,20 @@ async function editBattle(q,user,event,canonicalName,input){
  return current(q,user.id,event,canonicalName);
 }
 
-async function reviewList(q,event){
- const rows=await q('SELECT id,event_key,discord_user_id,discord_username,canonical_name,route_id,customized,status,submitted_at,reviewed_at,reviewed_by,review_note FROM '+SCHEMA+'.runs WHERE event_key=$1 AND status<>$2 ORDER BY submitted_at DESC NULLS LAST LIMIT 200',[event,'draft']);
+async function events(q,activeEvent){
+ const rows=await q('SELECT event_key,test_mode FROM '+SCHEMA+'.events WHERE event_key<=$1 ORDER BY event_key DESC',[activeEvent]);
+ return rows.map(r=>({key:r.event_key,testMode:Boolean(r.test_mode),archived:r.event_key!==activeEvent}));
+}
+async function reviewEvent(q,activeEvent,requested){
+ const key=requested===undefined||requested===null||requested===''?activeEvent:String(requested);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(key))fault('Invalid review event');
+ const list=await events(q,activeEvent);
+ const selected=list.find(e=>e.key===key);
+ if(!selected)fault('Review event not found',404);
+ return {...selected,events:list};
+}
+async function reviewList(q,event,includeDrafts=false){
+ const rows=await q('SELECT id,event_key,discord_user_id,discord_username,canonical_name,route_id,customized,status,submitted_at,reviewed_at,reviewed_by,review_note FROM '+SCHEMA+'.runs WHERE event_key=$1 AND ($2::boolean OR status<>$3) ORDER BY submitted_at DESC NULLS LAST LIMIT 200',[event,includeDrafts,'draft']);
  const ids=rows.map(r=>r.id);
  const details=await Promise.all(ids.map(id=>getBattles(q,id)));
  return rows.map((run,i)=>({...run,battles:details[i]}));
@@ -217,10 +234,10 @@ async function reviewAction(q,reviewer,event,action,input){
  }else fault('Unknown review action');
  return reviewList(q,event);
 }
-async function exportReview(q,event){
+async function exportReview(q,event,includeDrafts=false){
  // Private leader-only review export: show *all* submitted statuses, including
  // pending rows. Never require approval simply to inspect the input.
- const runs=await reviewList(q,event);
+ const runs=await reviewList(q,event,includeDrafts);
  const lines=[['Event','Status','Canonical Player','Discord Username','Discord User ID',
   'Run ID','Route','Original Preset','Submitted At','Reviewed At','Review Note',
   'Battles in Run','Tickets Used in Run','Total Damage (M)','Run DPT (M)',
@@ -253,4 +270,4 @@ async function exportApproved(q,event){
  }
  return safeCsv(lines);
 }
-module.exports={connection,checkEvent,routes,sequence,current,start,save,undo,reopen,editBattle,submit,reviewList,reviewAction,exportReview,exportApproved};
+module.exports={connection,checkEvent,routes,loadouts,sequence,current,start,save,undo,reopen,editBattle,submit,events,reviewEvent,reviewList,reviewAction,exportReview,exportApproved};

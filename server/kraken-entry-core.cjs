@@ -3,13 +3,13 @@
 const ALLOWED_TICKETS=Object.freeze([1,3,5,10]);
 const LOADOUTS=Object.freeze(['SR','GC']);
 function fault(message,code=400){const e=new Error(message);e.status=code;throw e;}
-function stepsFor(route){
+function stepsFor(route,allowedLoadouts=LOADOUTS){
  if(route===null||route===undefined)return null;
  if(!Array.isArray(route)||route.length<1||route.length>56)fault('Private preset route is incomplete',503);
  let remaining=56;
  const steps=[];
  for(const s of route){
-  if(!s||!ALLOWED_TICKETS.includes(Number(s.ticketsUsed))||!LOADOUTS.includes(s.loadout)||
+  if(!s||!ALLOWED_TICKETS.includes(Number(s.ticketsUsed))||!allowedLoadouts.includes(s.loadout)||
     !/^M([1-9]|10)$/.test(s.map||'')||Number(s.ticketsUsed)>remaining)fault('Invalid private preset route',503);
   steps.push({ticketsLeft:remaining,map:s.map,ticketsUsed:Number(s.ticketsUsed),loadout:s.loadout});
   remaining-=Number(s.ticketsUsed);
@@ -28,12 +28,12 @@ function progress(battles){
  }
  return {remaining,nextNumber:battles.length+1,complete:remaining===0};
 }
-function nextBattle(run,battles,mapSequence,possibleLastMaps=[]){
+function nextBattle(run,battles,mapSequence,possibleLastMaps=[],allowedLoadouts=LOADOUTS){
  const p=progress(battles);
  if(p.complete)return {complete:true,remaining:0,nextNumber:p.nextNumber};
  let auto=null;
  if(run.route_snapshot&&!run.customized){
-  const s=stepsFor(run.route_snapshot);
+  const s=stepsFor(run.route_snapshot,allowedLoadouts);
   auto=s[battles.length]||null;
   if(!auto||auto.ticketsLeft!==p.remaining)fault('Preset and prior battles disagree',409);
  }
@@ -48,7 +48,7 @@ function nextBattle(run,battles,mapSequence,possibleLastMaps=[]){
  return {...p,map:map||null,allowedMaps,
   autoTickets:auto?.ticketsUsed||null,autoLoadout:auto?.loadout||null};
 }
-function validateBattle(input,next){
+function validateBattle(input,next,allowedLoadouts=LOADOUTS){
  if(next.complete)fault('All tickets are already accounted for',409);
  // Preset entries are initial suggestions, not locked input values. An
  // explicit ticket override promotes the whole run to Custom Route.
@@ -58,7 +58,7 @@ function validateBattle(input,next){
  const rawDamage=String(input.damage??'').trim();
  const damage=Number(rawDamage);
  if(!ALLOWED_TICKETS.includes(used)||used>next.remaining)fault('Invalid tickets used');
- if(!LOADOUTS.includes(loadout))fault('Choose SR or GC');
+ if(!allowedLoadouts.includes(loadout))fault('Choose SR or GC or another configured loadout');
  if(!/^(?:\d+|\d*\.\d{1,3})$/.test(rawDamage)||
    !Number.isFinite(damage)||damage<0||damage>999999999999)
    fault('Enter a valid damage amount in millions, up to 3 decimals');

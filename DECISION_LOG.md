@@ -1,3 +1,7 @@
+## 2026-12-19 — Event-isolated private Kraken intake
+
+- Leader requested a fresh event and archive of November submissions. Added event-scoped private route/map catalogs and an additional loadout selection, plus leader-only read-only historical review and event-specific CSV downloads. Existing submissions and route snapshots remain unchanged; test exports remain explicitly marked. Private route details and data are not committed to the public repository. No master import or Discord posting.
+
 ## 2026-12-19 — Private compiled-source reconciliation and route analysis
 
 - Leader accepted the player-compiled source as authoritative for the pending private import. Corrected the transcription discrepancy and replaced the two interim imputed values with the player's documented estimates; verified the full total and map sequence. Recomputed private map averages and optimized ticket allocation using the established November rules. No master workbook import, public strategy publication, website score change, or production preset change was performed.

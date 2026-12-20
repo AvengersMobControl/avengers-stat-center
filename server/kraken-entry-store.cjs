@@ -55,7 +55,7 @@ async function nameAccount(q,user,event,key,attachLegacy=false){
   if(!old||!['draft','pending'].includes(old.status))fault('No unnamed draft or pending run to name',409);
   const changed=await q('UPDATE '+SCHEMA+'.runs SET canonical_name=$4,updated_at=now() WHERE id=$1 AND discord_user_id=$2 AND event_key=$3 AND canonical_name IS NULL AND status IN (\'draft\',\'pending\') RETURNING id',[old.id,user.id,event,key]);
   if(changed.length!==1)fault('Run changed; refresh the form',409);
-  await audit(q,old.id,user.id,'name_unlinked_run',{reportedName:identity.reportedName(key)});
+  await audit(q,old.id,user.id,'start',{kind:'name_unlinked_run',reportedName:identity.reportedName(key)});
  }else if(!existing){
   await start(q,user,event,'custom',key);
  }

@@ -3,8 +3,16 @@ const auth=require('../../server/kraken-entry-auth.cjs');
 const store=require('../../server/kraken-entry-store.cjs');
 const identities=require('../../server/kraken-entry-identity.cjs');
 async function profilesFor(q,user,event){
- const linked=await identities.linkedProfiles(user.id);
- return identities.entryProfiles(linked,await store.existingProfiles(q,user.id,event));
+ const existing=await store.existingProfiles(q,user.id,event);
+ let linked;
+ try{linked=await identities.linkedProfiles(user.id);}
+ catch{
+  // An identity lookup outage is not a membership denial. Resume only
+  // this Discord user's existing event runs; allow self-reported new names.
+  linked=existing.filter(x=>typeof x==='string'&&!identities.isReportedProfile(x));
+  console.warn('Private Kraken identity lookup temporarily unavailable; allowing member-owned entry');
+ }
+ return identities.entryProfiles(linked,existing);
 }
 async function initState(q,user,event,requested){
  const profiles=await profilesFor(q,user,event);
@@ -55,8 +63,12 @@ module.exports=async function handler(req,res){
   }
   const profiles=await profilesFor(q,user,event);
   if(body.action==='nameAccount'){
-   const key=identities.reportedProfileKey(body.name);
+   let key=identities.reportedProfileKey(body.name);
    const attach=body.attachLegacy===true;
+   const matching=profiles.find(p=>p!==identities.LEGACY_PROFILE&&
+    (identities.reportedName(p)||p).toLowerCase()===identities.reportedName(key).toLowerCase());
+   if(matching&&!attach)return auth.json(res,200,await initState(q,user,event,matching));
+   if(matching&&attach)return auth.json(res,409,{error:'That name already has an account option. Select it or enter a different name to preserve the unnamed run.'});
    if(attach&&!profiles.includes(identities.LEGACY_PROFILE))return auth.json(res,409,{error:'No unnamed run to rename'});
    await store.nameAccount(q,user,event,key,attach);
    return auth.json(res,200,await initState(q,user,event,key));

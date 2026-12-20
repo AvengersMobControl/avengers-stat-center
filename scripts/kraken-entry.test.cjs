@@ -232,3 +232,22 @@ test('unverified names appear separately from canonical players in review export
  const csv=await store.exportReview(q,'2099-01-01');
  assert.match(csv,/Reported game name \(unverified\)/);assert.match(csv,/"UNLINKED"/);assert.match(csv,/"Unlinked Test"/);
 });
+
+
+test('naming an existing unnamed run preserves its ID, event, status and battles',async()=>{
+ const store=require('../server/kraken-entry-store.cjs');
+ const event='2099-01-01', user={id:member.sub,username:'Tester'}, key=identity.reportedProfileKey('Named Test');
+ let name=null;const audit=[];
+ const record={id:'same-run',event_key:event,discord_user_id:user.id,status:'pending',route_id:null,customized:false};
+ const battles=[{battle_no:1,tickets_left:56,map_code:'M1',tickets_used:1,loadout:'GC',damage_m:'1'}];
+ const q=async(sql,args)=>{
+  if(sql.startsWith('SELECT * FROM')&&sql.includes('.runs')){assert.equal(args[0],event);assert.equal(args[1],user.id);return args[3]===name?[{...record,canonical_name:name}]:[];}
+  if(sql.startsWith('UPDATE')&&sql.includes('canonical_name=$4')){assert.deepEqual(args,[record.id,user.id,event,key]);name=key;return [{id:record.id}];}
+  if(sql.startsWith('INSERT INTO')&&sql.includes('.audit')){audit.push(args);return [];}
+  if(sql.includes('.battles WHERE'))return battles;
+  throw Error('Unexpected query '+sql);
+ };
+ const result=await store.nameAccount(q,user,event,key,true);
+ assert.equal(result.run.id,record.id);assert.equal(result.run.status,'pending');assert.deepEqual(result.battles,battles);
+ assert.equal(audit[0][2],'start');assert.equal(JSON.parse(audit[0][3]).kind,'name_unlinked_run');
+});

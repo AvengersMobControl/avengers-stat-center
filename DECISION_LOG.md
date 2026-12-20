@@ -1,3 +1,7 @@
+## 2026-12-19 — Private Kraken import preparation
+
+- Prepared leader-directed additional private battle-log import tables and updated the private analytical comparisons. Preserved handwritten source values, leader-confirmed classification/map corrections, abbreviated-score estimates, and missing observations separately. Reconciled the supplied total without inventing individual missing scores. No master workbook, public strategy data, website scores, or private intake records were changed.
+
 ## 2026-12-17 — Private Kraken workbook update
 
 - Prepared the leader-requested through-November analytical workbook using retained historical observations and reconciled November submissions. Raw submissions remain unchanged, uncertainty and estimates are explicitly distinguished, and the existing analytical structure is retained. No website scores, source submissions, or public strategy data changed.

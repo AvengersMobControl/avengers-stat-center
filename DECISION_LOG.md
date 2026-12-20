@@ -1,3 +1,7 @@
+## 2026-12-19 — Private compiled-source reconciliation and route analysis
+
+- Leader accepted the player-compiled source as authoritative for the pending private import. Corrected the transcription discrepancy and replaced the two interim imputed values with the player's documented estimates; verified the full total and map sequence. Recomputed private map averages and optimized ticket allocation using the established November rules. No master workbook import, public strategy publication, website score change, or production preset change was performed.
+
 ## 2026-12-19 — Private Kraken import preparation
 
 - Prepared leader-directed additional private battle-log import tables and updated the private analytical comparisons. Preserved handwritten source values, leader-confirmed classification/map corrections, abbreviated-score estimates, and missing observations separately. Reconciled the supplied total without inventing individual missing scores. No master workbook, public strategy data, website scores, or private intake records were changed.

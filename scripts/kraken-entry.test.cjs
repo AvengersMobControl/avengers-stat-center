@@ -175,3 +175,29 @@ test('public site builder does not copy the private API/server or route data',()
  assert.match(build,/entry\.isDirectory\(\)&&entry\.name!=='assets'/);
  assert.equal(fs.existsSync(path.join(__dirname,'..','data','kraken-private-routes.json')),false);
 });
+
+test('new loadout validates and presets carry it without mislabeling',()=>{
+ const route=example().map(s=>({...s,loadout:'ALT'}));
+ const next=core.nextBattle({route_snapshot:route,customized:false},[],{},[],['GC','SR','ALT']);
+ assert.equal(next.autoLoadout,'ALT');
+ assert.equal(core.validateBattle({damage:'4.5'},next,['GC','SR','ALT']).loadout,'ALT');
+ assert.throws(()=>core.validateBattle({damage:'4.5'},next,['GC','SR']),/configured loadout/);
+});
+test('catalog queries and archive review use explicit event keys',async()=>{
+ const store=require('../server/kraken-entry-store.cjs');
+ const active='2099-01-02',old='2099-01-01';
+ const q=async(sql,params)=>{
+  if(sql.includes('.event_routes')){assert.deepEqual(params,[active]);return [{route_id:'synthetic',title:'Synthetic',revision:1}];}
+  if(sql.includes('.event_map_sequence')){assert.deepEqual(params,[active]);return [{tickets_left:56,map_code:'M1'}];}
+  if(sql.includes('.events')){assert.deepEqual(params,[active]);return [{event_key:active,test_mode:false},{event_key:old,test_mode:true}];}
+  if(sql.includes('.runs WHERE')){assert.deepEqual(params,[old,true,'draft']);return [];}
+  throw Error('Unexpected query');
+ };
+ assert.equal((await store.routes(q,active))[1].id,'synthetic');
+ assert.equal((await store.sequence(q,active))['56'],'M1');
+ const archive=await store.reviewEvent(q,active,old);
+ assert.equal(archive.archived,true);assert.equal(archive.testMode,true);
+ assert.equal((await store.reviewEvent(q,active)).archived,false);
+ await assert.rejects(()=>store.reviewEvent(q,active,'2099-01-03'),/not found/);
+ assert.deepEqual(await store.reviewList(q,old,true),[]);
+});

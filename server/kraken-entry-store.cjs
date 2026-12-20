@@ -2,6 +2,7 @@
 // Generic private persistence; NO route/map data or credentials are committed.
 const {stepsFor,progress,nextBattle,validateBattle,fault,safeCsv}=require('./kraken-entry-core.cjs');
 const SCHEMA='avengers_kraken_private';
+const identity=require('./kraken-entry-identity.cjs');
 function connection(env=process.env){
  if(!env.AVENGERS_KRAKEN_DATABASE_URL)fault('Private Kraken database not configured',503);
  const {neon}=require('@neondatabase/serverless');
@@ -40,6 +41,25 @@ async function own(q,user,event,canonicalName=null){
  const rows=await q('SELECT * FROM '+SCHEMA+'.runs WHERE event_key=$1 AND discord_user_id=$2 AND status<>$3 AND COALESCE(canonical_name,\'\')=COALESCE($4,\'\') ORDER BY created_at DESC LIMIT 1',
   [event,user,'rejected',canonicalName]);
  return rows[0]||null;
+}
+async function existingProfiles(q,user,event){
+ const rows=await q('SELECT canonical_name FROM '+SCHEMA+'.runs WHERE event_key=$1 AND discord_user_id=$2 AND status<>$3',[event,user,'rejected']);
+ return rows.map(r=>r.canonical_name);
+}
+async function nameAccount(q,user,event,key,attachLegacy=false){
+ if(!identity.isReportedProfile(key))fault('Invalid reported name');
+ const existing=await own(q,user.id,event,key);
+ if(attachLegacy){
+  if(existing)fault('That name already has a run; choose a different name to preserve both runs',409);
+  const old=await own(q,user.id,event,null);
+  if(!old||!['draft','pending'].includes(old.status))fault('No unnamed draft or pending run to name',409);
+  const changed=await q('UPDATE '+SCHEMA+'.runs SET canonical_name=$4,updated_at=now() WHERE id=$1 AND discord_user_id=$2 AND event_key=$3 AND canonical_name IS NULL AND status IN (\'draft\',\'pending\') RETURNING id',[old.id,user.id,event,key]);
+  if(changed.length!==1)fault('Run changed; refresh the form',409);
+  await audit(q,old.id,user.id,'name_unlinked_run',{reportedName:identity.reportedName(key)});
+ }else if(!existing){
+  await start(q,user,event,'custom',key);
+ }
+ return current(q,user.id,event,key);
 }
 async function getBattles(q,runId){
  return q('SELECT id,battle_no,tickets_left,map_code,tickets_used,loadout,damage_m,notes FROM '+SCHEMA+'.battles WHERE run_id=$1 AND voided_at IS NULL ORDER BY battle_no',[runId]);
@@ -204,7 +224,7 @@ async function reviewList(q,event,includeDrafts=false){
  const rows=await q('SELECT id,event_key,discord_user_id,discord_username,canonical_name,route_id,customized,status,submitted_at,reviewed_at,reviewed_by,review_note FROM '+SCHEMA+'.runs WHERE event_key=$1 AND ($2::boolean OR status<>$3) ORDER BY submitted_at DESC NULLS LAST LIMIT 200',[event,includeDrafts,'draft']);
  const ids=rows.map(r=>r.id);
  const details=await Promise.all(ids.map(id=>getBattles(q,id)));
- return rows.map((run,i)=>({...run,battles:details[i]}));
+ return rows.map((run,i)=>({...run,canonical_name:identity.isReportedProfile(run.canonical_name)?null:run.canonical_name,reported_name:identity.reportedName(run.canonical_name),battles:details[i]}));
 }
 async function reviewAction(q,reviewer,event,action,input){
  if(!/^[a-f0-9-]{36}$/.test(String(input.runId||'')))fault('Invalid review ID');
@@ -242,7 +262,7 @@ async function exportReview(q,event,includeDrafts=false){
   'Run ID','Route','Original Preset','Submitted At','Reviewed At','Review Note',
   'Battles in Run','Tickets Used in Run','Total Damage (M)','Run DPT (M)',
   'Battle #','Tickets Left','Map','Tickets Used','Loadout',
-  'Battle Damage (M)','Battle DPT (M)','Notes']];
+  'Battle Damage (M)','Battle DPT (M)','Notes','Reported game name (unverified)']];
  for(const run of runs){
   const tickets=run.battles.reduce((s,b)=>s+Number(b.tickets_used),0);
   const damage=run.battles.reduce((s,b)=>s+Number(b.damage_m),0);
@@ -253,21 +273,21 @@ async function exportReview(q,event,includeDrafts=false){
     run.submitted_at||'',run.reviewed_at||'',run.review_note||'',
     run.battles.length,tickets,damage,tickets?damage/tickets:'',
     b.battle_no,b.tickets_left,b.map_code,b.tickets_used,b.loadout,
-    b.damage_m,Number(b.damage_m)/Number(b.tickets_used),b.notes]);
+    b.damage_m,Number(b.damage_m)/Number(b.tickets_used),b.notes,run.reported_name||'']);
   }
  }
  return safeCsv(lines);
 }
 async function exportApproved(q,event){
  const runs=await reviewList(q,event);
- const lines=[['Event','Canonical player','Discord username','Discord User ID','Run ID','Route','Original preset','Battle #','Tickets Left','Map','Tickets Used','Loadout','Damage (M)','Damage/Ticket (M)','Notes']];
+ const lines=[['Event','Canonical player','Discord username','Discord User ID','Run ID','Route','Original preset','Battle #','Tickets Left','Map','Tickets Used','Loadout','Damage (M)','Damage/Ticket (M)','Notes','Reported game name (unverified)']];
  for(const run of runs.filter(r=>r.status==='approved')){
   for(const b of run.battles){
    lines.push([run.event_key,run.canonical_name||'UNLINKED',run.discord_username,run.discord_user_id,run.id,
     run.customized?'custom':run.route_id||'custom',run.route_id||'',b.battle_no,b.tickets_left,b.map_code,b.tickets_used,
-    b.loadout,b.damage_m,Number(b.damage_m)/Number(b.tickets_used),b.notes]);
+    b.loadout,b.damage_m,Number(b.damage_m)/Number(b.tickets_used),b.notes,run.reported_name||'']);
   }
  }
  return safeCsv(lines);
 }
-module.exports={connection,checkEvent,routes,loadouts,sequence,current,start,save,undo,reopen,editBattle,submit,events,reviewEvent,reviewList,reviewAction,exportReview,exportApproved};
+module.exports={existingProfiles,nameAccount,connection,checkEvent,routes,loadouts,sequence,current,start,save,undo,reopen,editBattle,submit,events,reviewEvent,reviewList,reviewAction,exportReview,exportApproved};

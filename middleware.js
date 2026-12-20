@@ -46,6 +46,8 @@ export default async function middleware(request){
   if(
     p.startsWith('/api/auth/') ||
     p==='/api/roster-editor' ||
+    // Private Kraken handlers enforce their own signed session and live guild membership checks.
+    p==='/api/kraken/form' || p==='/api/kraken/data' ||
     p.startsWith('/api/discord/') ||
     // Single-purpose CANARY endpoint enforces its own strong, expiring token,
     // verified restricted runtime role, channel allowlist and send-once ledger.

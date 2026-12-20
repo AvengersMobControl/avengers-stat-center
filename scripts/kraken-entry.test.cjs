@@ -201,3 +201,34 @@ test('catalog queries and archive review use explicit event keys',async()=>{
  await assert.rejects(()=>store.reviewEvent(q,active,'2099-01-03'),/not found/);
  assert.deepEqual(await store.reviewList(q,old,true),[]);
 });
+
+
+test('self-reported accounts are distinct from canonical identities and scoped to owned run choices',()=>{
+ const key=identity.reportedProfileKey('  Test Secondary  ');
+ assert.equal(key,'UNVERIFIED: Test Secondary');
+ assert.equal(identity.reportedName(key),'Test Secondary');
+ assert.equal(identity.reportedName('AV-Test'),null);
+ assert.throws(()=>identity.reportedProfileKey('x'),/in-game name/);
+ assert.throws(()=>identity.reportedProfileKey('UNVERIFIED: forged'),/in-game name/);
+ const choices=identity.entryProfiles(['AV-Test'],[key,null]);
+ assert.deepEqual(choices,['AV-Test',key,identity.LEGACY_PROFILE]);
+ assert.equal(identity.selectEntryProfile(choices,key,true),key);
+ assert.equal(identity.storageProfile(identity.LEGACY_PROFILE),null);
+ assert.throws(()=>identity.selectEntryProfile(choices,'UNVERIFIED: Other user',true),/own game accounts/);
+ assert.throws(()=>identity.selectEntryProfile([],null,true),/in-game name/);
+ assert.throws(()=>identity.selectEntryProfile(choices,'',true),/Choose/);
+});
+test('live guild membership accepts ordinary members without roles and distinguishes service errors',async()=>{
+ const env={AUTH_SECRET:secret,DISCORD_GUILD_ID:'1403361698177618081',DISCORD_BOT_TOKEN:'dummy'};
+ const result=await auth.authenticate(req(member),env,async()=>({status:200,json:async()=>({user:{id:member.sub},roles:[]})}));
+ assert.equal(result.id,member.sub);
+ await assert.rejects(()=>auth.authenticate(req(member),env,async()=>({status:429})),/temporarily unavailable/);
+});
+test('unverified names appear separately from canonical players in review exports',async()=>{
+ const store=require('../server/kraken-entry-store.cjs');
+ const q=async(sql)=>sql.includes('.runs WHERE')?[{id:'test-id',status:'pending',canonical_name:identity.reportedProfileKey('Unlinked Test'),discord_user_id:member.sub,event_key:'2099-01-01'}]:[{battle_no:1,tickets_left:56,map_code:'M1',tickets_used:1,loadout:'GC',damage_m:'1'}];
+ const review=await store.reviewList(q,'2099-01-01');
+ assert.equal(review[0].canonical_name,null);assert.equal(review[0].reported_name,'Unlinked Test');
+ const csv=await store.exportReview(q,'2099-01-01');
+ assert.match(csv,/Reported game name \(unverified\)/);assert.match(csv,/"UNLINKED"/);assert.match(csv,/"Unlinked Test"/);
+});

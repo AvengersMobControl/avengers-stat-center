@@ -41,6 +41,7 @@ function inviteExpiry(invite){
 async function discordApi(path,botToken,options={}){
   return fetch('https://discord.com/api/v10'+path,{
     ...options,
+    signal:AbortSignal.timeout(2500),
     headers:{
       Authorization:'Bot '+botToken,
       'content-type':'application/json',
@@ -93,6 +94,17 @@ async function sendDm(channelId,botToken,content){
   return r.json();
 }
 
+// Modern passes are audited in Neon first; a failed DM must not revoke access.
+async function notifyCreator(invite,botToken,content){
+  try{
+    if(!botToken)throw Error('Discord bot unavailable');
+    const dm=await openDm(invite.creator,botToken);
+    await sendDm(dm.id,botToken,content);
+  }catch(err){
+    console.warn('guest notification unavailable:',err.message);
+  }
+}
+
 module.exports=async function handler(req,res){
   if(req.method!=='GET'){
     res.status(405).send('GET required');
@@ -103,10 +115,6 @@ module.exports=async function handler(req,res){
   const invite=verify(String(req.query?.t||''),secret);
   if(!invite){
     res.status(410).send('This guest link is invalid or has expired.');
-    return;
-  }
-  if(!botToken){
-    res.status(503).send('Guest access is temporarily unavailable.');
     return;
   }
 
@@ -126,13 +134,12 @@ module.exports=async function handler(req,res){
   }
 
   try{
-    const dm=await openDm(invite.creator,botToken);
     const permanent=invite.permanent===true;
 
     if(permanent){
-      // Permanent links never block on redemption count, but every human redemption
-      // is still recorded before access is granted.
-      await sendDm(dm.id,botToken,
+      // Existing and new unlimited links get a durable private audit row.
+      await require('./atomic-counter').productionStore().recordPermanent(invite);
+      await notifyCreator(invite,botToken,
         '♾️ **AVENGERS guest pass opened**\n'+
         '**Pass:** '+passLabel+' · `'+passId+'`\n'+
         '**Access:** Permanent / unlimited\n'+
@@ -146,7 +153,7 @@ module.exports=async function handler(req,res){
       const useNumber=await require('./atomic-counter').productionStore().reserve(invite);
       const maxUses=Number(invite.maxUses);
       if(useNumber===null){
-        await sendDm(dm.id,botToken,
+        await notifyCreator(invite,botToken,
           '🚫 **AVENGERS guest pass blocked**\n'+
           '**Pass:** '+passLabel+' · `'+passId+'`\n'+
           '**Reason:** All '+maxUses+' uses taken, expired, or no registered pass found\n'+
@@ -156,10 +163,8 @@ module.exports=async function handler(req,res){
         res.status(410).send('This temporary guest link has expired or reached its allowed number of uses.');
         return;
       }
-      // A reserved slot counts even if Discord notification delivery fails.
-      // Notification is sent before granting a browser session; failure
-      // therefore cannot result in unlogged guest access.
-      await sendDm(dm.id,botToken,
+      // The atomic reservation also writes the audit row before access.
+      await notifyCreator(invite,botToken,
         '✅ **AVENGERS guest pass opened**\n'+
         '**Pass:** '+passLabel+' · `'+passId+'`\n'+
         '**Use:** '+useNumber+'/'+maxUses+' · **Expires:** '+inviteExpiry(invite)+'\n'+
@@ -170,6 +175,8 @@ module.exports=async function handler(req,res){
     }else{
       // Legacy v1 signed invites keep counting Discord DM history until
       // their existing expiry; registering them now would reset past uses.
+      if(!botToken)throw Error('Legacy invite requires Discord history');
+      const dm=await openDm(invite.creator,botToken);
       const successfulUses=await countSuccessfulUses(dm.id,botToken,useMarker,Number(invite.iat));
       const maxUses=Number(invite.maxUses)||3;
 
@@ -224,7 +231,7 @@ module.exports=async function handler(req,res){
     res.redirect(302,'/');
   }catch(err){
     console.error('guest-redeem failure',err);
-    // Fail closed: without the durable Discord use marker we do not grant access.
+    // Fail closed when signature, durable accounting or legacy history cannot be verified.
     res.status(503).send('Guest link could not be activated safely. Ask the sender to create a new link.');
   }
 };

@@ -73,7 +73,7 @@ module.exports=async function handler(req,res){
     @media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:22px;margin-top:2vh}}
     </style></head><body><div class="card">
       <h1>AVENGERS Guest Pass Builder</h1>
-      <div class="muted">Enter a tag so your Discord redemption alerts tell you which guest pass was opened, then choose the pass type.</div>
+      <div class="muted">Enter a tag so redemption records and available Discord alerts identify the pass, then choose the pass type.</div>
       <label for="tag">Guest tag</label>
       <input id="tag" maxlength="60" placeholder="Example: Jake, Recruit #3, Kraken tester" autocomplete="off">
       <div id="err"></div>
@@ -83,7 +83,7 @@ module.exports=async function handler(req,res){
         <button class="secondary" onclick="makePass(24,10)">24 hours · 10 clicks</button>
         <button class="unlimited" onclick="makePass(null,null,true)">Unlimited</button>
       </div>
-      <div class="small">Discord and other link-preview bots do not consume a click. The tag is included in your private redemption alerts.</div>
+      <div class="small">Discord and other link-preview bots do not consume a click. The tag is included in private redemption records and available alerts.</div>
     </div><script>
       function makePass(hours,uses,permanent){
         const tag=document.getElementById('tag').value.trim();
@@ -144,10 +144,10 @@ module.exports=async function handler(req,res){
   const heading=permanent?'Permanent guest link':durationLabel+' guest link';
   const shortId=String(payload.jti).slice(0,8).toUpperCase();
   const passName=label||'Unlabeled pass';
-  const sub=(label?'Pass: '+passName+' · ':'')+'ID '+shortId+' · '+(permanent?'Never expires. Unlimited human redemptions; every redemption is still logged to you.':'Expires '+expires+'. The first redemption activates a guest session for the remaining time.');
+  const sub=(label?'Pass: '+passName+' · ':'')+'ID '+shortId+' · '+(permanent?'Never expires. Unlimited human redemptions; every redemption is recorded privately.':'Expires '+expires+'. The first redemption activates a guest session for the remaining time.');
   const note=permanent
-    ?'<strong>Permanent / unlimited:</strong> Discord and other link-preview bots do not count. Human opens are never blocked for age or use count, and each successful redemption is logged to you by Discord DM.'
-    :'<strong>'+maxUses+'-use protection:</strong> Discord and other link-preview bots do not count. The first '+maxUses+' successful guest opens are allowed; later attempts are blocked. You receive a Discord DM for each successful redemption and for any blocked attempt. Add <code>&label=Name</code> when creating separate passes so alerts identify the intended recipient.';
+    ?'<strong>Permanent / unlimited:</strong> Discord and other link-preview bots do not count. Human opens are never blocked for age or use count, and each successful redemption is recorded privately; Discord DM alerts are sent when available.'
+    :'<strong>'+maxUses+'-use protection:</strong> Discord and other link-preview bots do not count. The first '+maxUses+' successful guest opens are allowed; later attempts are blocked. Redemptions are recorded privately. Discord DM alerts for successful and blocked attempts are best-effort. Add <code>&label=Name</code> when creating separate passes so alerts identify the intended recipient.';
   const switchLink='<a href="/api/guest/create?builder=1" style="color:#9fc5ff">Create another guest pass</a>';
   res.status(200).send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AVENGERS Guest Link</title><style>
   body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#081322;color:#eaf2ff;margin:0;padding:32px}

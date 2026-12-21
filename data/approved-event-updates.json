@@ -65739,6 +65739,1596 @@
         "id": "leader-standing-website-publication-2026-10-22",
         "date": "2026-10-22"
       }
+    },
+    {
+      "approved": true,
+      "expectedRevision": 1,
+      "event": {
+        "id": "kraken|dec",
+        "kind": "kraken",
+        "date": "2026-12-20",
+        "status": "partial",
+        "unit": "million-damage",
+        "metadata": {
+          "monthKey": "dec",
+          "monthLabel": "December",
+          "complete": false,
+          "leaderConfirmedFinal": true,
+          "coverageNote": "Leader-supplied manual screenshots: AVENGERS 50/50; AV-2 final ranks 1–42, 40 included and two explicitly excluded zero-Sparks identities per leader confirmation. No inferred rows. Separate lobbies.",
+          "dateBasis": "Leader provided December 20 clan leaderboard and authorized manual publication. AVENGERS individual screens captured before close, reconciled against final clan damage. AV-2 screens show post-event Sparks toggle.",
+          "visiblePositions": 50,
+          "verifiedDamageMillion": 440152.6,
+          "finalClanDamageMillion": 440152.7,
+          "derivedSparks": 330114450,
+          "officialClanSparksDisplay": "330.1M",
+          "sparkRatePerMillionDamage": 750,
+          "av2ScreenRankCount": 42,
+          "av2ImportedSourceBoundRows": 40,
+          "av2PrivateIdentityHolds": 0,
+          "av2VisibleRoundedDamageMillion": 182094.1,
+          "av2VerifiedRowDamageMillion": 182094.1,
+          "av2VerifiedDerivedSparks": 91047050,
+          "av2SparkRatePerMillionDamage": 500,
+          "av2OfficialClanSparksDisplay": "136.6M",
+          "av2ObservedMultiplier": 1.5,
+          "av2ObservedEffectiveSparkRatePerMillionDamage": 750,
+          "av2SparksNote": "Standing website AV-2 accounting rate 500 retained; official displayed 136.6M corresponds to x1.5 (750 per million). Do not treat derived site values as actual official Sparks.",
+          "av2LeaderExcludedZeroRows": 2
+        },
+        "sources": [
+          "leader-supplied-image-sha256:0b2a1597c7569c98a402aafddf43d000e4dff0aca63e999821b8add5f002731b",
+          "leader-supplied-image-sha256:0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+          "leader-supplied-image-sha256:277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+          "leader-supplied-image-sha256:4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+          "leader-supplied-image-sha256:5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+          "leader-supplied-image-sha256:5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+          "leader-supplied-image-sha256:67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+          "leader-supplied-image-sha256:77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+          "leader-supplied-image-sha256:81de20e7cbac4f486ae8dfa8a044e01440258d018f572a921c64799515d3b8d0",
+          "leader-supplied-image-sha256:a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+          "leader-supplied-image-sha256:b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+          "leader-supplied-image-sha256:dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+          "leader-supplied-image-sha256:efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+          "leader-supplied-image-sha256:f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c"
+        ],
+        "rows": [
+          {
+            "player": "AV-2-Babayaga",
+            "clan": "AV-2",
+            "score": 79.6,
+            "sparks": 39800,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 25,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "Av-2-Babayaga",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-2-XerO",
+            "clan": "AV-2",
+            "score": 244.5,
+            "sparks": 122250,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 24,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2-XerO",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-2.SURVIVOR",
+            "clan": "AV-2",
+            "score": 8044,
+            "sparks": 4022000,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 11,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2.SURVIVOR",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-7-STAR",
+            "clan": "AVENGERS",
+            "score": 9253.5,
+            "sparks": 6940125,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 18,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-7-sTAR",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-8!l...Bil",
+            "clan": "AVENGERS",
+            "score": 10065.9,
+            "sparks": 7549425,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 12,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-8!\\...Bil",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Abu//npjp",
+            "clan": "AVENGERS",
+            "score": 8418.4,
+            "sparks": 6313800,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 27,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-/-Abu",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Addicted",
+            "clan": "AVENGERS",
+            "score": 8233.4,
+            "sparks": 6175050,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 29,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-FrankAbagnale",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Adigarian",
+            "clan": "AVENGERS",
+            "score": 10996.3,
+            "sparks": 8247225,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 7,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Adigarian",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-AnotherRound",
+            "clan": "AVENGERS",
+            "score": 8532.8,
+            "sparks": 6399600,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 24,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-AnotherRound",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-BORNEO",
+            "clan": "AV-2",
+            "score": 6212.8,
+            "sparks": 3106400,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 17,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-BORNEO",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Brisket",
+            "clan": "AV-2",
+            "score": 10361.2,
+            "sparks": 5180600,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 6,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-Brisket",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Caklet",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 32,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Caklet",
+              "sourceImageSha256": "5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-CHEN1972",
+            "clan": "AVENGERS",
+            "score": 8453.9,
+            "sparks": 6340425,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 26,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-CHEN1972",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Chuck",
+            "clan": "AVENGERS",
+            "score": 8952,
+            "sparks": 6714000,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 21,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-CHUCK",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Clueless",
+            "clan": "AV-2",
+            "score": 7730.9,
+            "sparks": 3865450,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 12,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Clueless",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-ColdCreeps",
+            "clan": "AVENGERS",
+            "score": 7783.6,
+            "sparks": 5837700,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 36,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-ColdCreeps",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-CRISPIN.97",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 41,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-CRISPIN.27",
+              "sourceImageSha256": "0b2a1597c7569c98a402aafddf43d000e4dff0aca63e999821b8add5f002731b",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-DaG",
+            "clan": "AV-2",
+            "score": 5329,
+            "sparks": 2664500,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 20,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2-DaG",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Derya",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 39,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Derya(OnVACATIO...",
+              "sourceImageSha256": "0b2a1597c7569c98a402aafddf43d000e4dff0aca63e999821b8add5f002731b",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Deviantdan",
+            "clan": "AVENGERS",
+            "score": 12842.6,
+            "sparks": 9631950,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 1,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-DeviantDan",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-DrDetroit",
+            "clan": "AVENGERS",
+            "score": 6267,
+            "sparks": 4700250,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 48,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-DrDetroit-USA",
+              "sourceImageSha256": "81de20e7cbac4f486ae8dfa8a044e01440258d018f572a921c64799515d3b8d0",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Dreadrixter-UA",
+            "clan": "AV-2",
+            "score": 13506.3,
+            "sparks": 6753150,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 1,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-DreadRixter-UA",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Dubai",
+            "clan": "AV-2",
+            "score": 13259.5,
+            "sparks": 6629750,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 2,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Dubai",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-EventHorizon",
+            "clan": "AV-2",
+            "score": 9827.3,
+            "sparks": 4913650,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 9,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-EventHorizon",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-EXCALIBUR",
+            "clan": "AV-2",
+            "score": 4368.2,
+            "sparks": 2184100,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 21,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2-EXCALIBUR",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-FARTING-ALBERT",
+            "clan": "AV-2",
+            "score": 1003.8,
+            "sparks": 501900,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 22,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-FARTING-ALBERT",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Finnie",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 35,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Finnie",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Fred",
+            "clan": "AV-2",
+            "score": 10689.2,
+            "sparks": 5344600,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 5,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Fred",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Frenchie2",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 33,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Frenchie2",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Havoc",
+            "clan": "AV-2",
+            "score": 6321.4,
+            "sparks": 3160700,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 16,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Havoc",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-HN",
+            "clan": "AV-2",
+            "score": 12696.3,
+            "sparks": 6348150,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 3,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2-HN",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Hoops",
+            "clan": "AVENGERS",
+            "score": 9594.4,
+            "sparks": 7195800,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 15,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Hoops",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-I.S.O",
+            "clan": "AVENGERS",
+            "score": 7785.4,
+            "sparks": 5839050,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 35,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-I.S.O",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-INTEN",
+            "clan": "AVENGERS",
+            "score": 11503.6,
+            "sparks": 8627700,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 5,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-INTEN",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-istanbuL",
+            "clan": "AVENGERS",
+            "score": 10395.9,
+            "sparks": 7796925,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 10,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-istanbuL",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-ItsNospace",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 28,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-ItsNospace",
+              "sourceImageSha256": "5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-J",
+            "clan": "AVENGERS",
+            "score": 8328.7,
+            "sparks": 6246525,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 28,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-J",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-J1M",
+            "clan": "AVENGERS",
+            "score": 6661.4,
+            "sparks": 4996050,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 47,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-J1M",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-JAMO",
+            "clan": "AVENGERS",
+            "score": 10125.9,
+            "sparks": 7594425,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 11,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-JAMO",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-JefhKintz05",
+            "clan": "AV-2",
+            "score": 5797.2,
+            "sparks": 2898600,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 18,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-/JefhKintz",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-JOKER",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 40,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-JOKER",
+              "sourceImageSha256": "0b2a1597c7569c98a402aafddf43d000e4dff0aca63e999821b8add5f002731b",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-KiraLoveZolika",
+            "clan": "AV-2",
+            "score": 6442.7,
+            "sparks": 3221350,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 15,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-Kira",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-KitKat",
+            "clan": "AVENGERS",
+            "score": 9890.5,
+            "sparks": 7417875,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 13,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-KitKat",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-KKD",
+            "clan": "AVENGERS",
+            "score": 8543.1,
+            "sparks": 6407325,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 23,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-KKD",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-KO",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 38,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-KO",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Lin",
+            "clan": "AVENGERS",
+            "score": 9184.9,
+            "sparks": 6888675,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 20,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-LIN",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Manballs!",
+            "clan": "AV-2",
+            "score": 11722.9,
+            "sparks": 5861450,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 4,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Manballs!",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-McNasty",
+            "clan": "AVENGERS",
+            "score": 7637.9,
+            "sparks": 5728425,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 39,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-McNasty",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Megalodon",
+            "clan": "AVENGERS",
+            "score": 7697.5,
+            "sparks": 5773125,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 37,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Megalodon-",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Mendoria",
+            "clan": "AVENGERS",
+            "score": 11166.8,
+            "sparks": 8375100,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 6,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Mendoria",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-MONSTER",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 42,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-MONSTER.",
+              "sourceImageSha256": "0b2a1597c7569c98a402aafddf43d000e4dff0aca63e999821b8add5f002731b",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-MotherboardBeans",
+            "clan": "AVENGERS",
+            "score": 7664.9,
+            "sparks": 5748675,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 38,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-MotherboardBeans",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Mr.Mar.Berry",
+            "clan": "AVENGERS",
+            "score": 4418.3,
+            "sparks": 3313725,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 50,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Mr.Mar.Berry-USA",
+              "sourceImageSha256": "81de20e7cbac4f486ae8dfa8a044e01440258d018f572a921c64799515d3b8d0",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-neez",
+            "clan": "AVENGERS",
+            "score": 7362,
+            "sparks": 5521500,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 41,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Neez",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Nicefellow",
+            "clan": "AVENGERS",
+            "score": 7044.5,
+            "sparks": 5283375,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 44,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Nicefellow",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-no",
+            "clan": "AVENGERS",
+            "score": 8054.6,
+            "sparks": 6040950,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 31,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-no",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Oakcliff",
+            "clan": "AV-2",
+            "score": 6483,
+            "sparks": 3241500,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 14,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Oakcliff",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Obajoba",
+            "clan": "AVENGERS",
+            "score": 9240.7,
+            "sparks": 6930525,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 19,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Obajoba",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-OblivX",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 37,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-OblivX",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-OlRose",
+            "clan": "AV-2",
+            "score": 8348.7,
+            "sparks": 4174350,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 10,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-OlRose",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Pablin",
+            "clan": "AVENGERS",
+            "score": 9555,
+            "sparks": 7166250,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 16,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-AVENGER",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Rita",
+            "clan": "AVENGERS",
+            "score": 12182.2,
+            "sparks": 9136650,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 4,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Rita",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-RkHendrix",
+            "clan": "AVENGERS",
+            "score": 6868.9,
+            "sparks": 5151675,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 46,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-RkHendrix-MX",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Robcorp",
+            "clan": "AVENGERS",
+            "score": 10756.3,
+            "sparks": 8067225,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 9,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-RobCorps",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Robert",
+            "clan": "AV-2",
+            "score": 10164.1,
+            "sparks": 5082050,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 8,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Robert",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-SB",
+            "clan": "AVENGERS",
+            "score": 10763.3,
+            "sparks": 8072475,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 8,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-SB",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-SiFra",
+            "clan": "AVENGERS",
+            "score": 12459.2,
+            "sparks": 9344400,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 3,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Siffy2.8",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-SMILINGBANDIT",
+            "clan": "AVENGERS",
+            "score": 7854.7,
+            "sparks": 5891025,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 34,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-SMiLiNgBaNDiT",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Squishy",
+            "clan": "AV-2",
+            "score": 6614.7,
+            "sparks": 3307350,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 13,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Squishy",
+              "sourceImageSha256": "a4a523b5232ac9ab6c63b7b589627dd4128f6df2c000f69f33393ae92aedcab1",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Starred",
+            "clan": "AVENGERS",
+            "score": 7440.1,
+            "sparks": 5580075,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 40,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Starred",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Supreeth",
+            "clan": "AVENGERS",
+            "score": 8006,
+            "sparks": 6004500,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 33,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Supreeth",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-SweetiePL",
+            "clan": "AV-2",
+            "score": 10252.4,
+            "sparks": 5126200,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 7,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2-SweetiePL",
+              "sourceImageSha256": "b89d36620275a93edb164c2527616356e331d4b13ee9d337aca77ed95e88c350",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-TheOli",
+            "clan": "AVENGERS",
+            "score": 8058.9,
+            "sparks": 6044175,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 30,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-TheOli",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-TigerMx",
+            "clan": "AV-2",
+            "score": 910.9,
+            "sparks": 455450,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 23,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "Av-TigerMx",
+              "sourceImageSha256": "f6b1f9897a9b01bef0b0e41e41b1a716a90b165ffea6460c14fb30371b56459c",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-TRINITY",
+            "clan": "AV-2",
+            "score": 5683.5,
+            "sparks": 2841750,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 19,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-2.TRINITY",
+              "sourceImageSha256": "efebf383b69064af22710be037c0d23feb3937600afd1ac580eccf6254a16a6a",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-UANGELES",
+            "clan": "AVENGERS",
+            "score": 8464.3,
+            "sparks": 6348225,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 25,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-UANGELES",
+              "sourceImageSha256": "77f75b8ded6da157b6f79d5e8fe4c0e3110812673e6d85943751f86bc4b96489",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-V8",
+            "clan": "AVENGERS",
+            "score": 12557.9,
+            "sparks": 9418425,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 2,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-V8",
+              "sourceImageSha256": "dc00fe8144ccbc25f5fed0369be5094265fbadd2fd9c32bba73bedf8072459be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Vadik-UA",
+            "clan": "AVENGERS",
+            "score": 7311.8,
+            "sparks": 5483850,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 42,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Vadik-UA",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-WolfLegend",
+            "clan": "AVENGERS",
+            "score": 8043.9,
+            "sparks": 6032925,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 32,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-WolfLegend",
+              "sourceImageSha256": "0b311f84b96a4ca2956805f13e6fa90a25f12027fbbb9ffb1ef4407fcd0588be",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-ZIBBY",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 36,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-ZIBBY2.0",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV-Zolika.x.TheBoss",
+            "clan": "AVENGERS",
+            "score": 9667.4,
+            "sparks": 7250550,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 14,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV-Zoliika.#1",
+              "sourceImageSha256": "67d0a48c45a23a748bb00631d1c1d02d405abf84d11dce6a9c6170726da440a6",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV.atarIX",
+            "clan": "AVENGERS",
+            "score": 7117.1,
+            "sparks": 5337825,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 43,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV.atarIX",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV.Elgatogordo",
+            "clan": "AVENGERS",
+            "score": 9515.6,
+            "sparks": 7136700,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 17,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV.Elgatogordo",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV.Saberkong",
+            "clan": "AVENGERS",
+            "score": 8625.4,
+            "sparks": 6469050,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 22,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV.Saberkong",
+              "sourceImageSha256": "277f13d31a7eedf2bcc2b6947754cd879fbac5c1b8f94e37a92885ae7c2ac2e4",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV#Rafa#Tun",
+            "clan": "AVENGERS",
+            "score": 5760.4,
+            "sparks": 4320300,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 49,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV#Rafa#Tun",
+              "sourceImageSha256": "81de20e7cbac4f486ae8dfa8a044e01440258d018f572a921c64799515d3b8d0",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV<STAR-LORD>",
+            "clan": "AVENGERS",
+            "score": 7043.8,
+            "sparks": 5282850,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 45,
+              "lobby": "main",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV/<STAR-LORD>\\",
+              "sourceImageSha256": "5df479e9adc9548581bac9e640531fae31a559eaeeb5d559a377c54dbda93e33",
+              "sparksProvenance": "derived-750-per-million-damage"
+            }
+          },
+          {
+            "player": "AV2-MayyaZ",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 27,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-MayyaZ",
+              "sourceImageSha256": "5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "AV2-Thoszi",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 29,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-Thoszi",
+              "sourceImageSha256": "5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "Mickzzz",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 26,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-Mickzzz",
+              "sourceImageSha256": "5b6d32f79fa343bf7365fd39e0144c53954bf56a388c87da618e3ec5298ed110",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          },
+          {
+            "player": "TheHemperor",
+            "clan": "AV-2",
+            "score": 0,
+            "sparks": 0,
+            "stars": null,
+            "estimatedSparks": true,
+            "metadata": {
+              "rank": 34,
+              "lobby": "AV2-MAIN",
+              "monthKey": "dec",
+              "monthLabel": "December",
+              "sourceDisplayName": "AV2-TheHemperor",
+              "sourceImageSha256": "4b3e30b0b01dbf43a7a65f5a514203be6bb227ad4989821e42c4588f895b08df",
+              "sparksProvenance": "derived-av2-500-per-million-damage"
+            }
+          }
+        ]
+      },
+      "authorization": {
+        "kind": "standing-website-only",
+        "id": "leader-standing-website-publication-2026-10-22",
+        "date": "2026-10-22"
+      }
     }
   ]
 }

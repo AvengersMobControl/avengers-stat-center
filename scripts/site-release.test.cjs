@@ -1015,7 +1015,12 @@ test('November 27 authoritative in-game roster corrections retain historical rec
   assert.equal(actual.projection.people.filter(p=>p.status==='AV2').length,46);
   assert(!actual.projection.people.some(p=>p.name==='IrmaFerkengerd'),'old Irma alias does not split historical profile');
   assert.equal(actual.projection.people.find(p=>p.name==='AV.Elgatogordo').history.filter(h=>h.date<'2026-11-23').length,2,'pre-November 23 Irma events retained');
-  assert(!actual.projection.people.some(p=>p.name==='AV-FARTING-ALBERT'),'withdrawn player has no fabricated profile');
+  const albert=actual.projection.people.find(p=>p.name==='AV-FARTING-ALBERT');
+  assert.equal(albert?.status,'Inactive','leader restored only historical December result');
+  assert.equal(albert.history.length,1,'no fabricated earlier results');
+  assert.equal(albert.history[0].eventId,'kraken|dec');
+  assert.equal(albert.history[0].score,1003.8);
+  assert(!actual.projection.people.some(p=>['AV-2-Nymee','AV-AC3'].includes(p.name)),'leader-approved zero-only exclusions remain');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['AV-RobCorps'],'AV-Robcorp');
   assert.equal(actual.globals.AVENGERS_DATA.aliasMap['IrmaFerkengerd'],'AV.Elgatogordo');
   const approved=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/roster-changes.json'),'utf8'));

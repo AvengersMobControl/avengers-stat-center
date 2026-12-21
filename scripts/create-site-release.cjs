@@ -146,7 +146,7 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
     {kind:'status',name:'AV-Chuck',status:'AV2'},
     {kind:'status',name:'AV-SiFra',status:'Active'},
     {kind:'status',name:'AV-WolfLegend',status:'Active'},
-    // Leader withdrew FARTING-ALBERT; no profile or result is to be created.
+    // November withdrawal remains historical. December 20 leader approved the actual Kraken row only; ledger-derived profile is Inactive.
     {kind:'add',name:'AV.Elgatogordo',status:'Active'},
     {kind:'link',name:'IrmaFerkengerd',target:'AV.Elgatogordo'},
     {kind:'link',name:'AV-RobCorps',target:'AV-Robcorp'}

@@ -32,7 +32,8 @@ ARENA_START = '2026-08-01'  # site meta.arenaStart
 SIGNATURE = 'AV-HarryBallsagna'
 SIG_FONT = ROOT / 'assets' / 'fonts' / 'GreatVibes-Regular.ttf'
 ICON = ROOT / 'assets' / 'achievements' / 'kraken.webp'
-TIERS = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000]
+TIERS = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000]
+CLAN_LABELS = {'AVENGERS': 'AVENGERS', 'AV-2': 'AV-2', 'COMBINED': 'AVENGERS + AV-2'}
 
 
 def dmg(v):
@@ -53,6 +54,16 @@ def icon(p, box, flip=False):
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     x0, y0, x1, y1 = [int(v) for v in box]; im.thumbnail((x1 - x0, y1 - y0), Image.LANCZOS)
     p.im.paste(im, (x0 + (x1 - x0 - im.width) // 2, y0 + (y1 - y0 - im.height) // 2), im)
+
+
+def in_clan(r, clan):
+    """True if row `r` counts toward `clan`. 'COMBINED' is a virtual clan meaning "either
+    AVENGERS or AV-2" -- it merges both clans' rows into one shared Kraken view (leader-requested
+    2026-12-20, alongside the separate per-clan posters). Every aggregate in build_model() that
+    used to test `r['clan'] == clan` now goes through this helper instead, so a COMBINED render
+    automatically includes both clans' rows everywhere (rows, totals, ranks, history, PBs,
+    finishes, milestones) without duplicating any of that logic."""
+    return r['clan'] in ('AVENGERS', 'AV-2') if clan == 'COMBINED' else r['clan'] == clan
 
 
 def has_score(r):
@@ -76,7 +87,7 @@ def clan_ranks(e, clan):
     therefore the actual placements) are fully on file for all of them. Ties share a rank, the
     same convention `metadata.rank` itself uses (verified to match it exactly for Oct/Nov, the two
     months that do carry a real rank field)."""
-    scored = [r for r in e['rows'] if r['clan'] == clan and has_score(r)]
+    scored = [r for r in e['rows'] if in_clan(r, clan) and has_score(r)]
     return {r['player']: 1 + sum(1 for o in scored if o['score'] > r['score']) for r in scored}
 
 
@@ -84,7 +95,7 @@ def build_model(R, clan, event_id=None, exclude=None):
     P = R['projection']
     kr = sorted([e for e in P['events'] if e['kind'] == 'kraken' and e['status'] != 'revoked'], key=lambda e: e['date'])
     event = next(e for e in kr if e['id'] == event_id) if event_id else \
-        [e for e in kr if any(r['clan'] == clan for r in e['rows'])][-1]
+        [e for e in kr if any(in_clan(r, clan) for r in e['rows'])][-1]
     # Reusable roster-exclusion mechanism: drop named players from THIS event only (e.g. a player
     # removed from the clan right around this month, whose row is a stale artifact of the removal,
     # not a real result). This mutates the shared event dict in place, so every other computation
@@ -94,7 +105,7 @@ def build_model(R, clan, event_id=None, exclude=None):
     if exclude:
         excl = set(exclude)
         event['rows'] = [r for r in event['rows'] if r['player'] not in excl]
-    rows = sorted([r for r in event['rows'] if r['clan'] == clan and has_score(r)], key=lambda r: -r['score'])
+    rows = sorted([r for r in event['rows'] if in_clan(r, clan) and has_score(r)], key=lambda r: -r['score'])
     if not rows: raise SystemExit(f'No {clan} rows in {event["id"]}')
     earlier = [e for e in kr if e['date'] < event['date']]
     ranks_by_event = {e['id']: clan_ranks(e, clan) for e in kr}
@@ -110,8 +121,8 @@ def build_model(R, clan, event_id=None, exclude=None):
         for r in e['rows']:
             if has_score(r): hist.setdefault(r['player'], []).append((e['date'], r['score']))
     # True all-time (no date floor) vs Arena-era (since 2026-08-01), both bounded to <= this event.
-    ever_scores = [r['score'] for e in kr if e['date'] <= event['date'] for r in e['rows'] if r['clan'] == clan and has_score(r)]
-    arena_scores = [r['score'] for e in kr if ARENA_START <= e['date'] <= event['date'] for r in e['rows'] if r['clan'] == clan and has_score(r)]
+    ever_scores = [r['score'] for e in kr if e['date'] <= event['date'] for r in e['rows'] if in_clan(r, clan) and has_score(r)]
+    arena_scores = [r['score'] for e in kr if ARENA_START <= e['date'] <= event['date'] for r in e['rows'] if in_clan(r, clan) and has_score(r)]
     def ever_rank(s): return 1 + sum(1 for x in ever_scores if x > s)
     def arena_rank(s): return 1 + sum(1 for x in arena_scores if x > s)
 
@@ -127,12 +138,12 @@ def build_model(R, clan, event_id=None, exclude=None):
     # This Kraken plus the clan's previous 4 (by date, skipping months with no clan rows).
     recent = []
     for e in [x for x in kr if x['date'] <= event['date']][::-1]:
-        rr = [r['score'] for r in e['rows'] if r['clan'] == clan and has_score(r)]
+        rr = [r['score'] for r in e['rows'] if in_clan(r, clan) and has_score(r)]
         if rr: recent.append(dict(date=e['date'], label=(e['metadata'] or {}).get('monthLabel', e['date']), n=len(rr), total=sum(rr), avg=sum(rr) / len(rr)))
         if len(recent) == 5: break
 
     # Clan total damage, ranked among this clan's own Kraken months (pot-equivalent ribbon stat).
-    totals = [(sum(r['score'] for r in e['rows'] if r['clan'] == clan and has_score(r)), e['date'])
+    totals = [(sum(r['score'] for r in e['rows'] if in_clan(r, clan) and has_score(r)), e['date'])
               for e in kr if e['date'] <= event['date']]
     totals = [(t, d) for t, d in totals if t > 0]
     this_total = sum(r['score'] for r in rows)
@@ -187,11 +198,11 @@ def build_model(R, clan, event_id=None, exclude=None):
 
     # Clan record watch: does this month's leader beat the best score from every STRICTLY
     # earlier month (not this one) — i.e. an actual new record, not just "today's leader".
-    prior_ever_scores = [r['score'] for e in earlier for r in e['rows'] if r['clan'] == clan and has_score(r)]
+    prior_ever_scores = [r['score'] for e in earlier for r in e['rows'] if in_clan(r, clan) and has_score(r)]
     prior_best = max(prior_ever_scores) if prior_ever_scores else None
     leader_is_record = prior_best is not None and rows[0]['score'] > prior_best
 
-    arena_counts = [[r['score'] for r in e['rows'] if r['clan'] == clan and has_score(r)]
+    arena_counts = [[r['score'] for r in e['rows'] if in_clan(r, clan) and has_score(r)]
                     for e in kr if ARENA_START <= e['date'] <= event['date']]
     arena_counts = [c for c in arena_counts if c]
     tiers = [(t, n, 1 + sum(1 for c in arena_counts if sum(1 for s in c if s >= t) > n), len(arena_counts),
@@ -199,7 +210,7 @@ def build_model(R, clan, event_id=None, exclude=None):
              for t in TIERS for n in [sum(1 for r in rows if r['score'] >= t)] if n]
 
     total = sum(r['score'] for r in rows)
-    return dict(event=event, clan=clan, rows=rows, total=total, avg=total / len(rows),
+    return dict(event=event, clan=clan, clanLabel=CLAN_LABELS.get(clan, clan), rows=rows, total=total, avg=total / len(rows),
                 sparks=sum(r['sparks'] or 0 for r in rows),
                 totalDamageRank=total_rank, totalDamageOf=len(totals), totalDamageRankArena=total_rank_arena, totalDamageOfArena=len(atotals),
                 recent=recent, finishes=finishes, pbs=pbs, first=sorted(first, key=lambda r: -r['score']),
@@ -246,13 +257,13 @@ def plan(m):
 
 
 def render(m, out):
-    clan = m['clan']; ev = m['event']; L = plan(m)
+    clan = m['clan']; label = m['clanLabel']; ev = m['event']; L = plan(m)
     CH = 82 + 40 + 6 * 50 + 24
     H = 370 + 160 + 96 + CH + 24 + 330 + (140 + 54 * L['n10'] + 30) + 30 + L['bottom'] + 30 + 250 + 40
     p = Poster(H); d = p.d
 
     icon(p, (24, 16, 400, 340)); icon(p, (W - 400, 16, W - 24, 340), flip=True)
-    p.text((W // 2, 46), clan, 112, 'fg', 'black', 'ma')
+    p.fit((W // 2, 46), label, W - 200, 112, 'fg', 'black', 'ma')
     p.text((W // 2, 176), 'KRAKEN', 88, 'mag', 'black', 'ma')
     p.text((W // 2, 290), f'{longdate(ev["date"])}  •  FINAL RESULTS', 30, 'fg', 'bold', 'ma')
     d.line((W // 2 - 440, 340, W // 2 + 440, 340), fill=C['mag'], width=3)
@@ -279,7 +290,7 @@ def render(m, out):
     if m['totalDamageRankArena']:
         segs += [('   #' + str(m['totalDamageRankArena']), 'gold', 'black', 38), (f' OF {m["totalDamageOfArena"]} IN THE ARENA ERA', 'fg', 'xbold', 24)]
     if m['totalDamageRank']:
-        segs += [('   ·   ', 'mut', 'xbold', 24), (f'#{m["totalDamageRank"]} OF {m["totalDamageOf"]} ALL-TIME LOGGED {clan} KRAKENS', 'mut', 'semi', 22)]
+        segs += [('   ·   ', 'mut', 'xbold', 24), (f'#{m["totalDamageRank"]} OF {m["totalDamageOf"]} ALL-TIME LOGGED {label} KRAKENS', 'mut', 'semi', 22)]
     tw = sum(d.textlength(t, font=F(sz, wt)) for t, _, wt, sz in segs); x = W // 2 - tw / 2
     for t, col, wt, sz in segs:
         p.text((x, y + 36), t, sz, col, wt, 'lm'); x += d.textlength(t, font=F(sz, wt))
@@ -459,7 +470,7 @@ def render(m, out):
     p.neon((M, y, W - M, y + 250), 'cyan')
     icon(p, (M + 24, y + 18, M + 270, y + 232)); icon(p, (W - M - 270, y + 18, W - M - 24, y + 232), flip=True)
     cx = W // 2
-    p.text((cx, y + 26), f'{clan}  /  KRAKEN', 34, 'mag', 'black', 'ma')
+    p.fit((cx, y + 26), f'{label}  /  KRAKEN', W - 2 * M - 540, 34, 'mag', 'black', 'ma')
     p.text((cx, y + 74), f'{longdate(ev["date"])}  •  FINAL RESULTS', 22, 'fg', 'bold', 'ma')
     d.text((cx, y + 104), SIGNATURE, font=ImageFont.truetype(str(SIG_FONT), 72), fill=C['cyan'], anchor='ma')
     p.text((cx, y + 196), 'AVENGERS STAT CENTER', 26, 'gold', 'black', 'ma')
@@ -476,7 +487,7 @@ def render(m, out):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('release'); ap.add_argument('output')
-    ap.add_argument('--clan', choices=['AVENGERS', 'AV-2'], required=True); ap.add_argument('--event-id')
+    ap.add_argument('--clan', choices=['AVENGERS', 'AV-2', 'COMBINED'], required=True); ap.add_argument('--event-id')
     ap.add_argument('--exclude', nargs='*', default=[],
                      help='Player name(s) to drop from this one rendered event only (e.g. someone removed '
                           'from the clan right before/around this month whose row is a stale roster '

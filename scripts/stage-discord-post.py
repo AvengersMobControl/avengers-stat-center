@@ -50,7 +50,7 @@ AUTH_WEEKLY = 'leader-standing-auto-discord-weekly-2026-11-09'
 # Kraken is explicitly excluded from the 2026-10-26 standing activation (AGENTS.md), so it never
 # gets AUTH_SINGLE_EVENT -- each Kraken send needs its own explicit leader direction and gets its
 # own date-stamped one-time tag (must match AUTH_KRAKEN_ONETIME in api/discord/publish-event.js).
-AUTH_KRAKEN_ONETIME = 'leader-directed-onetime-kraken-2026-11-18'
+AUTH_KRAKEN_ONETIME = 'leader-directed-onetime-kraken-2026-12-20'
 AUTH_RATINGS = 'leader-standing-auto-discord-ratings-2026-11-19'
 
 

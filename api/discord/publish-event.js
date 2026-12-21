@@ -33,7 +33,10 @@ const AUTH_WEEKLY='leader-standing-auto-discord-weekly-2026-11-09';
 // after the Nov 17 sends went out with excluded zero-score rows, missed cross-clan PBs and a missed
 // AV-2 row) is its own fresh explicit direction, not a continuation of the Nov 17 one -- same
 // never-silently-inherited principle the comment above already states.
-const AUTH_KRAKEN_ONETIME='leader-directed-onetime-kraken-2026-11-18';
+// Bumped again 2026-12-20: a new month (December) needs its own fresh tag per
+// docs/KRAKEN_DISCORD_POSTING.md step 5, covering the new COMBINED AVENGERS+AV-2 post (leader:
+// "Send it along with all three pictures").
+const AUTH_KRAKEN_ONETIME='leader-directed-onetime-kraken-2026-12-20';
 // Weekly Player Power Ratings poster, sent with the Sunday weekly recap (leader 2026-11-19).
 const AUTH_RATINGS='leader-standing-auto-discord-ratings-2026-11-19';
 const authFor=kind=>kind==='weekly'?AUTH_WEEKLY:kind==='ratings'?AUTH_RATINGS:kind==='kraken'?AUTH_KRAKEN_ONETIME:AUTH_SINGLE_EVENT;

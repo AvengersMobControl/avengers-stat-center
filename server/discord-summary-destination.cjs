@@ -9,7 +9,10 @@
  * Discord bot token in front-end source or logs.
  */
 const CHANNEL_ENV_KEY = 'AVENGERS_DISCORD_SUMMARY_CHANNEL_ID';
-const ALLOWED_CLANS = Object.freeze(['AVENGERS', 'AV-2']);
+// COMBINED added 2026-12-20: a merged AVENGERS+AV-2 Kraken post (leader-requested), carrying both
+// clans' rows/images under one write-up. Still routes to the same single configured channel as
+// every other clan -- this only lets it clear the allowlist, not a new destination.
+const ALLOWED_CLANS = Object.freeze(['AVENGERS', 'AV-2', 'COMBINED']);
 const ALLOWED_KINDS = Object.freeze(['piggy', 'space', 'flash', 'kraken', 'weekly', 'ratings']);
 
 function resolveSummaryDestination(request, env = process.env) {

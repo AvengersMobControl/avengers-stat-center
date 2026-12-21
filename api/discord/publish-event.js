@@ -58,12 +58,29 @@ function postKeys(env){
 function allowedClans(env){
  return new Set(String(env.AVENGERS_AUTO_PUBLISH_CLANS||'AVENGERS').split(',').map(s=>s.trim()).filter(Boolean));
 }
+function filesOf(post){
+ // Normal shape is one PNG (post.file/sha256/size), unchanged since the first send. A COMBINED
+ // post (leader-requested 2026-12-20: one write-up, multiple posters in one message) instead
+ // carries post.files, an ordered array of {file,sha256,size,description?} -- every entry gets the
+ // exact same filename/hash/size pin as the single-file shape, just per-attachment. Never both.
+ if(post.files!==undefined){
+  if(!Array.isArray(post.files)||post.files.length<1)throw Error('Bad files list');
+  return post.files.map(f=>{
+   if(!f||typeof f!=='object')throw Error('Bad file entry');
+   if(!/^[A-Za-z0-9_.-]+\.png$/.test(f.file||''))throw Error('Bad file');
+   if(!/^[a-f0-9]{64}$/.test(f.sha256||'')||!(f.size>0))throw Error('Bad image pin');
+   return f;
+  });
+ }
+ if(!/^[A-Za-z0-9_.-]+\.png$/.test(post.file||''))throw Error('Bad file');
+ if(!/^[a-f0-9]{64}$/.test(post.sha256||'')||!(post.size>0))throw Error('Bad image pin');
+ return [{file:post.file,sha256:post.sha256,size:post.size,description:post.description}];
+}
 function validPost(key,post){
  if(!post||typeof post!=='object')throw Error('Unknown post');
  if(key!==`${post.kind}|${post.eventId}|${post.clan}`)throw Error('Post key mismatch');
  if(!KINDS.has(post.kind))throw Error('Unsupported kind');
- if(!/^[A-Za-z0-9_.-]+\.png$/.test(post.file||''))throw Error('Bad file');
- if(!/^[a-f0-9]{64}$/.test(post.sha256||'')||!(post.size>0))throw Error('Bad image pin');
+ filesOf(post);
  if(typeof post.body!=='string'||!post.body.trim()||post.body.length>2000)throw Error('Bad body');
  if(post.approved!==true)throw Error('Post not approved');
  if(post.kind==='weekly'){
@@ -87,12 +104,18 @@ function mentions(body){
  // Leader rule 2026-10-26: write-ups start with @everyone, and only that ping is allowed.
  return {parse:body.startsWith('@everyone')?['everyone']:[]};
 }
+function rowInClan(row,clan){
+ // COMBINED is a virtual clan (leader-requested 2026-12-20, Kraken only so far): it means "either
+ // real clan", mirroring scripts/render-kraken-poster.py's in_clan() helper. Every other clan value
+ // keeps the original exact-match check.
+ return clan==='COMBINED'?(row.clan==='AVENGERS'||row.clan==='AV-2'):row.clan===clan;
+}
 function matchApprovedUpdates(kind,ref,clan){
  // ref is an eventId for space/piggy, or a Flash Set id for flash (covers all its PFs).
  const ups=approved.updates.filter(u=>u.approved===true&&u.event&&u.event.kind===kind&&(
    kind==='flash'?(u.event.metadata||{}).setId===ref:u.event.id===ref));
  if(!ups.length)throw Error('Approved source event missing: '+kind+'|'+ref);
- const rows=ups.flatMap(u=>u.event.rows||[]).filter(r=>r.clan===clan);
+ const rows=ups.flatMap(u=>u.event.rows||[]).filter(r=>rowInClan(r,clan));
  if(!rows.length)throw Error('No approved rows for clan: '+kind+'|'+ref);
  return ups;
 }
@@ -125,12 +148,19 @@ async function discord(token,url,method='GET',body){
  return r.json();
 }
 async function exactImage(post){
- const response=await fetch('https://avengers-stat-center.vercel.app/assets/reports/'+post.file,{signal:AbortSignal.timeout(16000)});
- if(!response.ok)throw Error('Approved report asset unavailable '+response.status);
- const bytes=Buffer.from(await response.arrayBuffer());
- if(bytes.length!==post.size||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||sha(bytes)!==post.sha256)
-  throw Error('Approved PNG mismatch');
- return bytes;
+ // Returns one entry per attachment (filesOf() normalizes both the legacy single-file shape and
+ // the new COMBINED multi-file shape to the same list form), each independently SHA/size/magic-
+ // byte pinned -- same guarantee as before, just per-file instead of assumed singular.
+ const out=[];
+ for(const f of filesOf(post)){
+  const response=await fetch('https://avengers-stat-center.vercel.app/assets/reports/'+f.file,{signal:AbortSignal.timeout(16000)});
+  if(!response.ok)throw Error('Approved report asset unavailable '+response.status+' ('+f.file+')');
+  const bytes=Buffer.from(await response.arrayBuffer());
+  if(bytes.length!==f.size||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||sha(bytes)!==f.sha256)
+   throw Error('Approved PNG mismatch ('+f.file+')');
+  out.push({...f,bytes});
+ }
+ return out;
 }
 async function preflight(sql,token,channel,env,post){
  const {READ_ONLY_SQL,evaluate}=require('../../scripts/private-dispatch-readiness.cjs');
@@ -141,43 +171,51 @@ async function preflight(sql,token,channel,env,post){
  const prior=await sql.query('SELECT id FROM avengers_dispatch_private.publication_slots WHERE kind=$1 AND event_id=$2 AND event_time_clan=$3',[post.kind,post.eventId,post.clan]);
  return {duplicateReserved:prior.length>0};
 }
-async function reserve(sql,channel,post,projection){
- const edition=JSON.stringify({kind:post.kind,eventId:post.eventId,clan:post.clan,channel,projection,imageSha:post.sha256,template:post.template});
+async function reserve(sql,channel,post,projection,files){
+ // files[0] is the "cover" attachment -- its sha256 is what the Neon receipt/edition columns
+ // (built for a single image_sha256 column) bind to. The edition hash below still commits every
+ // attachment's sha (imageSha is now the full ordered list), so a COMBINED post's integrity isn't
+ // weakened by only one column being populated -- any attachment swap changes `edition`/`plan`.
+ const edition=JSON.stringify({kind:post.kind,eventId:post.eventId,clan:post.clan,channel,projection,imageSha:files.map(f=>f.sha256),template:post.template});
  const plan=sha(edition+'|'+post.body);
  const inserted=await sql.query('INSERT INTO avengers_dispatch_private.publication_slots(kind,event_id,event_time_clan) VALUES ($1,$2,$3) ON CONFLICT (kind,event_id,event_time_clan) DO NOTHING RETURNING id',[post.kind,post.eventId,post.clan]);
  if(inserted.length!==1)return null;
  const slotId=inserted[0].id;
  const intent=await sql.query("INSERT INTO avengers_dispatch_private.send_intents(slot_id,intent_kind,plan_sha256,projection_sha256,image_sha256,template_version,edition,destination_channel_id,approved_by,approved_at) VALUES($1,'first',$2,$3,$4,$5,$6,$7,$8,now()) RETURNING id",
-  [slotId,plan,projection,post.sha256,post.template,edition,channel,authFor(post.kind)]);
+  [slotId,plan,projection,files[0].sha256,post.template,edition,channel,authFor(post.kind)]);
  if(intent.length!==1)throw Error('Intent reservation failed');
  await sql.query("INSERT INTO avengers_dispatch_private.audit_events(slot_id,action,actor,details) VALUES($1,'manual_authorization_recorded',$2,$3::jsonb)",
-  [slotId,authFor(post.kind),JSON.stringify({kind:post.kind,clan:post.clan,channel,sha:post.sha256})]);
- return {slotId,intentId:intent[0].id,projection};
+  [slotId,authFor(post.kind),JSON.stringify({kind:post.kind,clan:post.clan,channel,sha:files.map(f=>f.sha256)})]);
+ return {slotId,intentId:intent[0].id,projection,coverSha256:files[0].sha256};
 }
-async function send(token,channel,post,bytes){
+async function send(token,channel,post,files){
  const form=new FormData();
  form.append('payload_json',JSON.stringify({content:post.body,allowed_mentions:mentions(post.body),
-  attachments:[{id:0,filename:post.file,description:post.description||post.file}]}));
- form.append('files[0]',new Blob([bytes],{type:'image/png'}),post.file);
+  attachments:files.map((f,i)=>({id:i,filename:f.file,description:f.description||f.file}))}));
+ files.forEach((f,i)=>form.append('files['+i+']',new Blob([f.bytes],{type:'image/png'}),f.file));
  const m=await discord(token,'https://discord.com/api/v10/channels/'+channel+'/messages','POST',form);
  if(String(m.channel_id)!==channel||!/^\d{17,22}$/.test(String(m.id)))throw Error('Discord delivery not verifiable');
  const receipt=await discord(token,'https://discord.com/api/v10/channels/'+channel+'/messages/'+m.id);
  if(receipt.content!==post.body||String(receipt.id)!==String(m.id))throw Error('Discord readback content mismatch');
- const att=(receipt.attachments||[]).find(a=>a.filename===post.file&&a.content_type?.startsWith('image/png'));
- if(!att||!String(att.url).startsWith('https://'))throw Error('Discord PNG missing');
- const check=await fetch(att.url,{signal:AbortSignal.timeout(16000)});
- if(!check.ok)throw Error('Discord PNG download unavailable');
- const seen=Buffer.from(await check.arrayBuffer());
- if(seen.length!==post.size||sha(seen)!==post.sha256)throw Error('Discord PNG SHA mismatch');
- return {messageId:String(m.id),bytes:seen.length};
+ let totalBytes=0;
+ for(const f of files){
+  const att=(receipt.attachments||[]).find(a=>a.filename===f.file&&a.content_type?.startsWith('image/png'));
+  if(!att||!String(att.url).startsWith('https://'))throw Error('Discord PNG missing ('+f.file+')');
+  const check=await fetch(att.url,{signal:AbortSignal.timeout(16000)});
+  if(!check.ok)throw Error('Discord PNG download unavailable ('+f.file+')');
+  const seen=Buffer.from(await check.arrayBuffer());
+  if(seen.length!==f.size||sha(seen)!==f.sha256)throw Error('Discord PNG SHA mismatch ('+f.file+')');
+  totalBytes+=seen.length;
+ }
+ return {messageId:String(m.id),bytes:totalBytes};
 }
 async function persist(sql,channel,post,intent,proof){
  await sql.query("INSERT INTO avengers_dispatch_private.message_receipts(slot_id,intent_id,discord_channel_id,discord_message_id,projection_sha256,image_sha256,template_version,proof_method,verified_by,verified_at) VALUES($1,$2,$3,$4,$5,$6,$7,'authenticated_discord_png_sha256','avengers-bot-readback',now())",
-  [intent.slotId,intent.intentId,channel,proof.messageId,intent.projection,post.sha256,post.template]);
+  [intent.slotId,intent.intentId,channel,proof.messageId,intent.projection,intent.coverSha256,post.template]);
  await sql.query("UPDATE avengers_dispatch_private.send_intents SET intent_status='receipt_recorded',resolved_at=now() WHERE id=$1",[intent.intentId]);
  await sql.query("UPDATE avengers_dispatch_private.publication_slots SET status='active',row_version=row_version+1,updated_at=now() WHERE id=$1",[intent.slotId]);
  await sql.query("INSERT INTO avengers_dispatch_private.audit_events(slot_id,action,actor,details) VALUES($1,'api_receipt_recorded','avengers-bot-readback',$2::jsonb)",
-  [intent.slotId,JSON.stringify({channel,messageId:proof.messageId,imageSha256:post.sha256})]);
+  [intent.slotId,JSON.stringify({channel,messageId:proof.messageId,imageSha256:intent.coverSha256})]);
 }
 
 async function handler(req,res){
@@ -223,15 +261,16 @@ async function handler(req,res){
   const sql=neon(env.AVENGERS_DISPATCH_DATABASE_URL,{fullResults:false});
   const checks=await preflight(sql,bot,channel,env,post);
   const projection=sourceDigest(post);
-  const bytes=await exactImage(post);
-  if(action==='preflight')return answer(res,200,{ok:true,mode:'read-only',post:key,channelId:channel,imageBytes:bytes.length,imageSha256:sha(bytes),bodyChars:post.body.length,...checks});
+  const files=await exactImage(post);
+  if(action==='preflight')return answer(res,200,{ok:true,mode:'read-only',post:key,channelId:channel,
+   fileCount:files.length,imageBytes:files.reduce((n,f)=>n+f.bytes.length,0),imageSha256:files.map(f=>sha(f.bytes)),bodyChars:post.body.length,...checks});
   if(checks.duplicateReserved)return answer(res,409,{ok:false,reason:'already-reserved; no duplicate send'});
-  const intent=await reserve(sql,channel,post,projection);
+  const intent=await reserve(sql,channel,post,projection,files);
   if(!intent)return answer(res,409,{ok:false,reason:'already-reserved; no duplicate send'});
   try{
-   const proof=await send(bot,channel,post,bytes);
+   const proof=await send(bot,channel,post,files);
    await persist(sql,channel,post,intent,proof);
-   return answer(res,200,{ok:true,post:key,channelId:channel,messageId:proof.messageId,imageSha256:post.sha256,imageBytes:proof.bytes});
+   return answer(res,200,{ok:true,post:key,channelId:channel,messageId:proof.messageId,imageSha256:intent.coverSha256,imageBytes:proof.bytes,fileCount:files.length});
   }catch{
    try{await sql.query("UPDATE avengers_dispatch_private.publication_slots SET status='manual_reconciliation_required',updated_at=now() WHERE id=$1",[intent.slotId]);}catch{}
    return answer(res,502,{ok:false,reason:'possible-send; manual reconciliation required; never retry'});
@@ -239,4 +278,4 @@ async function handler(req,res){
  }catch(e){return answer(res,503,{ok:false,reason:String(e?.message||'preflight blocked').slice(0,140)});}
 }
 module.exports=handler;
-module.exports._test={tokenOkay,validPost,mentions,allowedClans,sourceDigest,postKeys,authFor};
+module.exports._test={tokenOkay,validPost,mentions,allowedClans,sourceDigest,postKeys,authFor,filesOf,rowInClan};

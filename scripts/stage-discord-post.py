@@ -18,6 +18,17 @@ Kraken uses --kind kraken --event-id 'kraken|nov'. Kraken is explicitly NOT cove
 one-time, date-stamped authorization tag (AUTH_KRAKEN_ONETIME) instead -- each month's Kraken
 send needs its own explicit leader direction, never inherited from a prior one.
 
+COMBINED posts (leader-requested 2026-12-20, Kraken only so far): one write-up, multiple poster
+images in the same Discord message, covering both clans. Pass --clan COMBINED, --png with two or
+more paths (in the order they should appear as attachments) and a matching --png-clan list (same
+length, each AVENGERS/AV-2/COMBINED) naming each image's own filename prefix -- the post's single
+--clan is the virtual "COMBINED" value used for authorization/routing/row-matching
+(api/discord/publish-event.js's rowInClan()), while each individual image still gets its own
+correctly clan-labeled filename. Example:
+  python3 scripts/stage-discord-post.py --kind kraken --event-id 'kraken|dec' --clan COMBINED \
+      --png combined.png avengers.png av2.png --png-clan COMBINED AVENGERS AV-2 \
+      --body-file body.txt --template kraken-poster-v1-20261117-draft
+
 Copies the PNG to assets/reports/<CLAN>_<Event>_<Month>_<D>_<YYYY>.png (commit it with git add -f)
 and writes data/discord-posts.json. Refuses to change an existing entry. Never posts anything.
 
@@ -28,7 +39,7 @@ and reserved in Neon. --suffix (e.g. 'Corrected') keeps that follow-up's asset f
 with the original's filename, which would otherwise be identical (same clan/kind/date) and trip
 the "exists with different bytes" guard below. Must match middleware.js's allowlist suffix group.
 """
-import argparse, datetime as dt, hashlib, json, re, shutil
+import argparse, datetime as dt, hashlib, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,8 +58,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kind', choices=sorted(NAMES), required=True)
     ap.add_argument('--event-id', required=True)
-    ap.add_argument('--clan', choices=['AVENGERS', 'AV-2'], required=True)
-    ap.add_argument('--png', required=True)
+    ap.add_argument('--clan', choices=['AVENGERS', 'AV-2', 'COMBINED'], required=True)
+    ap.add_argument('--png', required=True, nargs='+', help='One PNG path, or several for --clan COMBINED (paired with --png-clan)')
+    ap.add_argument('--png-clan', nargs='+', choices=['AVENGERS', 'AV-2', 'COMBINED'],
+                     help='--clan COMBINED only: one real-or-virtual clan label per --png path, same order/length, '
+                          "naming each image's own filename prefix")
     ap.add_argument('--body-file', required=True)
     ap.add_argument('--template', required=True)
     ap.add_argument('--date', help='Event (or first set) date YYYY-MM-DD for the file name; default from event id')
@@ -65,20 +79,48 @@ def main():
     body = Path(a.body_file).read_text(encoding='utf-8').strip()
     if not body or len(body) > 2000: raise SystemExit(f'Body must be 1-2000 characters (got {len(body)})')
     if not body.startswith('@everyone'): raise SystemExit('Leader rule: event write-ups start with @everyone')
-    src = Path(a.png).read_bytes()
-    if src[:8] != b'\x89PNG\r\n\x1a\n': raise SystemExit('Not a PNG')
     date = a.date or re.search(r'\d{4}-\d{2}-\d{2}', a.event_id).group(0)
     d = dt.date.fromisoformat(date)
-    clan = a.clan.replace('-', '')
     if a.suffix and not re.fullmatch(r'Corrected|v\d+', a.suffix):
         raise SystemExit("--suffix must be 'Corrected' or 'vN' to match middleware.js's allowlist")
     suffix = f'_{a.suffix}' if a.suffix else ''
-    name = f'{clan}_{NAMES[a.kind]}_{d.strftime("%B")}_{d.day}_{d.year}{suffix}.png'
+
+    def make_file(png_path, clan_label):
+        src = Path(png_path).read_bytes()
+        if src[:8] != b'\x89PNG\r\n\x1a\n': raise SystemExit(f'Not a PNG: {png_path}')
+        prefix = clan_label.replace('-', '')
+        name = f'{prefix}_{NAMES[a.kind]}_{d.strftime("%B")}_{d.day}_{d.year}{suffix}.png'
+        return name, src
+
     key = f'{a.kind}|{a.event_id}|{a.clan}'
     auth = AUTH_WEEKLY if a.kind == 'weekly' else AUTH_RATINGS if a.kind == 'ratings' else AUTH_KRAKEN_ONETIME if a.kind == 'kraken' else AUTH_SINGLE_EVENT
-    entry = dict(kind=a.kind, eventId=a.event_id, clan=a.clan, file=name, sha256=hashlib.sha256(src).hexdigest(),
-                 size=len(src), template=a.template, body=body, approved=True, authorization=auth,
-                 description=f'{a.clan} {NAMES[a.kind].replace("_", " ")} {d.strftime("%B")} {d.day} {d.year} results')
+    description = f'{a.clan} {NAMES[a.kind].replace("_", " ")} {d.strftime("%B")} {d.day} {d.year} results'
+
+    if a.clan == 'COMBINED':
+        # One write-up, multiple poster images in the same Discord message (leader-requested
+        # 2026-12-20) -- see api/discord/publish-event.js's filesOf()/rowInClan(). Each image keeps
+        # its own correctly clan-labeled filename even though the post's own clan is the virtual
+        # "COMBINED" value used for authorization/routing/row-matching.
+        if not a.png_clan or len(a.png_clan) != len(a.png):
+            raise SystemExit('--clan COMBINED requires --png-clan with one label per --png path, same order')
+        if len(a.png) < 2:
+            raise SystemExit('--clan COMBINED needs at least 2 images (use a single --clan AVENGERS/AV-2 post otherwise)')
+        files, assets = [], []
+        for png_path, clan_label in zip(a.png, a.png_clan):
+            name, src = make_file(png_path, clan_label)
+            files.append(dict(file=name, sha256=hashlib.sha256(src).hexdigest(), size=len(src),
+                               description=f'{clan_label} {NAMES[a.kind].replace("_", " ")} {d.strftime("%B")} {d.day} {d.year} results'))
+            assets.append((name, src))
+        entry = dict(kind=a.kind, eventId=a.event_id, clan=a.clan, files=files, template=a.template,
+                     body=body, approved=True, authorization=auth, description=description)
+    else:
+        if len(a.png) != 1: raise SystemExit('Only --clan COMBINED takes more than one --png')
+        if a.png_clan: raise SystemExit('--png-clan only applies to --clan COMBINED')
+        name, src = make_file(a.png[0], a.clan)
+        assets = [(name, src)]
+        entry = dict(kind=a.kind, eventId=a.event_id, clan=a.clan, file=name, sha256=hashlib.sha256(src).hexdigest(),
+                     size=len(src), template=a.template, body=body, approved=True, authorization=auth,
+                     description=description)
 
     if a.kind == 'weekly':
         if not (a.week_space_event and a.week_flash_set_id and a.week_piggy_event):
@@ -98,12 +140,16 @@ def main():
     old = data['posts'].get(key)
     if old and old != entry: raise SystemExit(f'{key} is already staged with different content; never re-stage a post')
     data['posts'][key] = entry
-    dest = ROOT / 'assets' / 'reports' / name
-    if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() != entry['sha256']:
-        raise SystemExit(f'{dest} exists with different bytes')
-    dest.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(a.png, dest)
+    written = []
+    for name, src in assets:
+        sha = hashlib.sha256(src).hexdigest()
+        dest = ROOT / 'assets' / 'reports' / name
+        if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() != sha:
+            raise SystemExit(f'{dest} exists with different bytes')
+        dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(src)
+        written.append(dict(file=str(dest.relative_to(ROOT)), sha256=sha, size=len(src)))
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(json.dumps(dict(key=key, file=str(dest.relative_to(ROOT)), sha256=entry['sha256'], size=entry['size'], bodyChars=len(body))))
+    print(json.dumps(dict(key=key, files=written, bodyChars=len(body))))
 
 
 if __name__ == '__main__':

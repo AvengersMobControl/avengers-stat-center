@@ -113,3 +113,39 @@ test('GET info endpoint stays public', async () => {
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.transport, 'streamable-http');
 });
+
+test('legacy connector follows a 9-image post using only before_message_id and detects drift', async () => {
+  const { pullDiscord } = require('../api/mcp.js')._test;
+  const originalFetch = global.fetch, originalToken = process.env.DISCORD_BOT_TOKEN;
+  process.env.DISCORD_BOT_TOKEN = 'test-only-token';
+  const id = '1584330981639454782';
+  const attachments = Array.from({length:9}, (_, i) => ({
+    id: String(1584330981639454800n + BigInt(i)), filename: 'image-'+i+'.png',
+    content_type: 'image/png', url: 'https://cdn.discordapp.com/attachments/fake/image-'+i+'.png'
+  }));
+  const messages = [{id, timestamp:'2026-12-20T22:05:41.469Z', attachments}];
+  const seen = [];
+  global.fetch = async url => {
+    const u = new URL(url);
+    if (u.hostname === 'discord.com') {
+      seen.push(u.searchParams.get('before'));
+      return {ok:true, json:async () => messages};
+    }
+    return {ok:true, headers:{get:()=> 'image/png'}, arrayBuffer:async()=>Buffer.from('test-image')};
+  };
+  try {
+    const first = await pullDiscord({channel_key:'piggy',max_messages:1,max_images:8});
+    const p = first.structuredContent.pagination;
+    assert.equal(p.returnedImages,8);assert.equal(p.totalImages,9);assert.equal(p.embeddedImages,8);
+    assert.equal(p.hasMoreImages,true);assert.match(p.nextBeforeMessageId,/^images-v1:piggy:/);
+    const second = await pullDiscord({channel_key:'piggy',max_messages:1,max_images:8,before_message_id:p.nextBeforeMessageId});
+    const q = second.structuredContent.pagination;
+    assert.equal(q.returnedImages,1);assert.equal(q.imageOffset,8);assert.equal(q.hasMoreImages,false);
+    assert.equal(second.structuredContent.candidates[0].attachments[0].id,attachments[8].id);
+    assert.equal(seen[1],String(BigInt(id)+1n));
+    assert.equal(new Set([...first.structuredContent.candidates[0].attachments,...second.structuredContent.candidates[0].attachments].map(a=>a.id)).size,9);
+    await assert.rejects(()=>pullDiscord({channel_key:'av2',before_message_id:p.nextBeforeMessageId}),/Invalid image continuation/);
+    messages[0].attachments = attachments.slice(1);
+    await assert.rejects(()=>pullDiscord({channel_key:'piggy',before_message_id:p.nextBeforeMessageId}),/Attachment window changed/);
+  } finally { global.fetch=originalFetch; if(originalToken===undefined) delete process.env.DISCORD_BOT_TOKEN; else process.env.DISCORD_BOT_TOKEN=originalToken; }
+});

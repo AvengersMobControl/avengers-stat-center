@@ -223,6 +223,7 @@
     'AV-Vadik-Zol.UA':'AV-Vadik-UA',
     'AV-MendiZOria':'AV-Mendoria',
     'AV-ZoFra':'AV-SiFra',
+    'AV-Siffy2.8':'AV-SiFra',
     'AV-ZoopZ':'AV-Hoops',
     'AV-hoops-SCT':'AV-Hoops',
     'AV-FrankAbagn':'AV-Addicted',

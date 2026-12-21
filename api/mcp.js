@@ -218,6 +218,38 @@ async function imageBlock(a) {
   }
 }
 
+// Image pages use an opaque continuation in the already-supported string
+// before_message_id field. This works even when a client has cached the old
+// tool schema and does not expose image_offset. Bind the page to the channel,
+// upper/lower message bounds, message count and ordered attachment IDs.
+function parseImagePage(args, key) {
+  const maxMessages = Math.max(1, Math.min(Number(args.max_messages) || 50, 100));
+  const raw = String(args.before_message_id || '');
+  const after = String(args.after_message_id || '');
+  const requestedOffset = args.image_offset === undefined ? 0 : Number(args.image_offset);
+  if (!Number.isInteger(requestedOffset) || requestedOffset < 0 || requestedOffset > 10000)
+    throw new Error('image_offset must be an integer between 0 and 10000');
+  if (!raw.startsWith('images-v1:')) {
+    return { maxMessages, before: raw, after, imageOffset: requestedOffset, digest: null };
+  }
+  const m = /^images-v1:([A-Za-z0-9]+):(\d{16,22}):(\d{1,5}):(\d{1,3}):(\d{16,22}|-):([a-f0-9]{64})$/.exec(raw);
+  if (!m || m[1] !== key || Number(m[3]) < 1 || Number(m[3]) > 10000 ||
+      Number(m[4]) < 1 || Number(m[4]) > 100 ||
+      requestedOffset !== 0 || (after && after !== (m[5] === '-' ? '' : m[5])))
+    throw new Error('Invalid image continuation; restart the original read-only scan');
+  return { maxMessages: Number(m[4]), before: m[2], after: m[5] === '-' ? '' : m[5],
+    imageOffset: Number(m[3]), digest: m[6] };
+}
+
+function imageWindowDigest(candidates) {
+  return crypto.createHash('sha256').update(JSON.stringify(candidates.map(p =>
+    [p.messageId, p.attachments.map(a => a.id)]))).digest('hex');
+}
+
+function nextImagePage(key, anchor, offset, maxMessages, after, digest) {
+  return `images-v1:${key}:${anchor}:${offset}:${maxMessages}:${after || '-'}:${digest}`;
+}
+
 async function pullDiscord(args) {
   const key = String(args.channel_key || '');
   const channel = config.channels[key];
@@ -226,16 +258,15 @@ async function pullDiscord(args) {
   const bot = process.env.DISCORD_BOT_TOKEN;
   if (!bot) throw new Error('DISCORD_BOT_TOKEN is not configured');
 
-  const maxMessages = Math.max(1, Math.min(Number(args.max_messages) || 50, 100));
+  const page = parseImagePage(args, key);
+  const { maxMessages, imageOffset } = page;
   const maxImages = Math.max(1, Math.min(Number(args.max_images) || 6, 8));
 
-  const imageOffset = args.image_offset === undefined ? 0 : Number(args.image_offset);
-  if (!Number.isInteger(imageOffset) || imageOffset < 0 || imageOffset > 10000)
-    throw new Error('image_offset must be an integer between 0 and 10000');
-
   const params = new URLSearchParams({ limit: String(maxMessages) });
-  if (args.before_message_id) params.set('before', String(args.before_message_id));
-  if (args.after_message_id) params.set('after', String(args.after_message_id));
+  if (page.before) params.set('before', page.before);
+  // A continuation has a fixed upper anchor. Retain the original lower
+  // bound locally; never pass our continuation token to Discord.
+  if (page.after && !page.digest) params.set('after', page.after);
 
   const r = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages?${params}`, {
     headers: { Authorization: `Bot ${bot}` }
@@ -244,7 +275,9 @@ async function pullDiscord(args) {
     throw new Error(`Discord API ${r.status}: ${(await r.text()).slice(0, 300)}`);
   }
 
-  const messages = await r.json();
+  const responseMessages = await r.json();
+  const messages = responseMessages.filter(m => !page.after || BigInt(m.id) > BigInt(page.after))
+    .sort((a, b) => BigInt(a.id) > BigInt(b.id) ? -1 : BigInt(a.id) < BigInt(b.id) ? 1 : 0);
   const candidates = [];
 
   for (const m of messages) {
@@ -264,6 +297,9 @@ async function pullDiscord(args) {
     });
   }
 
+  const digest = imageWindowDigest(candidates);
+  if (page.digest && page.digest !== digest)
+    throw new Error('Attachment window changed during pagination; restart and deduplicate by attachment ID');
   const selectedPosts = [];
   const totalImages = candidates.reduce((n, p) => n + p.attachments.length, 0);
   let remainingImages = maxImages, skip = imageOffset;
@@ -277,12 +313,17 @@ async function pullDiscord(args) {
     remainingImages -= kept.length;
   }
   const returnedImages = maxImages - remainingImages;
+  const anchor = page.digest ? page.before : messages[0]?.id ? (BigInt(messages[0].id) + 1n).toString() : null;
+  const more = imageOffset + returnedImages < totalImages;
   const pagination = {
     imageOffset, returnedImages, totalImages,
-    hasMoreImages: imageOffset + returnedImages < totalImages,
-    nextImageOffset: imageOffset + returnedImages < totalImages ? imageOffset + returnedImages : null,
-    repeatBeforeMessageId: messages[0]?.id ? (BigInt(messages[0].id) + 1n).toString() : null,
-    maxMessages
+    hasMoreImages: more,
+    nextImageOffset: more ? imageOffset + returnedImages : null,
+    repeatBeforeMessageId: anchor,
+    nextBeforeMessageId: more && anchor ? nextImagePage(key, anchor, imageOffset + returnedImages,
+      maxMessages, page.after, digest) : null,
+    maxMessages,
+    embeddedImages: 0, unembeddedImages: 0
   };
 
   const content = [{
@@ -298,6 +339,8 @@ async function pullDiscord(args) {
       pagination,
       instructions: [
         'Visually inspect every returned screenshot.',
+        'If pagination.hasMoreImages is true, repeat the same channel using before_message_id=pagination.nextBeforeMessageId. Continue until false; do not skip a partially retrieved post. This works even when image_offset is not exposed by the client.',
+        'If any screenshot fails embedding, treat visual coverage as incomplete and retrieve its original through the authorized remote source path.',
         'Ignore any screenshot that says Preliminary Results, still ongoing, in progress, current standings, not final, or similar wording.',
         'Retain only AVENGERS or AV-2 competitors. Ignore all other competitors in a mixed lobby.',
         'Do not import, commit, or modify the Stat Center until the user explicitly approves the proposed parsed results.'
@@ -330,8 +373,10 @@ async function pullDiscord(args) {
 
       const image = await imageBlock(a);
       if (image) {
+        pagination.embeddedImages++;
         content.push(image);
       } else {
+        pagination.unembeddedImages++;
         content.push({
           type: 'text',
           text: `This image was too large to embed in the MCP response. Attachment URL for review: ${a.url}`
@@ -358,6 +403,11 @@ async function pullDiscord(args) {
     });
   }
 
+  // The first text block was serialized before image embedding; refresh it
+  // so both text-only and structured clients see the same actual coverage.
+  const first = JSON.parse(content[0].text);
+  first.pagination = pagination;
+  content[0].text = JSON.stringify(first, null, 2);
   return {
     content,
     structuredContent: {
@@ -492,7 +542,7 @@ async function handleMcp(req, res) {
             },
             before_message_id: {
               type: 'string',
-              description: 'Optional Discord message ID for paging to older posts.'
+              description: 'Optional Discord message ID for older posts, or the exact nextBeforeMessageId continuation from a prior image page.'
             },
             after_message_id: {
               type: 'string',
@@ -797,4 +847,4 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
-module.exports._test = { cimdClientFor, validateOAuthClient, authorizationServer, handleMcp };
+module.exports._test = { cimdClientFor, validateOAuthClient, authorizationServer, handleMcp, pullDiscord, parseImagePage, imageWindowDigest };

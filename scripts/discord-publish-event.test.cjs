@@ -85,7 +85,7 @@ test('a corrected resend\'s eventId resolves to the real approved event, without
   assert.equal(sourceDigest({ ...goodKraken, eventId: 'kraken|nov-v2' }), real);
   // A bogus suffix, or a genuinely unknown base id, still fails closed.
   assert.throws(() => sourceDigest({ ...goodKraken, eventId: 'kraken|nov-bogus' }), /Approved source event missing/);
-  assert.throws(() => sourceDigest({ ...goodKraken, eventId: 'kraken|dec-corrected' }), /Approved source event missing/);
+  assert.throws(() => sourceDigest({ ...goodKraken, eventId: 'kraken|never-a-real-event-corrected' }), /Approved source event missing/);
 });
 
 test('ratings posts bind to their committed weekly snapshot', () => {

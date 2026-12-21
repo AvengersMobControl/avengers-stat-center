@@ -3,7 +3,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
-const { tokenOkay, validPost, mentions, allowedClans, postKeys, sourceDigest, authFor } = require('../api/discord/publish-event.js')._test;
+const { tokenOkay, validPost, mentions, allowedClans, postKeys, sourceDigest, authFor, filesOf, rowInClan } = require('../api/discord/publish-event.js')._test;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 const good = { kind: 'piggy', eventId: 'piggy|2026-10-23', clan: 'AVENGERS', file: 'AVENGERS_Big_Pig_October_23_2026.png',
@@ -86,6 +86,46 @@ test('a corrected resend\'s eventId resolves to the real approved event, without
   // A bogus suffix, or a genuinely unknown base id, still fails closed.
   assert.throws(() => sourceDigest({ ...goodKraken, eventId: 'kraken|nov-bogus' }), /Approved source event missing/);
   assert.throws(() => sourceDigest({ ...goodKraken, eventId: 'kraken|never-a-real-event-corrected' }), /Approved source event missing/);
+});
+
+test('filesOf normalizes legacy single-file posts and validates the new multi-file COMBINED shape', () => {
+  assert.deepEqual(filesOf(goodKraken), [{ file: goodKraken.file, sha256: goodKraken.sha256, size: goodKraken.size, description: undefined }]);
+  const multi = { ...goodKraken, clan: 'COMBINED', file: undefined, sha256: undefined, size: undefined,
+    files: [
+      { file: 'COMBINED_Kraken_December_20_2026.png', sha256: 'a'.repeat(64), size: 10 },
+      { file: 'AVENGERS_Kraken_December_20_2026.png', sha256: 'b'.repeat(64), size: 11 },
+      { file: 'AV2_Kraken_December_20_2026.png', sha256: 'c'.repeat(64), size: 12 },
+    ] };
+  assert.equal(filesOf(multi).length, 3);
+  assert.throws(() => filesOf({ ...multi, files: [] }), /Bad files list/);
+  assert.throws(() => filesOf({ ...multi, files: [{ file: '../x.png', sha256: 'a'.repeat(64), size: 1 }] }), /Bad file/);
+  assert.throws(() => filesOf({ ...multi, files: [{ file: 'x.png', sha256: 'zz', size: 1 }] }), /Bad image pin/);
+});
+
+test('COMBINED is a virtual clan meaning either real clan, for row matching and validPost', () => {
+  assert.equal(rowInClan({ clan: 'AVENGERS' }, 'COMBINED'), true);
+  assert.equal(rowInClan({ clan: 'AV-2' }, 'COMBINED'), true);
+  assert.equal(rowInClan({ clan: 'AVENGERS' }, 'AV-2'), false);
+  const combinedKraken = { kind: 'kraken', eventId: 'kraken|nov', clan: 'COMBINED', approved: true, template: 't',
+    body: '@everyone combined kraken',
+    files: [
+      { file: 'COMBINED_Kraken_November_15_2026.png', sha256: 'a'.repeat(64), size: 10 },
+      { file: 'AVENGERS_Kraken_November_15_2026.png', sha256: 'b'.repeat(64), size: 11 },
+      { file: 'AV2_Kraken_November_15_2026.png', sha256: 'c'.repeat(64), size: 12 },
+    ] };
+  assert.equal(validPost('kraken|kraken|nov|COMBINED', combinedKraken), combinedKraken);
+  // sourceDigest hashes the matched approved-update entries themselves (event id, revision, total
+  // row count) -- the clan filter only gates "did we find any rows for this clan at all", so
+  // COMBINED and a real clan for the same event legitimately produce the same digest here. What
+  // actually differs is that an AV-2-only event would throw for AVENGERS but not for COMBINED.
+  const digest = sourceDigest(combinedKraken);
+  assert.match(digest, /^[a-f0-9]{64}$/);
+  assert.equal(digest, sourceDigest(goodKraken));
+});
+
+test('COMBINED must be explicitly enabled, same as AV-2', () => {
+  assert.deepEqual([...allowedClans({})], ['AVENGERS']);
+  assert.ok(allowedClans({ AVENGERS_AUTO_PUBLISH_CLANS: 'COMBINED' }).has('COMBINED'));
 });
 
 test('ratings posts bind to their committed weekly snapshot', () => {

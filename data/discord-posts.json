@@ -540,6 +540,36 @@
         "snapshot": "data/ratings-history/ratings-2026-12-20.json",
         "snapshotSha256": "b12c84e8a2dfa40a4c5ec54bdeeee05b5910f64387816375f052e13c9f4f2320"
       }
+    },
+    "kraken|kraken|dec|COMBINED": {
+      "kind": "kraken",
+      "eventId": "kraken|dec",
+      "clan": "COMBINED",
+      "files": [
+        {
+          "file": "AVENGERS_Kraken_December_20_2026.png",
+          "sha256": "f8beb7b46ebe5ef5d44fa9b91763bcaa71c33851920398970dff50f5cab9003b",
+          "size": 1398656,
+          "description": "AVENGERS Kraken December 20 2026 results"
+        },
+        {
+          "file": "AV2_Kraken_December_20_2026.png",
+          "sha256": "553aa9034dbe10653b4147df1a917144bbfaae1ef4bc16f2d345dbbe38f0b609",
+          "size": 1054761,
+          "description": "AV-2 Kraken December 20 2026 results"
+        },
+        {
+          "file": "COMBINED_Kraken_December_20_2026.png",
+          "sha256": "4ddd6c4b57d5a187d72a3a7ca028e515cdde4abbe71b9023e7a4c2a4727bddba",
+          "size": 1639132,
+          "description": "COMBINED Kraken December 20 2026 results"
+        }
+      ],
+      "template": "kraken-poster-v1-20261117-draft",
+      "body": "@everyone\n\n🦑 **AVENGERS + AV-2 Kraken — December 20** 🦑\n\n**📊 Headline**\n74 players across both clans (50 AVENGERS, 24 AV-2) dealt 621,242.9M total damage (avg 8,395.2M/player) — up 258.7% on total damage and 207.8% on avg damage vs our last-4 Kraken average. Combined clan total damage is #1 of 11 all-time logged AVENGERS + AV-2 Krakens (#1 of 5 in the Arena era).\n\n👑 **Podium**\n🥇 Dreadrixter-UA (AV-2) — 13,506.3M\n🥈 Dubai (AV-2) — 13,259.5M\n🥉 Deviantdan (AVENGERS) — 12,842.6M\n\n<:AV_100:1557570343173099620> **Standout Stories**\nDreadrixter-UA's 13,506.3M is a new all-time combined-clan Kraken record, breaking the previous mark of 8,144.5M by +65.8%. Dubai's climb from 71st to 2nd (+69 places) is the biggest placement jump on record across both clans, while Robcorp posted the night's biggest jump over his own average: +594.1% (1,549.7M avg over his last 4 Krakens to 10,756.3M).\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n63 new damage PBs this Kraken! Top gains:\n1. Dubai — 13,260M (+1095.7%)\n2. Elgatogordo — 9,516M (+836.7%)\n3. Brisket — 10,361M (+605.8%)\n63 of 64 returning players beat their own average tonight! 11 new placement PBs too, led by Dubai's 71st → 2nd.\n\n🚩 **Milestones**\n13,000M+ damage: 2 players this Kraken (Dreadrixter-UA, Dubai) — first time anyone's cleared that tier. 1,000M+: 71 of 74 players — tied for the best Arena-era count ever.\n10 first-time Kraken results this month, two landing straight in the Top 5: Dreadrixter-UA and V8.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-directed-onetime-kraken-2026-12-20",
+      "description": "COMBINED Kraken December 20 2026 results"
     }
   }
 }

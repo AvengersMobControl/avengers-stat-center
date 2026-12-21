@@ -492,6 +492,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Space Race December 18 2026 results"
+    },
+    "piggy|piggy|2026-12-20|AVENGERS": {
+      "kind": "piggy",
+      "eventId": "piggy|2026-12-20",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Big_Pig_December_20_2026.png",
+      "sha256": "7526719b6a646441e3243ed30e7d89d5c270d94062cbd5608869535d45015e37",
+      "size": 915121,
+      "template": "bigpig-poster-v3-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Big Pig — December 20** <:AV_Piggy:1557571539392663593>\n\n📊 **The Numbers**\n49 racers banked **691,643 lines** (avg **14,115**/racer) — down **-28.9%** on lines and **-28.1%** on average vs our last-4 Big Pig average. The AVENGERS lobby pot came in at **69.14M Stars** — #18 of 21 lobby pots in the Arena era.\n\n👑 **Podium**\n🥇 INTEN — 46,037\n🥈 istanbuL — 38,587\n🥉 Lin — 29,471\n\n<:AV_100:1557570343173099620> **Standout Story**\nVadik-UA smashed his own average, jumping from 8,498 to **26,239** lines — a **+208.8%** leap over his last 26 races!\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n1 line PB this race:\n• istanbuL — 38,587 (+3.8%)\n\nTwo finishing-place PBs too: istanbuL cracked **2nd** for the first time (previous best 6th), and Lin landed **3rd** (previous best 6th).\n21 of 49 returning racers beat their own average.\n\n🎯 **Milestones**\n42 cleared 5K, 28 cleared 10K, 16 cleared 20K, 2 cleared 30K, 1 cleared 40K.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Big Pig December 20 2026 results"
     }
   }
 }

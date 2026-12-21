@@ -14,6 +14,7 @@ function fakeDb(){
    state.set(key,{creator,exp,limit,used:0});return [{pass_hash:key}];
   }
   assert.match(sql,/UPDATE avengers_guest_private.passes/);
+  assert.match(sql,/INSERT INTO avengers_guest_private.redemptions/);
   assert.match(sql,/used_count < allowed_uses AND expires_at > NOW\(\)/);
   const r=state.get(key);
   if(!r||r.creator!==creator||r.exp!==exp||r.limit!==limit||r.used>=limit||exp<=now())return [];
@@ -40,4 +41,13 @@ test('expiry, creator, allowed-use and duplicate-registration mismatches fail cl
  assert.equal(await store.reserve(p),1);
  assert.equal(await store.reserve(p),2);
  assert.equal(await store.reserve(p),null);
+});
+
+test('permanent redemptions are audited without a use limit',async()=>{
+ const writes=[];const store=makeStore(async(sql,params)=>{writes.push({sql,params});return [{use_number:null}]});
+ const p={...pass(),permanent:true,label:'Test'};
+ await store.recordPermanent(p);await store.recordPermanent(p);
+ assert.equal(writes.length,2);assert.match(writes[0].sql,/INSERT INTO avengers_guest_private.redemptions/);
+ assert.equal(writes[0].params[2],'Test');assert.match(writes[0].params[0],/^[a-f0-9]{64}$/);
+ await assert.rejects(()=>store.recordPermanent(pass()),/Not a permanent/);
 });

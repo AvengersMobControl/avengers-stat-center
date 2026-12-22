@@ -26,9 +26,9 @@ async function withDiscord(mock,fn){
   const calls=[];
   global.fetch=async(url,opts={})=>{
     calls.push({url:String(url),opts});
-    if(url.endsWith('/users/@me/channels'))return {ok:true,json:async()=>({id:'dm-creator-1'})};
+    if(url.endsWith('/users/@me/channels'))return mock.openFailure?{ok:false,status:403}:{ok:true,json:async()=>({id:'dm-creator-1'})};
     if(url.includes('/channels/dm-creator-1/messages?'))return {ok:true,json:async()=>mock.list(String(url),calls)};
-    if(url.endsWith('/channels/dm-creator-1/messages'))return {ok:true,json:async()=>({id:'sent'})};
+    if(url.endsWith('/channels/dm-creator-1/messages'))return mock.sendFailure?{ok:false,status:403}:{ok:true,json:async()=>({id:'sent'})};
     throw Error('Unexpected Discord API request: '+url);
   };
   try{return await fn(calls)}finally{
@@ -108,6 +108,9 @@ test('malformed or overlong Discord history fails closed without awarding a sess
   });
 });
 test('permanent links are still attributed and DM logged, but not capped',async()=>{
+  const atomic=require('../api/guest/atomic-counter'),old=atomic.productionStore;
+  let audited=0;atomic.productionStore=()=>({recordPermanent:async()=>{audited++;return true}});
+  try{
   const inv=token({permanent:true,exp:undefined,maxUses:undefined});
   await withDiscord({list:()=>{throw Error('not called')}},async calls=>{
     const r=response();await redeem(req(inv.t),r);
@@ -118,6 +121,8 @@ test('permanent links are still attributed and DM logged, but not capped',async(
     assert(notice.includes('Permanent / unlimited'));
     assert(notice.includes('AV_GUEST_USE:'+inv.p.jti));
   });
+  assert.equal(audited,1);
+  }finally{atomic.productionStore=old}
 });
 
 test('v2 atomic reservations cap successful sessions without scanning Discord history',async()=>{
@@ -147,4 +152,28 @@ test('unavailable v2 database never grants a cookie',async()=>{
       assert.equal(res.statusCode,503);assert.equal(res.headers['Set-Cookie'],undefined);
     });
   }finally{atomic.productionStore=old}
+});
+
+test('403 sending or opening creator DM never blocks audited modern passes',async()=>{
+ const atomic=require('../api/guest/atomic-counter'),old=atomic.productionStore;
+ let reserved=0,permanent=0;
+ atomic.productionStore=()=>({reserve:async()=>++reserved<=2?reserved:null,recordPermanent:async()=>{permanent++;return true}});
+ try{
+  for(const failure of [{sendFailure:true},{openFailure:true}]){
+   await withDiscord({...failure,list:()=>{throw Error('unexpected scan')}},async()=>{
+    for(const p of [token({counterVersion:2,maxUses:2}),token({permanent:true})]){
+     const r=response();await redeem(req(p.t),r);assert.equal(r.statusCode,302);assert(r.headers['Set-Cookie']);
+    }
+   });
+  }
+  await withDiscord({sendFailure:true,list:()=>[]},async()=>{
+   const r=response();await redeem(req(token({counterVersion:2,maxUses:2}).t),r);assert.equal(r.statusCode,410);assert.equal(r.headers['Set-Cookie'],undefined);
+  });
+  assert.equal(permanent,2);
+ }finally{atomic.productionStore=old}
+});
+test('permanent audit outage denies access even when Discord works',async()=>{
+ const atomic=require('../api/guest/atomic-counter'),old=atomic.productionStore;
+ atomic.productionStore=()=>({recordPermanent:async()=>{throw Error('audit offline')}});
+ try{await withDiscord({list:()=>[]},async calls=>{const r=response();await redeem(req(token({permanent:true}).t),r);assert.equal(r.statusCode,503);assert.equal(r.headers['Set-Cookie'],undefined);assert.equal(calls.length,0)})}finally{atomic.productionStore=old}
 });

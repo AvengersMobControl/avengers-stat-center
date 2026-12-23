@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {plan,build,poolFriday}=require('./import-parsed-results.cjs');
+const {plan,build,poolFriday,noSparksWeek}=require('./import-parsed-results.cjs');
 const {makeResolver,validateWatch,watchChanges,ignored}=require('./player-identity.cjs');
 const {rename,undo,expire}=require('./new-player-watch.cjs');
 const {create}=require('./create-site-release.cjs');
@@ -43,12 +43,19 @@ test('rewards: rounded Stars come from Sparks, Flash Sparks round a half down, S
   const space=plan([shot(2,'space','2027-02-05T02:05:00-06:00',[r(1,'AV-Alpha','9B',1,1,null),r(2,'AV-Bravo','8B',93185,null,1)].map((x,i)=>i?x:{...x,stars:940068,sparks:94082,sharePct:10}),{eventKind:'space',headerText:'SPACE RACE'})],{baseline:world()});
   assert.match(space.look[0].why,/AV-Bravo: Sparks not read/);
 });
-test('the first Flash set after Kraken pays zero Sparks; a missing Sparks column otherwise holds the rows',()=>{
-  const img=()=>[shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,null,10),r(2,'AV-Bravo',800,90000,null,9)])];
-  const kraken={id:'kraken|x',kind:'kraken',date:'2027-01-31',status:'final',rows:[],sources:[]};
-  const after=only(plan(img(),{baseline:world([kraken])}));
-  assert.deepEqual(after.add.map(x=>x.sparks),[0,0]);
-  const normal=plan(img(),{baseline:world()});assert.equal(only(normal),undefined);assert.equal(normal.look.length,2);
+test('every fifth week Flash pays zero Sparks; a missing Sparks column in any other week holds the rows',()=>{
+  for(const d of ['2026-10-13','2026-11-18','2026-12-22','2026-12-25','2027-01-26'])assert.equal(noSparksWeek(d),true,d);
+  for(const d of ['2026-10-20','2026-12-15','2026-12-29','2027-02-02'])assert.equal(noSparksWeek(d),false,d);
+  const img=(d,sparks)=>[shot(1,'piggyFlash1',d+'T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,sparks,10),r(2,'AV-Bravo',800,90000,null,9)])];
+  assert.deepEqual(only(plan(img('2027-01-26',null),{baseline:world()})).add.map(x=>x.sparks),[0,0]);
+  assert.deepEqual(only(plan(img('2027-01-26',10000),{baseline:world()})).add.map(x=>x.sparks),[10000,9000],'printed Sparks always win over the calendar');
+  const normal=plan(img('2027-02-02',null),{baseline:world()});assert.equal(only(normal),undefined);assert.equal(normal.look.length,2);
+});
+test('leader-confirmed new players resolve on their own and OLI is not TheOli',()=>{
+  const live=create(),R=makeResolver({people:live.projection.people,aliases:live.globals.AVENGERS_DATA.aliasMap,events:live.ledger.events});
+  for(const n of ['AV-Slurricane','AV-OLI','AV-STRIKE.EAGLE','AV.L10']){
+    assert.equal(R.resolve(n).player,n);assert.equal(live.projection.people.filter(p=>p.name===n).length,1);}
+  assert.equal(R.resolve('AV-TheOli').player,'AV-TheOli');
 });
 test('misreads are held: score order, Stars against Sparks, disagreeing screenshots, unproven finals',()=>{
   const rows=[r(1,'AV-Alpha',900,100000,10000,10),r(2,'AV-Bravo',9800,90000,9000,9),r(3,'AV-TheOli',700,80000,8000,8)];

@@ -321,7 +321,7 @@ def render(m, out):
               f'{lines(b["score"])} vs {lines(round(b["avg"]))} avg ({b["n"]} sets)' if b else 'Needs 3+ earlier sets', 'green'),
              ('LEAGUE FLASH LINES LEADER', ll[0] if ll else '—', lines(ll[1]) if ll else '—', 'Flash lines only, this league', 'cyan'),
              ('LEAGUE FLASH SPARKS LEADER', ls[0] if ls and ls[1] else '—', fmt(ls[1]) if ls and ls[1] else '—',
-              'Flash Sparks only, this league' if ls and ls[1] else 'No Flash Sparks right after Kraken', 'mag')]
+              'Flash Sparks only, this league' if ls and ls[1] else 'No Flash Sparks paid yet', 'mag')]
     sw = (W - 2 * M - 64 - 3 * 16) // 4
     for i, (lb, name, val, sub, col) in enumerate(spots):
         x = M + 32 + i * (sw + 16); yy = y + 84

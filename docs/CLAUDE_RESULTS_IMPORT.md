@@ -86,7 +86,7 @@ Authorization: `leader-standing-website-publication-2026-10-22`.
 
 - Final results only: a CLAIM button or header must be visible, or another final screenshot of the same lobby must show the same numbers. Preliminary, progress and Kraken screens are ignored.
 - Rounded Stars become exact Sparks × 10. Missing Piggy/Flash Sparks become Stars ÷ 10 (the game rounds a half down) only when other rows of that event print Sparks. Space Sparks are never calculated.
-- **The first Flash set after a Kraken pays no Sparks** and is recorded as 0, when no row prints any. No Sparks printed in any other event holds the rows.
+- **Every fifth week the four Flashes pay no Sparks** (leader 2026-12-23): the first week of each 35-day clan league, e.g. Dec 21, 2026 and Jan 25, 2027. They are recorded as 0. Sparks that are actually printed always win. No Sparks printed in any other week holds the rows.
 - Held: scores out of rank order, Stars and Sparks that disagree, Stars that do not fit the share %, screenshots that contradict each other, results that contradict the site.
 - One-line Flash rows did not take part and are left out; one-line Big Pig rows count. AV-2 Flash goes to the week's unnumbered pool, at most four per player.
 - An existing result is never changed or removed. Corrections stay a separate, leader-directed job.

@@ -30,6 +30,9 @@ const monday=d=>addDays(d,-((weekday(d)+6)%7));
 const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/DAY);
 // Screenshot week for the AV-2 pool: Friday of that week; weekend posts are late.
 const poolFriday=d=>addDays(monday(d),4);
+// Every fifth week the four Flashes pay no Sparks (leader 2026-12-23): the first
+// week of each 35-day clan league, e.g. Oct 12, Nov 16, Dec 21, Jan 25.
+const noSparksWeek=d=>{const n=daysBetween('2026-10-12',monday(d));return n>=0&&n%35===0;};
 const potKey=t=>typeof t==='string'?t.replace(',','.').replace(/\s/g,'').toUpperCase():null;
 
 function kindOf(image){
@@ -133,7 +136,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
   // ---- 3. Merge screenshots into lobbies and check every row -------------
   const fresh=new Map(),out=[];
   for(const t of targets.values()){
-    const kraken=t.kind==='flash'&&events.find(e=>e.kind==='kraken'&&e.date<t.date&&daysBetween(e.date,t.date)<=7);
+    const unpaidWeek=t.kind==='flash'&&noSparksWeek(t.date);
     const priorRows=t.prior?.rows.filter(r=>r.player)||[];
     if(t.shots.every(s=>covered.has(s.sha))&&t.prior)continue;
     // Same pot, or the same person with the same score, means the same lobby.
@@ -216,7 +219,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
         if(r.stars!==null&&r.sparks!==null&&r.stars>=1e6&&r.stars%1e4===0&&r.stars!==r.sparks*10&&Math.abs(r.sparks*10/r.stars-1)<0.01){r.starsRounded=r.stars;r.stars=null;}
         if(!unpaid){
           if(r.sparks===null){
-            if(t.kind==='flash'&&!printsSparks&&kraken){r.sparks=0;provenance.push('no Sparks after Kraken');}
+            if(unpaidWeek&&!printsSparks){r.sparks=0;provenance.push('no-Sparks Flash week');}
             // Piggy and Flash always pay Stars/10 once the event is seen paying
             // Sparks at all; the game rounds a half DOWN (788,285 -> 78,828). Space does not follow that exactly.
             else if(t.kind!=='space'&&printsSparks&&r.stars!==null){r.sparks=Math.ceil(r.stars/10-0.5);provenance.push('Sparks = Stars/10');}
@@ -357,7 +360,7 @@ function report(result){
   if(result.notes.length)lines.push('','NOTES',...result.notes.map(n=>'  - '+n.note+' ['+[n.event,n.channel,n.posted,n.image?.slice(0,12)].filter(Boolean).join(' | ')+']'));
   return lines.join('\n');
 }
-module.exports={plan,build,report,poolFriday,monday,kindOf};
+module.exports={plan,build,report,poolFriday,monday,noSparksWeek,kindOf};
 if(require.main===module){
   try{
     const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')),apply=args.includes('--apply');

@@ -1,5 +1,7 @@
 ## 2026-12-04 — Guarded native release handoff (opt-in, pending first live verification)
 
+> **2026-12-22:** the current unattended import is [CLAUDE_RESULTS_IMPORT.md](CLAUDE_RESULTS_IMPORT.md). Where this file holds unknown names for review or names ChatGPT as the runner, that file wins.
+
 Friday/Sunday source discovery and original-image visual review remain in the existing scheduled task. Do not disable that task or alter the collection windows. The new native GitHub workflow is not a substitute for screenshot review. It is an opt-in handoff for independently reviewed, data-only, append-only recent event updates.
 
 - For eligible reviewed result batches, use ONE PR based on the exact current main commit, with one commit on a branch named `results/auto-YYYY-MM-DD-short-label` (date is the local review day). Include only `data/approved-event-updates.json` and, if needed, append-only `data/reviewed-flash-pot-headers.json`. Commit the exact guarded apply output, with standing website-only authorization.

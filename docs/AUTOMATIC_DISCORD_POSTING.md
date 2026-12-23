@@ -16,7 +16,7 @@ On 2026-11-09 the leader extended this to the weekly recap, to be sent **alongsi
 
 ## Each posting run
 
-1. **Import results.** Follow `docs/AUTOMATIC_WEBSITE_RESULTS.md` for the event types this run checks. Merge the results PR and verify the Pages deploy first.
+1. **Import results.** Follow `docs/CLAUDE_RESULTS_IMPORT.md` (since 2026-12-22). Merge the results PR and verify the Pages deploy first.
 2. **Find what's eligible.** Check that the event has no row yet in `avengers_dispatch_private.publication_slots` for kind / event id / clan. Event ids are `space|<date>` and `piggy|<date>`; for Flash they are `flash|<setId>` with kind `flash`.
 3. **Render the poster.**
    - Run `node scripts/export-event-summary.cjs approved-summary-release.json` to write `reports/approved-summary-release.json`.

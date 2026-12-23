@@ -1,3 +1,15 @@
+## 2026-12-22 — Claude takes over the import; unknown racers are new players
+
+Leader: every automatic ChatGPT pull has failed (it keeps creating new scheduled tasks that run in Instant mode), and unrecognized participants should be treated as new, with the bot then checking the channel for anyone saying the "new" person is somebody who changed their name.
+
+- **Why the pulls failed, beyond ChatGPT itself.** (1) iPhone screenshots named `IMG_####.png` are declared `image/jpeg` by Discord. The collector rejected every one since at least Nov 10, and one rejected image blocked everything behind it in that channel: on Dec 18, PF1–PF3 were retried all window and never collected. (2) The reader left out Sparks that were clearly printed and skipped names the game shortens with dots, which is why the shadow check scored 48%.
+- **Fixes.** The image bytes decide the type, and one unusable image no longer blocks a channel. The reader copies Stars and Sparks as printed text and the code decides what is exact.
+- **Import.** `scripts/import-parsed-results.cjs` replaces the ChatGPT import. Replaying Dec 8–20 from the old reads: 311 rows imported, all 311 identical to the site; the rest were held, not guessed. It also found five results the earlier imports missed (AV-SiFra in `space|2026-12-18`, four AV-2 rows in `space|2026-12-11`).
+- **New players.** `scripts/player-identity.cjs` + `data/new-player-watch.json` + `scripts/new-player-watch.cjs`. New players show in the clan they raced for until the leader changes it.
+- **Open data question, not changed:** the first Flash set after the November Kraken (`2026-11-17-A`) carries about 617,000 AVENGERS Sparks and the matching AV-2 pool about 68,000, all exactly Stars ÷ 10. The PF1 and PF4 originals show no Sparks at all, as expected right after a Kraken. Needs a leader decision to correct.
+- **Leader 2026-12-23:** every five weeks the Flashes pay no Sparks, and Dec 22–23 is such a week. AV-Slurricane, AV-OLI, AV-STRIKE.EAGLE and AV.L10 are new players; AV-OLI is not AV-TheOli.
+- The guarded native handoff branch (`results/auto-*`) is not used for this import; it rejects new players by design.
+
 ## 2026-12-20 (Sunday 7 PM CT run) — Big Pig, Weekly Recap and Ratings sent clean; AV_Crown removal confirmed as the fix for the recurring emoji-content-mismatch bug
 
 - Sunday posting run. `piggy|2026-12-20` (51 original-verified Sunday results imported earlier the same day, #327/#329) had no `publication_slots` row. Rendered, inspected (no clipping/overlap), wrote up, staged (PR #330, CI green, squash-merged as `ea8c329`), armed publish + reconcile tokens together before merging (per the Dec 13 lesson), waited for the Vercel deploy. `action=send` returned a **clean `ok:true`** (message `1584379113626542150`) — no 502, no readback mismatch.

@@ -1,5 +1,10 @@
 # AVENGERS Mob Control — Agent Operating Instructions
 
+## December 22, 2026 — LATEST: Claude imports; unknown names are new players
+
+- **ChatGPT no longer imports results** and must not create scheduled tasks for this project. The Vercel collector reads the screenshots; Claude's Friday 8 AM / Sunday 7 PM runs import them, publish the site and post to Discord. Runbook: `docs/CLAUDE_RESULTS_IMPORT.md`. This replaces the 2026-11-01 "ChatGPT imports, Claude posts" split and every later instruction that gives the import to ChatGPT. Collection windows, Kraken manual-only, AV-2 pool and Discord posting rules are unchanged.
+- **Unrecognized participants are treated as NEW players** and published, not held. They go on `data/new-player-watch.json`, and later runs read replies in #Performance Statistics to see whether somebody says the "new" player is an existing member who changed their name. This replaces the parts of the 2026-11-20 rule below that hold unknown identities or need leader confirmation first. The leader still gets the list of new names and of every link made.
+
 ## November 26, 2026 — Friday November 27 Big Pig and four Flashes; no Space Race
 
 - First Friday collection/publication is **02:15 AM Central**, end-of-window audit **07:30 AM**. Publish eligible final rows promptly to the live website, not merely to a collector/PR. This Friday's required results are AVENGERS Flash PF1–PF4, Friday Big Pig, plus independently verified delayed AV-2; there is **no Space Race on November 27**. Do not poll/wait for it or mark missing Space as a failure. Future Fridays retain the normal Space/Piggy conditional unless superseded.

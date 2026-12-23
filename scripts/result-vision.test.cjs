@@ -112,3 +112,12 @@ test('shadow comparison uses billion units, unique matched rows, source coverage
  assert.equal(report.excludedOtherClanRows,2);
  assert.equal(report.totals.exact,1);
 });
+
+test('printed reward text decides exact or rounded; Sparks survive rounded Stars',()=>{
+ const {score,stars,sparks,...bare}=GOOD.rows[0];
+ const out=validate({...GOOD,eventKind:'space',finalEvidence:'claim-button',rows:[{...bare,scoreText:'419.3B',starsText:'2.98M',sparksText:'297,962'}]});
+ assert.equal(out.finalEvidence,'claim-button');
+ const row=out.rows[0];
+ assert.equal(row.score,419300000000);assert.equal(row.scoreModelMismatch,undefined);
+ assert.equal(row.stars,null);assert.equal(row.starsRounded,2980000);assert.equal(row.sparks,297962);
+});

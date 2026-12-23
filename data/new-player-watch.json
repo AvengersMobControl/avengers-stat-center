@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ignore": [
+    "AV-FARTING-ALBERT"
+  ],
+  "players": [
+    {
+      "name": "AV-Slurricane",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-22",
+      "firstEvent": "flash|2026-12-22|1",
+      "status": "confirmed-new",
+      "resolvedOn": "2026-12-23"
+    },
+    {
+      "name": "AV-OLI",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-22",
+      "firstEvent": "flash|2026-12-22|1",
+      "status": "confirmed-new",
+      "resolvedOn": "2026-12-23"
+    },
+    {
+      "name": "AV-STRIKE.EAGLE",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-22",
+      "firstEvent": "flash|2026-12-22|1",
+      "status": "confirmed-new",
+      "resolvedOn": "2026-12-23"
+    },
+    {
+      "name": "AV.L10",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-22",
+      "firstEvent": "flash|2026-12-22|3",
+      "status": "confirmed-new",
+      "resolvedOn": "2026-12-23"
+    }
+  ]
+}

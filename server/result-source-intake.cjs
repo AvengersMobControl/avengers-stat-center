@@ -45,7 +45,7 @@ async function scanChannel({channelKey,store,token,fetchImpl=fetch,downloadOrigi
   if(!current)return {status:'busy',channel:channelKey};
   const cutoff=cutoffMs===null?nowMs-DAYS*86400000:cutoffMs;
   assert(Number.isFinite(cutoff)&&cutoff<=nowMs&&cutoff>=0,'Invalid source cutoff');
-  let attempted=0,saved=0,previous=0,completed=false,nextBefore=current.next_before||null;
+  let attempted=0,saved=0,previous=0,unusable=0,transient=null,completed=false,nextBefore=current.next_before||null;
   try{
     const params=new URLSearchParams({limit:String(maxMessages)});
     if(nextBefore)params.set('before',nextBefore);
@@ -84,7 +84,13 @@ async function scanChannel({channelKey,store,token,fetchImpl=fetch,downloadOrigi
           const code=safeError(e);
           await store.failure({channelKey,messageId:String(message.id),attachmentId:String(attachment.id),
             sourceTime:message.timestamp,expectedCount:attachments.length,filename:attachment.filename,contentType:type,errorCode:code});
-          throw Error('Original-byte proof failed: '+code);
+          // One bad image must never hide the others (Dec 18, 2026: a single
+          // rejected image per channel kept PF1-PF3 uncollected all window).
+          // Unusable bytes stay recorded as a visible failure and are retried on
+          // the next cycle; the page still advances. Temporary download errors
+          // hold the page, but only after every other image has been saved.
+          if(code==='invalid-image-proof')unusable++;else transient=transient||code;
+          continue;
         }
         assert(proof.provenance==='authorized-original-discord-cdn-response'&&
           /^[a-f0-9]{64}$/.test(proof.imageSha256)&&Number.isInteger(proof.byteLength)&&proof.byteLength>0,
@@ -98,7 +104,9 @@ async function scanChannel({channelKey,store,token,fetchImpl=fetch,downloadOrigi
         saved++;
       }
     }
-    // Advance ONLY after every original image in this page was proved and durably stored.
+    if(transient)throw Error('Original-byte proof failed: '+transient);
+    // Advance ONLY after every original image in this page was proved and durably
+    // stored, or recorded as an unusable image that needs a person to look at it.
     // Revisit today's newest page after a full historical cycle, catching late posts.
     const exhausted=messages.length<maxMessages || messages.some(m=>Date.parse(m.timestamp)<cutoff);
     completed=exhausted;
@@ -109,7 +117,7 @@ async function scanChannel({channelKey,store,token,fetchImpl=fetch,downloadOrigi
     });
     return {status:'source-captured',channel:channelKey,cycleComplete:completed,
       sourceMessages:inside.length,attachmentsAccounted:attempted,newOriginalProofs:saved,
-      existingOriginalProofs:previous,nextPagePending:!completed,publication:'not-attempted'};
+      existingOriginalProofs:previous,unusableOriginals:unusable,nextPagePending:!completed,publication:'not-attempted'};
   }catch(err){
     await store.release(stateKey,nonce,safeError(err));
     throw err;

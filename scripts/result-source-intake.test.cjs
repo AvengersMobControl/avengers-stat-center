@@ -90,3 +90,11 @@ test('scoped source collection honors a fixed event window cutoff without changi
  assert.equal(s.state.receipts.size,0);
  assert.equal(urls.length,1);
 });
+
+test('one unusable image is recorded but never hides the images behind it',async()=>{
+ const s=store();let n=0;
+ const r=await scanChannel({channelKey:'piggy',store:s,token:'test',nowMs:NOW,fetchImpl:transport(fixture(4)),
+   downloadOriginal:async()=>{if(++n===1)throw Error('Original attachment content type and image signature must agree');return original();}});
+ assert.equal(r.newOriginalProofs,3);assert.equal(r.unusableOriginals,1);assert.equal(r.cycleComplete,true);
+ assert.equal(s.state.failures[0].errorCode,'invalid-image-proof');assert.equal(s.state.released.length,0);
+});

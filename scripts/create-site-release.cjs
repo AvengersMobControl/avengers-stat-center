@@ -4,6 +4,7 @@ const {load,root}=require('./load-site-data.cjs');
 const {migrate,copy,number}=require('./migrate-event-ledger.cjs');
 const {apply,project,canonical,normalize}=require('./event-projection-core.cjs');
 const {applyChanges}=require('../server/roster-changes.cjs');
+const {watchChanges}=require('./player-identity.cjs');
 const sum=(rs,key)=>rs.reduce((s,r)=>s+(number(r[key])||0),0);
 const average=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
 function numberedFlashSetIds(events){
@@ -102,7 +103,8 @@ function refreshHistoricalPayouts(ledger){
   }
 }
 function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approved-event-updates.json'),'utf8')).updates,
-  rosterChanges=JSON.parse(fs.readFileSync(path.join(root,'data/roster-changes.json'),'utf8'))}={}){
+  rosterChanges=JSON.parse(fs.readFileSync(path.join(root,'data/roster-changes.json'),'utf8')),
+  newPlayers=JSON.parse(fs.readFileSync(path.join(root,'data/new-player-watch.json'),'utf8'))}={}){
   const legacy=load(),migration=migrate(legacy);
   // Leader-confirmed identity: TheBoss; Kira and LoveKira are historical aliases.
   const aliases={...migration.aliases};
@@ -160,7 +162,10 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
     ...leaderNov27Corrections,
     ...rosterChanges.changes.slice(rosterEditorCutover)
   ]:rosterChanges.changes;
-  const managed=applyChanges(candidates,aliases,effectiveChanges);
+  // Leader rule 2026-12-22: unrecognized participants are new players, and are
+  // linked to an existing profile if the channel says they only changed name.
+  const newPlayerChanges=watchChanges(newPlayers);
+  const managed=applyChanges(candidates,aliases,[...newPlayerChanges,...effectiveChanges]);
   Object.assign(aliases,managed.aliases);
   const resolve=n=>canonical(n,aliases);
   let ledger=migration.ledger;
@@ -183,7 +188,7 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
   for(const key of Object.keys(aliases))if(publicExcluded(key)||publicExcluded(aliases[key]))delete aliases[key];
   refreshHistoricalPayouts(ledger);
   fillFlashPotEstimates(ledger);
-  if(rosterChanges.changes.some(change=>change.kind==='link')){
+  if([...newPlayerChanges,...rosterChanges.changes].some(change=>change.kind==='link')){
     const rekey=event=>({...normalize({...event,rows:event.rows.map(row=>row.player&&resolve(row.player)!==row.player
       ? {...row,metadata:{...row.metadata,sourceDisplayName:row.metadata?.sourceDisplayName||row.player}}:row)},aliases),revision:event.revision});
     ledger.events=ledger.events.map(rekey);

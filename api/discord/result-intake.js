@@ -15,7 +15,7 @@ const {activeWindow,channelCutoff,scopedKey,chooseNext,publicationCoverage}=requ
 const {parsePending}=require('../../server/result-vision.cjs');
 const KEYS=Object.keys(config.channels);
 // Advisory machine-read of verified originals into private source_parses
-// (leader 2026-11-30). Off unless AVENGERS_VISION_PARSE=on. Never fails a tick,
+// (leader 2026-11-30; imported by Claude since 2026-12-22). Off unless AVENGERS_VISION_PARSE=on. Never fails a tick,
 // never writes the public ledger, never sends Discord messages.
 async function vision(sql,req,{max,budgetMs}){
   if(process.env.AVENGERS_VISION_PARSE!=='on')return {status:'off'};
@@ -106,7 +106,8 @@ async function handler(req,res){
         const result=await scanChannel({channelKey:k,checkpointKey:scopedKey(window,k),
           cutoffMs:channelCutoff(window,k),store,token:process.env.DISCORD_BOT_TOKEN});
         capture.push({channel:k,status:result.status,cycleComplete:result.cycleComplete||false,
-          newProofs:result.newOriginalProofs||0,attachments:result.attachmentsAccounted||0});
+          newProofs:result.newOriginalProofs||0,attachments:result.attachmentsAccounted||0,
+          ...(result.unusableOriginals?{unusable:result.unusableOriginals}:{})});
       }catch(err){
         // Another channel's verified results must not be blocked by one
         // incomplete AV-2 or source error. Failure remains visible.

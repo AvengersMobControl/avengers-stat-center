@@ -44,6 +44,8 @@ jobs:
         run: node --test scripts/flash-approved-setid.test.cjs
       - name: Guarded native result release handoff
         run: node --test scripts/guarded-result-handoff.test.cjs
+      - name: Machine-read results import and new-player rule
+        run: node --test scripts/import-parsed-results.test.cjs
       - name: Unit test suite
         run: >-
           node --test

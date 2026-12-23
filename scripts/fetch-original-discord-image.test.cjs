@@ -115,3 +115,14 @@ test('rejects invalid content type and malformed source IDs',()=>{
    {...opts,expectedContentType:'application/pdf'},
  ])assert.throws(()=>verifyDiscordUrl(url,wrong));
 });
+
+test('iPhone PNG declared as JPEG: the bytes decide, whichever way Discord serves it',async()=>{
+ const named=url.replace('Screenshot_result.jpg','IMG_0940.png');
+ const png=Buffer.concat([Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]),Buffer.alloc(16)]);
+ const serve=(bytes,type)=>async()=>new Response(bytes,{status:200,headers:{'content-type':type,'content-length':String(bytes.length)}});
+ const a=await retrieveOriginal({...opts,url:named,fetchImpl:serve(png,'image/png')});
+ assert.equal(a.contentType,'image/png');assert.equal(a.imageSha256,crypto.createHash('sha256').update(png).digest('hex'));
+ const b=await retrieveOriginal({...opts,url:named,fetchImpl:serve(jpeg,'image/png')});
+ assert.equal(b.contentType,'image/jpeg');
+ await assert.rejects(retrieveOriginal({...opts,url:named,fetchImpl:serve(Buffer.from('RIFF\x04\0\0\0WEBPVP8 ','binary'),'image/png')}),/must agree/);
+});

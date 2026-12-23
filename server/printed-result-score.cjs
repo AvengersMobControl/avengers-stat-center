@@ -18,4 +18,13 @@ function parsePrintedScore(text,kind){
   }
   return value<=BigInt(Number.MAX_SAFE_INTEGER)?Number(value):null;
 }
-module.exports={parsePrintedScore};
+// Rewards are printed either in full ("297,962") or rounded ("2.98M", "1,58M").
+// Rounded text never becomes an exact number.
+function parsePrintedReward(text){
+  const none={exact:null,rounded:null};
+  if(typeof text!=='string')return none;
+  const exact=parsePrintedScore(text,'piggy');
+  if(exact!==null)return {exact,rounded:null};
+  return {exact:null,rounded:/[KMB]\s*$/i.test(text)?parsePrintedScore(text,'space'):null};
+}
+module.exports={parsePrintedScore,parsePrintedReward};

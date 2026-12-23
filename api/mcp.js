@@ -446,8 +446,10 @@ async function checkPostedReports(args) {
     messageId: m.id,
     link: `https://discord.com/channels/${config.guildId}/${SUMMARY_CHANNEL_ID}/${m.id}`,
     timestamp: m.timestamp,
-    author: { username: m.author?.username || null, bot: !!m.author?.bot },
-    text: String(m.content || '').slice(0, 300),
+    author: { username: m.author?.username || null, globalName: m.author?.global_name || null, bot: !!m.author?.bot },
+    // Which post this answers, so "that's actually X" replies can be matched.
+    replyToMessageId: m.message_reference?.message_id || null,
+    text: String(m.content || '').slice(0, m.author?.bot ? 300 : 600),
     textLength: String(m.content || '').length,
     attachments: (m.attachments || []).map(a => ({ filename: a.filename, size: a.size, contentType: a.content_type || null }))
   }));
@@ -562,7 +564,7 @@ async function handleMcp(req, res) {
         name: 'check_posted_reports',
         title: 'Check posted reports in #Performance Statistics',
         description:
-          'Read-only list of recent messages in #Performance Statistics (text preview, author, attachment filenames and sizes; no images). Use to confirm whether a report post actually landed. Never sends, edits or deletes.',
+          'Read-only list of recent messages in #Performance Statistics (text preview, author, attachment filenames and sizes; no images). Use to confirm whether a report post actually landed, and to read replies saying a new player is a renamed member. Never sends, edits or deletes.',
         inputSchema: {
           type: 'object',
           properties: {

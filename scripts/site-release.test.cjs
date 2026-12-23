@@ -8,8 +8,10 @@ function boot(r){
   return sandbox.window;
 }
 // These assertions exercise the historical source fixture.
-const create=options=>createRelease({...options,rosterChanges:{revision:0,changes:[]}});
-const build=options=>buildRelease({...options,rosterChanges:{revision:0,changes:[]}});
+// Live data (owner roster edits, players published as new) must never break them.
+const FIXTURE={rosterChanges:{revision:0,changes:[]},newPlayers:{schemaVersion:1,players:[]}};
+const create=options=>createRelease({...options,...FIXTURE});
+const build=options=>buildRelease({...options,...FIXTURE});
 const APPROVED=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/approved-event-updates.json'))).updates;
 const BASE=create(),BASEW=boot(BASE),member=(r,name)=>r.globals.AVENGERS_DATA.members.find(m=>m.name===name);
 test('gold/silver rating crowns and adjusted ranking project consistently to every member',()=>{
@@ -998,7 +1000,7 @@ test('archived AV-2 Flash results are counted once in the corresponding weekly p
 test('November 27 authoritative in-game roster corrections retain historical records and editor revision',()=>{
   const current=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/roster-changes.json'),'utf8'));
   const historical={revision:25,changes:current.changes.slice(0,25)};
-  const actual=createRelease({rosterChanges:historical});
+  const actual=createRelease({rosterChanges:historical,newPlayers:FIXTURE.newPlayers});
   const expected={
     'AV-Chuck':'AV2',
     'AV-SiFra':'Active',

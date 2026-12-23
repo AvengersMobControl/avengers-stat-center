@@ -1,5 +1,7 @@
 # AVENGERS website-results collection — bounded Friday/Sunday windows
 
+> **2026-12-22:** the ChatGPT publication tasks described below are retired. Claude imports from the machine reads: see [CLAUDE_RESULTS_IMPORT.md](CLAUDE_RESULTS_IMPORT.md). The collection windows below still apply.
+
 Effective November 18, 2026. Leader-approved website-only pipeline; Claude
 alone produces and sends Discord summary PNGs/messages AFTER website publication.
 This collector never sends Discord messages, generates posters or updates the

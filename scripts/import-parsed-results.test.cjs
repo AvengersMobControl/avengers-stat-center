@@ -1,0 +1,108 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {plan,build,poolFriday}=require('./import-parsed-results.cjs');
+const {makeResolver,validateWatch,watchChanges,ignored}=require('./player-identity.cjs');
+const {rename,undo,expire}=require('./new-player-watch.cjs');
+const {create}=require('./create-site-release.cjs');
+const {parsePrintedReward}=require('../server/printed-result-score.cjs');
+const sha=n=>String(n).padStart(64,'0').replace(/^0/,'a');
+const base=create();
+const people=['AV-FrankAbagnale','AV-Alpha','AV-Bravo','AV-ColdCreeps','AV-TheOli','AV-Twin','AV-TwinTwo'].map(name=>({name,status:'Active'}));
+const world=(events=[],aliases={})=>({ledger:{events},projection:{people},globals:{AVENGERS_DATA:{aliasMap:aliases}}});
+const r=(rank,name,score,stars,sparks,share,extra={})=>({rank,name,clanTag:'AVENGERS',scoreText:String(score),stars,sparks,sharePct:share,...extra});
+const shot=(n,channel,posted,rows,extra={})=>({channel_key:channel,image_sha256:sha(n),posted,content_type:'image/png',byte_length:'1000',att_status:'verified_bytes',
+  parsed:{classification:'final-claim',eventKind:'flash',finalEvidence:'claim-button',headerText:'PIGGY FLASH Pro',starPotText:'1M',potStars:1000000,cropped:false,rows,...extra}});
+const only=res=>res.events.find(e=>e.target);
+
+test('names: shortened and look-alike spellings are the existing player, everything else is new',()=>{
+  const {resolve}=makeResolver({people,aliases:{},events:[{rows:[{player:'AV-ColdCreeps',metadata:{sourceDisplayName:'Creepy'}}]}]});
+  assert.equal(resolve('AV-FrankAbagn...').player,'AV-FrankAbagnale');
+  assert.equal(resolve('AV-CoIdCreeps').player,'AV-ColdCreeps','capital I for l');
+  assert.equal(resolve('Creepy').player,'AV-ColdCreeps','a spelling already accepted');
+  assert.equal(resolve('AV2-Alpha').player,'AV-Alpha');
+  assert.equal(resolve('AV-Tw...').player,null,'too short to guess');
+  assert.equal(resolve('AV-Twin...').how,'shortened-name-ambiguous');
+  const oli=resolve('AV-OLI');assert.equal(oli.player,null);assert.deepEqual(oli.candidates,['AV-TheOli']);
+  assert.equal(resolve('AV-GoldCreeps').player,null,'one letter off is suggested, never merged');
+});
+test('unknown racers publish as new once the screenshot is checked; nobody is held for being unknown',()=>{
+  const img=[shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10),r(2,'AV-Newbie',800,90000,9000,9),r(3,'AV-Bravo',700,80000,8000,8)])];
+  const first=plan(img,{baseline:world()});
+  assert.equal(only(first).add.length,2);assert.match(first.look[0].why,/AV-Newbie: new name.*AVENGERS is printed/);
+  const second=plan(img,{baseline:world(),fixes:{new:['AV-Newbie']}});
+  assert.equal(only(second).add.length,3);assert.equal(second.look.length,0);
+  assert.deepEqual(second.newPlayers.map(p=>[p.name,p.clan,p.firstSeen]),[['AV-Newbie','AVENGERS','2027-02-02']]);
+  const told=plan(img,{baseline:world(),fixes:{same:{'AV-Newbie':'AV-TheOli'}}});
+  assert(only(told).add.some(x=>x.player==='AV-TheOli'));assert.equal(told.newPlayers.length,0);
+});
+test('rewards: rounded Stars come from Sparks, Flash Sparks round a half down, Space Sparks are never guessed',()=>{
+  assert.deepEqual(parsePrintedReward('297,962'),{exact:297962,rounded:null});
+  assert.deepEqual(parsePrintedReward('2,98M'),{exact:null,rounded:2980000});
+  const flash=only(plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,null,120000,12,{starsRounded:1200000}),r(2,'AV-Bravo',800,93185,null,null)])],{baseline:world()}));
+  assert.equal(flash.add[0].stars,1200000);assert.equal(flash.add[1].sparks,9318);
+  const space=plan([shot(2,'space','2027-02-05T02:05:00-06:00',[r(1,'AV-Alpha','9B',1,1,null),r(2,'AV-Bravo','8B',93185,null,1)].map((x,i)=>i?x:{...x,stars:940068,sparks:94082,sharePct:10}),{eventKind:'space',headerText:'SPACE RACE'})],{baseline:world()});
+  assert.match(space.look[0].why,/AV-Bravo: Sparks not read/);
+});
+test('the first Flash set after Kraken pays zero Sparks; a missing Sparks column otherwise holds the rows',()=>{
+  const img=()=>[shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,null,10),r(2,'AV-Bravo',800,90000,null,9)])];
+  const kraken={id:'kraken|x',kind:'kraken',date:'2027-01-31',status:'final',rows:[],sources:[]};
+  const after=only(plan(img(),{baseline:world([kraken])}));
+  assert.deepEqual(after.add.map(x=>x.sparks),[0,0]);
+  const normal=plan(img(),{baseline:world()});assert.equal(only(normal),undefined);assert.equal(normal.look.length,2);
+});
+test('misreads are held: score order, Stars against Sparks, disagreeing screenshots, unproven finals',()=>{
+  const rows=[r(1,'AV-Alpha',900,100000,10000,10),r(2,'AV-Bravo',9800,90000,9000,9),r(3,'AV-TheOli',700,80000,8000,8)];
+  assert.match(plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',rows)],{baseline:world()}).look[0].why,/out of order/);
+  const off=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,53128,5513,10)])],{baseline:world()});
+  assert.match(off.look[0].why,/disagree/);
+  const two=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)]),shot(2,'piggyFlash1','2027-02-02T09:01:00-06:00',[r(1,'AV-Alpha',960,100000,10000,10)])],{baseline:world()});
+  assert.match(two.look[0].why,/score differs/);
+  const bare=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)],{finalEvidence:'none'})],{baseline:world()});
+  assert.match(bare.look[0].why,/cannot prove it is final/);
+  const early=plan([shot(1,'space','2027-02-05T01:00:00-06:00',[r(1,'AV-Alpha','9B',1,1,1)],{classification:'preliminary',headerText:'SPACE RACE'})],{baseline:world()});
+  assert.equal(only(early),undefined);assert.equal(early.look.length,0);
+});
+test('scope: other clans, non-participants, AV-2 rows in numbered Flash and withdrawn accounts stay out',()=>{
+  const rows=[r(1,'AV-Alpha',900,100000,10000,10),r(2,'Rival',800,90000,9000,9,{clanTag:'Other'}),r(3,'AV-Bravo',700,80000,8000,8,{clanTag:'AV-2'}),r(4,'AV-FARTING-A...',600,70000,7000,7),r(5,'AV-TheOli',1,null,null,null)];
+  const res=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',rows)],{baseline:world(),ignore:['AV-FARTING-ALBERT']});
+  assert.deepEqual(only(res).add.map(x=>x.player),['AV-Alpha']);assert.equal(res.look.length,0);
+  assert.equal(ignored('AV-Fart...',['AV-FARTING-ALBERT']),true);assert.equal(ignored('AV-Fred',['AV-FARTING-ALBERT']),false);
+});
+test('events: late posts join their race, a second race nearby is confirmed first, AV-2 pool uses that week\'s Friday',()=>{
+  const old={id:'piggy|2027-01-31',kind:'piggy',date:'2027-01-31',status:'partial',sources:[],rows:[{player:'AV-Alpha',clan:'AVENGERS',score:900,stars:100000,sparks:10000,metadata:{lobby:'main',rank:1}}]};
+  const pig={eventKind:'piggy',headerText:'PIGGY RACE'};
+  const late=plan([shot(1,'av2','2027-02-03T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10),r(2,'AV-Bravo',800,90000,9000,9,{clanTag:'AV-2'})],pig)],{baseline:world([old])});
+  assert.equal(only(late).target.id,'piggy|2027-01-31');assert.deepEqual(only(late).add.map(x=>x.player),['AV-Bravo']);
+  const other=[shot(2,'piggy','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',555,100000,10000,10)],pig)];
+  assert.match(plan(other,{baseline:world([old])}).look[0].why,/second piggy race/);
+  assert.equal(only(plan(other,{baseline:world([old]),fixes:{events:['piggy|2027-02-02']}})).target.id,'piggy|2027-02-02');
+  assert.equal(poolFriday('2027-02-02'),'2027-02-05');assert.equal(poolFriday('2027-02-07'),'2027-02-05');
+});
+test('a conflicting result never overwrites the site',()=>{
+  const old={id:'flash|2027-02-02|1',kind:'flash',date:'2027-02-02',status:'partial',sources:[],metadata:{flash:1},rows:[{player:'AV-Alpha',clan:'AVENGERS',score:901,stars:1,sparks:1,metadata:{lobby:'main'}}]};
+  const res=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)])],{baseline:world([old])});
+  assert.equal(only(res),undefined);assert.match(res.look[0].why,/site already has 901/);
+});
+test('real release: new player joins the raced clan, and a channel correction folds the history into the old profile',()=>{
+  const img=[shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-KKD',900,100000,10000,10),r(2,'AV-Brandnew-Tester',800,90000,9000,9),r(3,'AV-V8',700,80000,8000,8)])];
+  const current=require('../data/approved-event-updates.json').updates,empty={schemaVersion:1,players:[]};
+  const result=plan(img,{baseline:base,fixes:{new:['AV-Brandnew-Tester']}});
+  const built=build(result,{baseline:base,current,watch:empty});
+  assert.equal(built.updates.at(-1).event.metadata.setId,'2027-02-02-A');
+  assert.equal(built.updates.at(-1).authorization.kind,'standing-website-only');
+  const live=create({updates:built.updates,newPlayers:built.watch});
+  assert.equal(live.projection.people.find(p=>p.name==='AV-Brandnew-Tester').status,'Active');
+  assert.throws(()=>rename(built.watch,'AV-Brandnew-Tester','AV-KKD',{baseline:live,today:'2027-02-03'}),/two different players/);
+  assert.throws(()=>rename(built.watch,'AV-Brandnew-Tester','Nobody At All',{baseline:live,today:'2027-02-03'}),/No existing player/);
+  const linked=rename(built.watch,'AV-Brandnew-Tester','AV-Havoc',{baseline:live,today:'2027-02-03'});
+  const after=create({updates:built.updates,newPlayers:linked.watch});
+  assert(!after.projection.people.some(p=>p.name==='AV-Brandnew-Tester'));
+  assert.equal(after.ledger.events.find(e=>e.id==='flash|2027-02-02|1').rows.find(x=>x.player==='AV-Havoc').score,800);
+  assert.equal(after.projection.people.find(p=>p.name==='AV-Havoc').status,live.projection.people.find(p=>p.name==='AV-Havoc').status);
+  const back=undo(linked.watch,'AV-Brandnew-Tester',{today:'2027-02-04'});assert.equal(back.players[0].status,'confirmed-new');
+  assert.equal(expire(built.watch,'2027-02-10').players[0].status,'watching');assert.equal(expire(built.watch,'2027-02-20').players[0].status,'confirmed-new');
+});
+test('committed watch list is valid',()=>{
+  validateWatch(require('../data/new-player-watch.json'));
+  assert.throws(()=>watchChanges({schemaVersion:1,players:[{name:'A',clan:'Other',firstSeen:'2027-01-01',status:'watching'}]}));
+});

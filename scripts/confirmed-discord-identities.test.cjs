@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const {create:createRelease}=require('./create-site-release.cjs');
 // These assertions exercise the historical source fixture.
 const create=options=>createRelease({...options,rosterChanges:{revision:0,changes:[]}});
-const release=create(),people=release.projection.people,byName=n=>people.find(p=>p.name===n);
+const release=create({newPlayers:{schemaVersion:1,players:[]}}),people=release.projection.people,byName=n=>people.find(p=>p.name===n);
 test('Leader-confirmed Frenchie(-4) merges into USA, not Frenchie2',()=>{
  assert.equal(byName('AV-Frenchie(-4)'),undefined,'No duplicate retired -4 profile');
  assert.ok(byName('AV-FrenchieUSA'));

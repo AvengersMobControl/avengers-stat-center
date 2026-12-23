@@ -5,7 +5,7 @@
 // and prints public-safe SHA-256 evidence. Does not store the URL, image,
 // message/account IDs, or modify approved result data.
 const fs=require('node:fs');
-const {hashOriginalImage}=require('./hash-original-image.cjs');
+const {hashOriginalImage,signature}=require('./hash-original-image.cjs');
 const SNOWFLAKE=/^\d{15,22}$/;
 const TYPES=new Map([['jpg','image/jpeg'],['jpeg','image/jpeg'],['png','image/png'],
   ['webp','image/webp'],['gif','image/gif']]);
@@ -66,7 +66,13 @@ async function retrieveOriginal({url,channelId,attachmentId,expectedContentType,
     ensure(response&&response.status===200,
       'Original attachment unavailable, redirected, or HTTP response not 200');
     const actualType=(response.headers?.get('content-type')||'').split(';')[0].trim().toLowerCase();
-    ensure(actualType===expectedContentType,'Discord CDN served a different image content type');
+    // iPhone uploads named IMG_1234.png are often DECLARED image/jpeg by the
+    // Discord API while the CDN serves them by filename as image/png (seen on
+    // every rejected source Nov 10 - Dec 18, 2026). Accept the declared type or
+    // the type the filename itself states; nothing else.
+    const nameType=TYPES.get(decodeURIComponent(parsed.pathname).split('.').at(-1).toLowerCase());
+    ensure(actualType===expectedContentType||actualType===nameType,
+      'Discord CDN served a different image content type');
     const encoding=(response.headers?.get('content-encoding')||'identity').toLowerCase();
     ensure(encoding==='identity','Compressed/transformed response cannot prove original bytes');
     const length=response.headers?.get('content-length');
@@ -94,13 +100,18 @@ async function retrieveOriginal({url,channelId,attachmentId,expectedContentType,
     }finally{try{reader.releaseLock();}catch{}}
     if(length!==null&&length!==undefined)
       ensure(size===Number(length),'Incomplete original attachment transfer');
-    const result=hashOriginalImage(Buffer.concat(buffers,size),{
-      originalBytesAttested:true,expectedContentType});
+    // The bytes decide the recorded type: they must be the declared or served
+    // image type, and the SHA-256 is always over the untouched bytes.
+    const bytes=Buffer.concat(buffers,size),magic=signature(bytes);
+    ensure(magic,'Invalid image file signature');
+    ensure(magic===expectedContentType||magic===actualType,
+      'Original attachment content type and image signature must agree');
+    const result=hashOriginalImage(bytes,{originalBytesAttested:true,expectedContentType:magic});
     return {imageSha256:result.sha256,byteLength:result.byteLength,
       contentType:result.contentType,provenance:'authorized-original-discord-cdn-response',
       verifiedFinal:false,approved:false,
       warning:'Byte integrity is verified for the fetched authorized CDN response; human final-claim and result review remain mandatory.',
-      ...(returnBytes?{bytes:Buffer.concat(buffers,size)}:{})};
+      ...(returnBytes?{bytes}:{})};
   }finally{clearTimeout(timer);}
 }
 module.exports={verifyDiscordUrl,retrieveOriginal};

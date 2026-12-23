@@ -20,8 +20,8 @@ function browserSource(release){
   })();\n`;
 }
 function build({destination=path.join(root,'dist'),updates,
-  rosterChanges=JSON.parse(fs.readFileSync(path.join(root,'data/roster-changes.json'),'utf8'))}={}){
-  const release=create({updates,rosterChanges}),P=release.projection;
+  rosterChanges=JSON.parse(fs.readFileSync(path.join(root,'data/roster-changes.json'),'utf8')),newPlayers}={}){
+  const release=create({updates,rosterChanges,newPlayers}),P=release.projection;
   // Match a deployed Pages/Vercel build to its exact commit, not just the
   // data projection version (which can remain stable across code-only changes).
   const commitCandidate=process.env.GITHUB_SHA||process.env.VERCEL_GIT_COMMIT_SHA||null;

@@ -34,9 +34,27 @@ async function main(){
       const actual=await page.evaluate(()=>window.AVENGERS_EVENT_PROJECTION.people.map(({name,status})=>({name,status})));
       assert.deepEqual(actual,built.release.projection.people.map(({name,status})=>({name,status})));
       assert.equal(new Set(actual.map(row=>row.name.toLowerCase())).size,actual.length);
+      // My stats remembers one player in this browser, and phones never cut off a score.
+      const someone=actual.find(row=>row.status==='Active').name;
+      await page.selectOption('#mhPlayer',someone);
+      await page.reload({waitUntil:'networkidle'});
+      assert.equal(await page.locator('#memberHome h2').innerText(),someone,'the chosen player is remembered');
+      assert.equal(await page.locator('#overviewContent [data-league-race]').count(),1,'one league race table');
+      await page.locator('.nav-btn[data-page="kraken"]').click();
+      await page.locator('[data-kview="breakdown"]').click();
+      assert(await page.locator('.kr-progress tbody tr').count()>0,'Kraken breakdown lists players');
+      await page.setViewportSize({width:390,height:844});
+      for(const name of ['overview','piggyFlashes','kraken','eventTotals','players']){
+        await page.evaluate(id=>document.querySelector('.nav-btn[data-page="'+id+'"]').click(),name);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' fits a phone');
+      }
+      await page.evaluate(()=>document.querySelector('.nav-btn[data-page="overview"]').click());
+      assert(await page.locator('.piggy-board .mini-rank-score').first().evaluate(el=>el.getBoundingClientRect().right<=innerWidth),'scores are visible on a phone');
+      await page.setViewportSize({width:1440,height:1000});
       await page.locator('[data-page="rosters"]').first().click();
       await page.locator('#rostersContent table').first().waitFor();
       assert.equal(await page.getByRole('link',{name:'Manage rosters'}).count(),0);
+      assert.equal(await page.getByRole('link',{name:'Council check-in'}).count(),0);
       assert.deepEqual(errors,[]);
       return;
     }

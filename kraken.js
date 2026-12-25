@@ -10,6 +10,8 @@
   let pbEventKey=eventKey;
   let pbSort='newpb';
   let pbExpanded=false;
+  let breakdownKey=eventKey;
+  let progressAll=false;
   let rosterFilter=document.getElementById('globalStatusFilter')?.value||'active';
 
   const fmt=(v,d=0)=>(Number(v)||0).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -289,6 +291,69 @@
       </div>`;
   }
 
+  function breakdownData(key){
+    const score=(name,k)=>{
+      if(window.AVENGERS_EVENT_PROJECTION)return Number(projectionRow(k,name)?.score)||0;
+      return Number((K.players||[]).find(p=>p.name===name)?.[k])||0;
+    };
+    return window.AVENGERS_KRAKEN_BREAKDOWN.compute({key,months:monthKeys(),score,
+      rows:k=>eventPlayers(k,true).map(p=>({name:String(D.aliasMap?.[p.name]||p.name),score:Number(p[k])||0}))});
+  }
+  const signed=(v,d=0)=>(v>=0?'+':'−')+fmt(Math.abs(v),d);
+  const growthText=v=>v===null?'—':v>=10?'×'+fmt(v+1,1):signed(v*100,0)+'%';
+  function sparkline(values,label){
+    const pts=values.map((v,i)=>({v,i})).filter(p=>p.v>0);
+    if(pts.length<2)return '<span class="small-muted">—</span>';
+    const top=Math.max(...pts.map(p=>p.v)),n=values.length-1,xy=p=>[2+p.i/n*92,25-p.v/top*21];
+    const end=xy(pts.at(-1));
+    return '<svg class="kr-spark" viewBox="0 0 98 28" role="img" aria-label="'+esc(label)+'"><polyline points="'+pts.map(p=>xy(p).map(v=>v.toFixed(1)).join(',')).join(' ')+'"/><circle cx="'+end[0].toFixed(1)+'" cy="'+end[1].toFixed(1)+'" r="3"/></svg>';
+  }
+  function breakdownText(b){
+    const lines=['🐙 '+(rosterFilter==='av2'?'AV-2':rosterFilter==='all'?'AVENGERS + AV-2':'AVENGERS')+' KRAKEN — '+monthLabel(b.key),
+      b.players.length+' players • '+fmt(b.average,1)+'M average'+(b.prev?' ('+signed((b.average/b.prevAverage-1)*100,1)+'% vs '+monthMeta(b.prev).label+')':''),
+      b.pbs.length+' personal bests'+(b.returning?' • '+b.improved+' of '+b.returning+' beat their last Kraken':'')];
+    if(b.gains.length)lines.push('','BIGGEST GAINS',...b.gains.slice(0,5).map((p,i)=>(i+1)+'. '+p.name+' '+fmt(p.previous,1)+' → '+fmt(p.score,1)+' ('+signed(p.gain,1)+'M)'));
+    if(b.growth.length)lines.push('','FASTEST GROWTH',...b.growth.slice(0,5).map((p,i)=>(i+1)+'. '+p.name+' '+growthText(p.growth)));
+    if(b.firsts.length)lines.push('','FIRST KRAKEN',b.firsts.map(p=>p.name+' '+fmt(p.score,1)+'M').join(' • '));
+    return lines.join('\n');
+  }
+  function breakdown(){
+    const b=breakdownData(breakdownKey),prevName=b.prev?monthMeta(b.prev).label:'';
+    if(!b.players.length)return '<div class="empty">No results for this Kraken and roster.</div>';
+    const kpi=(label,value,note,cls='')=>'<div class="kr-kpi"><span>'+label+'</span><strong class="'+cls+'">'+value+'</strong><small>'+note+'</small></div>';
+    const change=b.prev&&b.prevAverage?b.average/b.prevAverage-1:null,same=b.returning?b.sameAverage/b.samePrevAverage-1:null;
+    const list=(title,sub,items,value,note)=>'<div class="card"><div class="card-header"><div><div class="card-title">'+title+'</div><div class="card-sub">'+sub+'</div></div></div><div class="card-body">'+
+      (items.length?'<ol class="kr-gain-list">'+items.slice(0,10).map(p=>'<li><span>'+playerButton(p.name)+'<small>'+note(p)+'</small></span><strong class="positive">'+value(p)+'</strong></li>').join('')+'</ol>':'<div class="empty">Nothing to compare yet.</div>')+'</div></div>';
+    const from=p=>fmt(p.previous,1)+' → '+fmt(p.score,1),most=Math.max(...b.bands.flatMap(x=>[x.now,x.then]),1);
+    const label=v=>fmt(v/1000,v%1000?2:0).replace(/(\.\d)0$/,'$1')+'B';
+    const bands=b.bands.slice().reverse().map(x=>'<div class="kr-band"><span>'+label(x.from)+' – '+label(x.to)+'</span><div>'+
+      '<i class="kr-band-now" style="width:'+(x.now/most*100)+'%"></i>'+(b.prev?'<i class="kr-band-then" style="width:'+(x.then/most*100)+'%"></i>':'')+'</div><b>'+x.now+(b.prev?'<small> was '+x.then+'</small>':'')+'</b></div>').join('');
+    const shown=progressAll?b.players:b.players.slice(0,15),months=monthKeys().slice(0,monthIndex(b.key)+1);
+    const progress=shown.map(p=>'<tr><td class="num">'+p.rank+'</td><td>'+playerButton(p.name)+'</td>'+
+      '<td class="num"><strong>'+fmt(p.score,1)+'</strong>'+(p.isPB?' <span class="kr-pb">PB</span>':p.isFirst?' <span class="kr-pb kr-first">First</span>':'')+'</td>'+
+      '<td class="num '+(p.gain===null?'':p.gain>=0?'positive':'negative')+'">'+(p.gain===null?'—':signed(p.gain,1))+'</td>'+
+      '<td class="num '+(p.growth===null?'':p.growth>=0?'positive':'negative')+'">'+growthText(p.growth)+'</td>'+
+      '<td class="num">'+(p.multiple===null?'—':'×'+fmt(p.multiple,1))+'</td><td>'+sparkline(p.history,p.name+' Kraken damage over time')+'</td><td class="num">'+p.played+'</td></tr>').join('');
+    return '<div class="space-pb-toolbar kr-history-toolbar"><div><div class="space-pb-toolbar-title">'+esc(monthLabel(b.key))+' breakdown</div>'+
+      '<div class="small-muted">Damage in millions. '+(b.prev?'Compared with '+esc(prevName)+'.':'This is the first tracked Kraken.')+'</div></div>'+
+      '<div class="pb-toolbar-controls"><label class="inline-control">Event <select id="krakenBreakdownSelect">'+[...(K.months||[])].reverse().map(m=>'<option value="'+esc(m.key)+'"'+(m.key===b.key?' selected':'')+'>'+esc(m.label)+' 2026</option>').join('')+'</select></label>'+
+      '<button type="button" class="ghost-btn" id="krakenBreakdownCopy">Copy for Discord</button><span class="small-muted" id="krakenBreakdownStatus" role="status"></span></div></div>'+
+      '<div class="kr-kpis">'+
+        kpi('Average damage',fmt(b.average,1),change===null?b.players.length+' players':'<b class="'+(change>=0?'positive':'negative')+'">'+signed(change*100,1)+'%</b> vs '+esc(prevName))+
+        kpi('Same players',same===null?'—':signed(same*100,1)+'%',b.returning?b.returning+' who raced both':'nobody raced both',same===null?'':same>=0?'positive':'negative')+
+        kpi('Beat their last',b.returning?b.improved+' of '+b.returning:'—','returning players')+
+        kpi('Personal bests',fmt(b.pbs.length),b.firsts.length+' first Kraken'+(b.firsts.length===1?'':'s'))+
+        kpi('Middle score',fmt(b.median,1),'half the clan is above this')+
+      '</div><div class="kr-breakdown-grid">'+
+        list('Biggest gains','Extra damage over '+(prevName?esc(prevName):'the previous Kraken'),b.gains,p=>signed(p.gain,1),from)+
+        list('Fastest growth','Biggest percentage jump',b.growth,p=>growthText(p.growth),from)+
+        '<div class="card"><div class="card-header"><div><div class="card-title">How the clan moved up</div><div class="card-sub">Players in each damage band</div></div></div><div class="card-body">'+
+          '<div class="kr-band-key"><span><i class="kr-band-now"></i>'+esc(monthMeta(b.key).label)+'</span>'+(b.prev?'<span><i class="kr-band-then"></i>'+esc(prevName)+'</span>':'')+'</div>'+bands+'</div></div>'+
+      '</div><div class="table-card"><div class="table-titlebar"><div><h2>Player progress</h2><div class="small-muted">Every tracked Kraken from '+esc(monthMeta(months[0]).label)+' to '+esc(monthMeta(b.key).label)+'. “Since first” compares with the player’s first tracked Kraken.</div></div></div>'+
+      '<div class="table-wrap"><table class="kr-progress"><thead><tr><th class="num">#</th><th>Member</th><th class="num">Damage</th><th class="num">Change</th><th class="num">%</th><th class="num">Since first</th><th>Progress</th><th class="num">Krakens</th></tr></thead><tbody>'+progress+'</tbody></table></div>'+
+      (b.players.length>15?'<div class="kr-more"><button type="button" class="ghost-btn" id="krakenProgressAll">'+(progressAll?'Show top 15':'Show all '+b.players.length+' players')+'</button></div>':'')+'</div>';
+  }
+
   function overview(){
     const t=monthlyTrend();
     const latestMeta=(K.months||[]).at(-1)||{key:'sept',label:'September'};
@@ -363,6 +428,7 @@
 
     let body='';
     if(view==='overview') body=overview();
+    else if(view==='breakdown') body=breakdown();
     else if(view==='event'){
       const s=eventSummary(eventKey,true);
       body=`
@@ -383,6 +449,7 @@
       <div class="kr-toolbar">
         <div class="segmented" id="krakenTabs">
           <button data-kview="overview" class="${view==='overview'?'active':''}">Overview</button>
+          <button data-kview="breakdown" class="${view==='breakdown'?'active':''}">Breakdown</button>
           <button data-kview="event" class="${view==='event'?'active':''}">Event</button>
           <button data-kview="last3" class="${view==='last3'?'active':''}">Last 3</button>
           <button data-kview="pbs" class="${view==='pbs'?'active':''}">PBs & New</button>
@@ -408,6 +475,13 @@
     root.querySelector('#krakenEventSelect')?.addEventListener('change',e=>{eventKey=e.target.value;pbExpanded=false;window.renderKraken();});
     root.querySelector('#krakenPBEventSelect')?.addEventListener('change',e=>{pbEventKey=e.target.value;window.renderKraken();});
     root.querySelector('#krakenPBSortSelect')?.addEventListener('change',e=>{pbSort=e.target.value;window.renderKraken();});
+    root.querySelector('#krakenBreakdownSelect')?.addEventListener('change',e=>{breakdownKey=e.target.value;window.renderKraken();});
+    root.querySelector('#krakenProgressAll')?.addEventListener('click',()=>{progressAll=!progressAll;window.renderKraken();});
+    root.querySelector('#krakenBreakdownCopy')?.addEventListener('click',async()=>{
+      const status=root.querySelector('#krakenBreakdownStatus');
+      try{await navigator.clipboard.writeText(breakdownText(breakdownData(breakdownKey)));status.textContent='Copied. Paste it into Discord.';}
+      catch{status.textContent='Copying is blocked in this browser.';}
+    });
     bindPlayers(root);
   };
 

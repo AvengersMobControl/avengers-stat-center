@@ -308,6 +308,8 @@ tbody tr:last-child td{border-bottom:0}
   <link rel="stylesheet" href="community-highlights.css" />
   <link rel="stylesheet" href="character-art.css" />
   <link rel="stylesheet" href="table-column-resize.css" />
+  <link rel="stylesheet" href="member-home.css" />
+  <link rel="stylesheet" href="phone-layout.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -503,6 +505,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
 <script src="roster-piggy-pb-rank.js"></script>
 <script src="piggy-benchmarks.js"></script>
 <script src="space-rank-history.js"></script>
+<script src="member-home.js"></script>
   <script>
 
 (() => {
@@ -850,7 +853,8 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
       </div>
       <div class="overview-period-group" data-total-period="season">
         <div class="overview-period-heading"><div><h3>Current Clan League</h3><p>${fmtDate(league.start)} – ${fmtDate(league.end)} • 35-day season after Kraken</p></div></div>
-        <div class="overview-period-grid">${periodTotalCard('piggy',seasonal.piggy)}${periodTotalCard('space',seasonal.space)}</div>
+        ${window.AVENGERS_MEMBER_HOME?.leagueRaceHtml(today,state.status)||''}
+        <div class="overview-period-grid"${seasonal.piggy.length||seasonal.space.length?'':' hidden'}>${periodTotalCard('piggy',seasonal.piggy)}${periodTotalCard('space',seasonal.space)}</div>
       </div>
       <p class="overview-period-footnote">Individual totals count each approved event once, including historical event-time clan results for the selected current members. Partial source coverage remains partial; these are tracked scores, not official full-clan totals. Queen/King labels require verified member pronouns.</p>
     </section>`;
@@ -893,6 +897,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
     const spDelta=spPrev?((spNow-spPrev)/spPrev):0;
 
     $('#overviewContent').innerHTML = `
+      <div id="memberHome"></div>
       <div class="overview-kicker">
         <div class="overview-kicker-copy">
           <span class="overview-eyebrow">AVENGERS // COMMAND CENTER</span>
@@ -1009,6 +1014,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
         </div>
       </div>`;
     bindPlayerButtons($('#overviewContent'));
+    window.AVENGERS_MEMBER_HOME?.render($('#memberHome'),{openPlayer,asOf:centralTodayISO()});
     $('#overviewMonthSelect')?.addEventListener('change',e=>{state.overviewMonth=e.target.value;renderOverview();});
   }
 
@@ -2503,7 +2509,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
 
     $('#playerModalContent').innerHTML=`
       <div class="profile-head"><div class="avatar">${initials(name)}</div><div><div class="profile-name">${escapeHtml(name)} ${ratingCrownSummary(m)}</div><div class="profile-status">${statusBadge(m.status,name)}</div></div></div>
-      <div class="profile-share"><button type="button" class="profile-share-button" data-copy-profile-link data-profile-url="${escapeHtml(playerProfileUrl(name))}">Copy profile link</button><span class="profile-share-feedback" aria-live="polite"></span></div>
+      <div class="profile-share"><button type="button" class="profile-share-button" data-copy-profile-link data-profile-url="${escapeHtml(playerProfileUrl(name))}">Copy profile link</button><button type="button" class="profile-share-button" data-share-player-card="${escapeHtml(name)}">Share player card</button><span class="profile-share-feedback" aria-live="polite"></span></div>
       ${profileLeagueInsightsHtml(name)}
       ${window.AVENGERS_COMMUNITY?.profileHtml(name)||''}
       ${profileClanEvidenceHtml(name)}
@@ -2521,7 +2527,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
             const spacePlace=isSpace?spaceRankFor(name,r.clan,r.date):null;
             const sourceRank=eventRow?.metadata?.rank??eventRow?.rank;
             const placement=Number.isSafeInteger(Number(sourceRank))&&Number(sourceRank)>0?window.AVENGERS_ROSTER_PIGGY_PB_RANK.formatFinish(sourceRank):'—';
-            return `<tr><td>${fmtDate(r.date)}${kind==='flash'?' PF'+(event?.metadata?.flash||''):''}</td><td>${escapeHtml(r.clan||'Unknown')}</td><td class="num">${fmtNum(r.score,isSpace?4:0)}</td><td class="num">${fmtNum(r.stars)}</td><td class="num">${fmtNum(r.sparks)}</td>${isSpace?`<td class="num">${rankText(spacePlace?.lobbyFinish)}</td><td class="num">${spacePlace?.recordedClanFinish==null?'—':rankText(spacePlace.recordedClanFinish)+'*'}</td><td class="num">${rankText(spacePlace?.verifiedClanFinish)}</td>`:`<td class="num">${placement}</td>`}</tr>`;
+            return `<tr><td>${fmtDate(r.date)}${kind==='flash'?' PF'+(event?.metadata?.flash||''):''}</td><td>${escapeHtml(r.clan||'Unknown')}</td><td class="num">${fmtNum(r.score,isSpace?4:0)}</td><td class="num">${fmtNum(r.stars)}</td><td class="num">${kind==='flash'?window.AVENGERS_MEMBER_PROFILE_INSIGHTS.flashSparksText(r.date,r.sparks,fmtNum):fmtNum(r.sparks)}</td>${isSpace?`<td class="num">${rankText(spacePlace?.lobbyFinish)}</td><td class="num">${spacePlace?.recordedClanFinish==null?'—':rankText(spacePlace.recordedClanFinish)+'*'}</td><td class="num">${rankText(spacePlace?.verifiedClanFinish)}</td>`:`<td class="num">${placement}</td>`}</tr>`;
           }).join(''));
       }).join('')}
       <div class="profile-kpis">
@@ -2792,6 +2798,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
 
   </script>
   <script src="phase2.js"></script>
+  <script src="kraken-breakdown.js"></script>
   <script src="kraken.js"></script>
   <script src="piggy-flash-podiums.js"></script>
   <script src="piggy-flash-history.js"></script>

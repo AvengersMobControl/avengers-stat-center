@@ -1,0 +1,61 @@
+/* Phone layout: artwork never sits on top of controls or text, scores are never cut off. */
+
+/* Overview artwork lives inside the banner instead of over the search button and records. */
+#page-overview::before{display:none}
+.overview-kicker{position:relative}
+.overview-kicker-status{margin-right:118px}
+.overview-kicker::after{content:"";position:absolute;right:10px;bottom:0;width:104px;height:118px;pointer-events:none;
+  background:url("assets/characters/AV_GNHulk.png") bottom right/contain no-repeat;opacity:.9;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+
+#page-overview .overview-period-grid[hidden]{display:none}
+
+@media(max-width:800px){
+  /* On phones the page artwork moves up beside the page title. */
+  .page::before,#page-space::before,#page-kraken::before{display:none}
+  .overview-kicker::after{display:none}
+  .overview-kicker-status{margin-right:0}
+  .topbar{flex-wrap:wrap;row-gap:10px}
+  .topbar>div:not(.top-actions){flex:1 1 0;min-width:0;padding-right:92px}
+  .topbar::after{content:"";position:absolute;right:12px;top:8px;width:84px;height:66px;pointer-events:none;
+    background:var(--page-art,none) center/contain no-repeat;filter:drop-shadow(0 4px 9px rgba(0,0,0,.5))}
+  body:has(#page-overview.active) .topbar{--page-art:url("assets/characters/AV_GNHulk.png")}
+  body:has(#page-rosters.active) .topbar,body:has(#page-players.active) .topbar,
+  body:has(#page-eventTotals.active) .topbar,body:has(#page-weeklyRecap.active) .topbar{--page-art:url("assets/characters/AV_LBCA.png")}
+  body:has(#page-piggy.active) .topbar{--page-art:url("assets/characters/AV_BBDrax.png")}
+  body:has(#page-records.active) .topbar,body:has(#page-achievements.active) .topbar{--page-art:url("assets/characters/AV_NexusThor.png")}
+  body:has(#page-ratings.active) .topbar,body:has(#page-trends.active) .topbar{--page-art:url("assets/characters/AV_MZGroot.png")}
+  body:has(#page-space.active) .topbar::after{
+    background-image:url("assets/characters/AV_RaccoonRocket.png"),url("assets/characters/AV_KaboomStar.png"),url("assets/characters/AV_ExplodonSpider.png"),url("assets/characters/AV_ExplodonTerrorist.png");
+    background-size:48% 48%;background-position:0 0,100% 0,0 100%,100% 100%}
+  body:has(#page-kraken.active) .topbar::after{
+    background-image:url("assets/characters/AV_GCIron.png"),url("assets/characters/AV_SirionGamora.png");
+    background-size:49% auto;background-position:0 50%,100% 50%}
+
+  /* AV-2 members could not switch rosters on a phone. */
+  .topbar .top-actions{flex-wrap:nowrap;gap:8px}
+  .topbar .site-translate{width:auto;flex:1 1 0}
+  .topbar .site-translate-label{display:none}
+  .topbar #siteLanguageSelect{width:100%;max-width:none;min-width:0}
+  .topbar .top-actions>#globalStatusFilter{display:block;flex:1 1 0;min-width:0}
+
+  .kpi-label{padding-right:26px}
+  .event-totals-grid{grid-template-columns:minmax(0,1fr)}
+  .event-totals-grid>*{min-width:0}
+  #page-eventTotals .table-wrap{max-width:100%;overflow-x:auto}
+  .p2-profile-actions{margin-left:0;flex-wrap:wrap}
+}
+
+@media(max-width:640px){
+  /* Compact leaderboards: rank, name and score on one line, details underneath. */
+  .mini-table,.mini-table tbody{display:block;width:100%!important}
+  .mini-table thead,.mini-table colgroup{display:none}
+  .mini-table tbody tr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;align-items:center;
+    padding:8px 2px;border-bottom:1px solid rgba(120,146,200,.16)}
+  .mini-table tbody tr:last-child{border-bottom:0}
+  .mini-table tbody td{display:block;width:auto!important;padding:0!important;border:0!important;background:none}
+  .mini-table .mini-rank-pos{grid-column:1;grid-row:1/3;text-align:center}
+  .mini-table tbody td:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+  .mini-table .mini-rank-meta{grid-column:2;grid-row:2;white-space:normal!important;margin-top:2px}
+  .mini-table .mini-rank-score{grid-column:3;grid-row:1/3;font-size:15px;white-space:nowrap}
+}

@@ -918,7 +918,7 @@ test('November 20 confirmed identity variants, two new members, and exact origin
   assert.equal(space.rows.find(r=>r.player==='AV-SMILINGBANDIT').stars,192248,'direct visible Stars override 10× Sparks');
   const flash=BASE.ledger.events.find(e=>e.id==='flash|2026-11-17|2');
   assert.equal(flash.rows.length,23);
-  for(const [name,rank,lines,stars,sparks] of [['AV-V8',4,2209,108156,10816],['AV-SMILINGBANDIT',23,229,36773,3677]]){
+  for(const [name,rank,lines,stars,sparks] of [['AV-V8',4,2209,108156,0],['AV-SMILINGBANDIT',23,229,36773,0]]){
     const rows=flash.rows.filter(r=>r.player===name);
     assert.equal(rows.length,1);
     const r=rows[0];

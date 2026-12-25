@@ -8,6 +8,7 @@ Leader: recognize slight variations of the same name if that person is not alrea
 - **First moves:** AV-Brisket, AV-Pablin and AV-SiFra to AVENGERS (Big Pig Dec 24); AV-SB to AV-2 (AV-2 Flash, week of Dec 21).
 - Nine AV-2 members who raced for AVENGERS earlier in December were not moved: they were not among the 50 in the Dec 24 Big Pig.
 - Absent members are only ever asked about.
+- **Leader's answers the same day:** AV.ziyad and AV-Fahad left; AV-7-STAR, AV-SB, AV.atarIX and AV-J are in AV-2; MayyaZ is AV2-MayyaZ; AV-FLUID is AV-BORNEO under a completely new name. The last one replaces the "separate player" reading in #348.
 
 ## 2026-12-25 — Site upgrades (leader: "Do em all")
 

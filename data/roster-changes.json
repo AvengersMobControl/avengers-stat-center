@@ -1,5 +1,5 @@
 {
-  "revision": 44,
+  "revision": 45,
   "changes": [
     {
       "kind": "add",
@@ -220,6 +220,12 @@
       "kind": "status",
       "name": "AV-Vadik-UA",
       "status": "AV2"
+    },
+    {
+      "kind": "link",
+      "name": "MayyaZ",
+      "target": "AV2-MayyaZ",
+      "on": "2026-12-25"
     }
   ]
 }

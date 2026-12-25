@@ -570,6 +570,19 @@
       "approved": true,
       "authorization": "leader-directed-onetime-kraken-2026-12-20",
       "description": "COMBINED Kraken December 20 2026 results"
+    },
+    "piggy|piggy|2026-12-24|AVENGERS": {
+      "kind": "piggy",
+      "eventId": "piggy|2026-12-24",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Big_Pig_December_24_2026.png",
+      "sha256": "85f283201da832b365dc63cb81e0757f645907f0b7133c6e41ec18f058799032",
+      "size": 1012774,
+      "template": "bigpig-poster-v3-20261026-candidate",
+      "body": "@everyone\n<:Goldenglasspiggybankemoji2:1566910563437649951> **AVENGERS Big Pig — December 24** <:AV_Piggy:1557571539392663593>\n\n📊 **The Numbers**\n50 racers banked **918,174 lines** (avg **18,363**/racer) — up **+2.3%** on lines and **+1.3%** on average vs our last-4 Big Pig average. The AVENGERS lobby pot came in at **91.72M Stars** — #8 of 22 lobby pots in the Arena era.\n\n👑 **Podium**\n🥇 AnotherRound — 70,800\n🥈 L10 — 55,007\n🥉 KKD — 51,488\n\n<:AV_100:1557570343173099620> **Standout Story**\nCHEN1972 smashed his own average, jumping from 14,155 to **30,276** lines — a **+113.9%** leap over his last 50 races!\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests**\n3 line PBs this race:\n• istanbuL — 42,088 (+9.1%)\n• AnotherRound — 70,800 (+4.3%)\n• Havoc — 15,685 (+2.9%)\n\nTwo finishing-place PBs too: Robert cracked **9th** for the first time (previous best 10th), and Havoc landed **24th** (previous best 28th).\n22 of 44 returning racers beat their own average.\n\n🎯 **Milestones**\n45 cleared 5K, 32 cleared 10K, 17 cleared 20K, 9 cleared 30K, 5 cleared 40K, 3 cleared 50K, 1 cleared 60K, 1 cleared 70K.\n\n<:AV_ThumbsUp:1557571088488206356> **New Faces**\nWelcome AV.Elgatotriste (24,936) and AV-FLUID (4,350) to the board! Not actually new, just a new name? Reply here with who you were.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Big Pig December 24 2026 results"
     }
   }
 }

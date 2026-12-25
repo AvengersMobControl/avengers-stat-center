@@ -18,6 +18,8 @@
     return fmt(n);
   };
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  const insights=()=>window.AVENGERS_MEMBER_PROFILE_INSIGHTS;
+  const flashSparks=(date,v)=>insights()?.flashSparksText?insights().flashSparksText(String(date||'').slice(0,10),v,fmt):fmt(v);
   const pct=(a,b)=>b?Math.round(a/b*100):0;
   const shortDate=v=>{
     const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -84,6 +86,8 @@
       .flash-podium-table tr:last-child td{border-bottom:0}
       .flash-podium-table tbody tr:hover{background:rgba(125,155,210,.08)}
       @media(max-width:720px){.flash-podium-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.flash-podium-kpi{padding:8px}.flash-podium-kpi span{font-size:11px}}
+      .flash-no-sparks{margin:0 0 14px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,215,106,.36);background:rgba(255,215,106,.09);font-size:13px;line-height:1.5}
+      .flash-no-sparks strong{color:#ffd76a}
       .flash-note{font-size:11px;opacity:.68;margin-top:8px}
       .flash-day-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 14px;padding:10px 12px;background:var(--panel,#151b27);border:1px solid var(--border,#2a3345);border-radius:10px}
       .flash-day-filter label{font-size:11px;font-weight:800;opacity:.72;text-transform:uppercase;letter-spacing:.06em}
@@ -361,6 +365,16 @@
     return '<div class="flash-tabs">'+tabs.map(([id,label])=>'<button class="flash-tab '+(state.tab===id?'active':'')+'" data-flash-tab="'+id+'">'+label+'</button>').join('')+'</div>';
   }
 
+  // Zero Sparks is correct in the first week of each clan league, not missing data.
+  function noSparksNote(rows){
+    if(!insights()?.noSparksFlashWeek)return '';
+    const days=[...new Set(rows.filter(r=>insights().noSparksFlashWeek(String(r.eventDate).slice(0,10))).map(r=>String(r.eventDate).slice(0,10)))]
+      .filter(d=>rows.filter(r=>String(r.eventDate).slice(0,10)===d).every(r=>!Number(r.sparks))).sort();
+    if(!days.length)return '';
+    if(state.day!=='all')return '<div class="flash-no-sparks" role="note"><strong>No Sparks this week.</strong> Flashes in the first week of each clan league pay Stars only.</div>';
+    return '<div class="flash-no-sparks" role="note"><strong>No-Sparks weeks included.</strong> Flashes in the first week of each clan league pay Stars only, so those results say \u201cNo Sparks\u201d.</div>';
+  }
+
   function render(){
     const root=document.getElementById('piggyFlashesContent');
     if(!root)return;
@@ -414,12 +428,12 @@
       return '<tr><td class="num">'+(i+1)+'</td><td><strong>'+esc(r.name)+'</strong></td><td class="num">'+fmt(events)+'</td><td class="num">'+fmt(total)+'</td><td class="num">'+fmt(Math.round(r.avg))+'</td><td class="num">'+fmt(best)+'</td><td>'+shortDate(r.pbDate)+'</td>'+(isDaily?'':'<td class="num">'+fmt(r.stars)+'</td><td class="num">'+fmt(r.sparks)+'</td>')+'</tr>';
     }).join('');
 
-    const resultBody=isDaily?'':rows.slice().sort((a,b)=>String(b.eventDate).localeCompare(String(a.eventDate))||(Number(a.rank)||999)-(Number(b.rank)||999)).map(r=>'<tr><td>'+esc(r.eventDate||'—')+'</td><td>'+(r.pool==='av2-week'?'Pool entry '+(r.poolSlot||'—'):'PF'+r.flash)+'</td><td class="num">'+(r.rank??'—')+'</td><td><strong>'+esc(r.name||'—')+'</strong></td><td class="num">'+fmt(r.lines)+'</td><td class="num">'+fmt(r.stars)+'</td><td class="num">'+fmt(r.sparks)+'</td></tr>').join('');
+    const resultBody=isDaily?'':rows.slice().sort((a,b)=>String(b.eventDate).localeCompare(String(a.eventDate))||(Number(a.rank)||999)-(Number(b.rank)||999)).map(r=>'<tr><td>'+esc(r.eventDate||'—')+'</td><td>'+(r.pool==='av2-week'?'Pool entry '+(r.poolSlot||'—'):'PF'+r.flash)+'</td><td class="num">'+(r.rank??'—')+'</td><td><strong>'+esc(r.name||'—')+'</strong></td><td class="num">'+fmt(r.lines)+'</td><td class="num">'+fmt(r.stars)+'</td><td class="num">'+flashSparks(r.eventDate,r.sparks)+'</td></tr>').join('');
 
     const dailyRows=[];
     [...setMap.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(s=>{
       [...s.players.values()].sort((a,b)=>b.lines-a.lines).forEach((p,i)=>{
-        dailyRows.push('<tr><td>'+esc(s.id)+'</td><td class="num">'+s.flashes.size+'/4</td><td class="num">'+(i+1)+'</td><td><strong>'+esc(p.name)+'</strong></td><td class="num">'+fmt(p.lines)+'</td><td class="num">'+fmt(p.stars)+'</td><td class="num">'+fmt(p.sparks)+'</td></tr>');
+        dailyRows.push('<tr><td>'+esc(s.id)+'</td><td class="num">'+s.flashes.size+'/4</td><td class="num">'+(i+1)+'</td><td><strong>'+esc(p.name)+'</strong></td><td class="num">'+fmt(p.lines)+'</td><td class="num">'+fmt(p.stars)+'</td><td class="num">'+flashSparks(s.date,p.sparks)+'</td></tr>');
       });
     });
 
@@ -429,6 +443,7 @@
       ${tabsHtml()}
       ${dayFilterHtml()}
       <div class="records-note">${isPool?'<strong>AV-2 weekly pool:</strong> up to four recorded results per member each week. Pool entry numbers do not correspond to PF1–PF4.':'<strong>Flash Set:</strong> one PF1→PF4 cycle in roughly 24 hours. Eight-flash calendar weeks are split into two independent Flash Sets.'}</div>
+      ${noSparksNote(isDaily?allRows:rows)}
       <div class="flash-metric-strip">
         <div class="flash-metric"><span>${isDaily?'Flash Sets':'Events'}</span><strong>${fmt(isDaily?setMap.size:uniqueEvents)}</strong><em>${isDaily?completeSets+' complete 4/4 sets':'recorded in this view'}</em></div>
         <div class="flash-metric"><span>Players</span><strong>${fmt(players)}</strong><em>unique players</em></div>

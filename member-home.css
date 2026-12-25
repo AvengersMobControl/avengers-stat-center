@@ -1,0 +1,63 @@
+.mh-card{margin-bottom:16px;padding:18px}
+.mh-card h2{margin:0;font-size:22px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mh-pick{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mh-pick h2{font-size:17px}
+.mh-pick p{margin:4px 0 0;color:#a9b9d6;font-size:13px}
+.mh-pick-row{display:flex;gap:9px;flex:0 1 340px;min-width:0}
+.mh-pick-row select{flex:1;min-width:0;font-size:16px;padding:11px}
+.mh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mh-eyebrow{color:#8fd9ff;font-size:12px;font-weight:800}
+.mh-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mh-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.mh-top>div{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:2px solid rgba(140,160,255,.32);min-width:0}
+.mh-top small{color:#9fb0cf;font-size:12px}
+.mh-top strong{font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
+.mh-top span{color:#b8c6e0;font-size:12.5px;line-height:1.35}
+.mh-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mh-kind{padding:13px 14px;border-radius:12px;background:rgba(7,14,32,.55);border:1px solid rgba(130,152,215,.2);min-width:0}
+.mh-kind h3{margin:0 0 7px;font-size:13px;color:var(--k)}
+.mh-score{font-size:23px;font-variant-numeric:tabular-nums;margin-right:6px}
+.mh-unit{color:#95a7c8;font-size:12px}
+.mh-kind p{margin:5px 0 0;font-size:12.5px;color:#b3c2dd;line-height:1.4}
+.mh-kind .mh-none{color:#8fa0bf}
+.mh-new{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:99px;background:rgba(95,226,139,.16);color:#7ff0a6;font-size:11px;font-weight:800}
+.mh-bar{height:6px;border-radius:99px;background:rgba(140,160,215,.18);margin-top:10px;overflow:hidden}
+.mh-bar i{display:block;height:100%;border-radius:inherit;background:var(--k)}
+.mh-kind .mh-best{margin-top:6px}
+
+.lr-card{margin-bottom:16px}
+.lr-list{list-style:none;margin:0;padding:0}
+.lr-row{display:grid;grid-template-columns:30px minmax(120px,1.1fr) minmax(60px,2fr) 72px;gap:10px;align-items:center;padding:7px 8px;border-radius:8px}
+.lr-row>b{color:#9db1c8;text-align:right;font-variant-numeric:tabular-nums}
+.lr-row>strong{text-align:right;font-variant-numeric:tabular-nums}
+.lr-name{display:flex;align-items:center;gap:7px;min-width:0}
+.lr-name .linkish{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr-move{font-size:11px;font-weight:800;color:#8fa0bf;white-space:nowrap}
+.lr-move.positive{color:#5fe28b}.lr-move.negative{color:#ff8a94}
+.lr-track{height:8px;border-radius:99px;background:rgba(140,160,215,.13);overflow:hidden}
+.lr-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6d7bff,#4cc9ff)}
+.lr-me{background:rgba(255,215,106,.12);box-shadow:inset 3px 0 #ffd76a}
+.lr-gap{text-align:center;color:#7f91b0;line-height:1}
+.lr-note{margin:10px 0 0;color:#9fb0cf;font-size:12.5px;line-height:1.5}
+.lr-card .card-body>.lr-note:first-child{margin:0 0 10px}
+.lr-more summary{cursor:pointer;padding:10px 8px 4px;color:#9fdcff;font-weight:700;font-size:13px}
+
+.mh-share{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(3,6,16,.86)}
+.mh-share-box{width:min(920px,100%);max-height:100%;overflow:auto}
+.mh-share img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1430;border-radius:14px;border:1px solid rgba(140,160,255,.35)}
+.mh-share-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.mh-share a{text-decoration:none;display:inline-flex;align-items:center}
+.mh-share p{text-align:center;min-height:1.4em;margin:9px 0 0;color:#d5e0f5}
+.profile-share{flex-wrap:wrap}
+
+@media(max-width:1100px){.mh-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .mh-card{padding:15px}
+  .mh-pick-row{flex:1 1 100%}
+  .mh-actions{width:100%}.mh-actions>*{flex:1 1 auto;padding-left:8px;padding-right:8px}
+  .mh-top{gap:9px}.mh-top>div{padding-left:8px}.mh-top strong{font-size:20px}.mh-top span{font-size:11.5px}
+  .mh-kinds{gap:9px}.mh-kind{padding:11px}.mh-score{font-size:20px;display:block}.mh-new{margin:4px 0 0;display:table}
+  .lr-row{grid-template-columns:24px minmax(0,1fr) 62px;row-gap:5px;padding:7px 4px}
+  .lr-row>strong{grid-column:3;grid-row:1}.lr-track{grid-column:2/4;grid-row:2;height:5px}
+}

@@ -33,4 +33,11 @@
   }catch{
     // Keep private controls hidden when authorization cannot be verified.
   }
+  try{
+    const response=await fetch('/api/council-checkin?view=capability',{cache:'no-store'});
+    if(response.ok&&(await response.json()).allowed===true)
+      addLink('Council check-in','/api/council-checkin');
+  }catch{
+    // Same rule for the Council page.
+  }
 })();

@@ -81,7 +81,7 @@ test('the public Rosters page leads to Discord sign-in and only authorized sessi
       },
       fetch:async path=>{
         fetchPaths.push(path);
-        return {ok:true,json:async()=>({allowed})};
+        return {ok:true,json:async()=>({allowed:Array.isArray(allowed)?allowed.some(a=>path.includes(a)):allowed})};
       }
     });
     return {links,fetchPaths,openedRosters};
@@ -96,9 +96,12 @@ test('the public Rosters page leads to Discord sign-in and only authorized sessi
   assert.deepEqual(publicView.fetchPaths,[]);
   const ownerView=await loadRosters('https://avengers-stat-center.vercel.app',true);
   assert.equal(ownerView.openedRosters,true);
-  assert.deepEqual(ownerView.fetchPaths,['/api/roster-editor?view=capability']);
+  assert.deepEqual(ownerView.fetchPaths,['/api/roster-editor?view=capability','/api/council-checkin?view=capability']);
   assert.equal(ownerView.links[0].textContent,'Manage rosters');
   assert.equal(ownerView.links[0].href,'/api/roster-editor');
+  assert.equal(ownerView.links[1].href,'/api/council-checkin');
+  const councilView=await loadRosters('https://avengers-stat-center.vercel.app',['council-checkin']);
+  assert.deepEqual(councilView.links.map(l=>l.textContent),['Council check-in'],'Council never sees the roster editor');
   const otherView=await loadRosters('https://avengers-stat-center.vercel.app',false);
   assert.equal(otherView.openedRosters,true);
   assert.deepEqual(otherView.links,[]);

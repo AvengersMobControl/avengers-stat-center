@@ -53,3 +53,32 @@
 .kr-pb-details{margin-bottom:16px}
 .kr-pb-details .table-wrap{max-height:480px;overflow:auto}
 @media(max-width:800px){.kr-event-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Breakdown tab */
+.kr-kpi small b{font-weight:800}
+.kr-breakdown-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kr-gain-list{list-style:none;margin:0;padding:0;counter-reset:g}
+.kr-gain-list li{counter-increment:g;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(140,150,210,.13)}
+.kr-gain-list li:last-child{border-bottom:0}
+.kr-gain-list li>span{min-width:0;padding-left:26px;position:relative}
+.kr-gain-list li>span:before{content:counter(g);position:absolute;left:0;top:1px;color:#8c9cbd;font-weight:800;font-size:13px}
+.kr-gain-list small{display:block;color:#93a4c2;font-size:12px;font-variant-numeric:tabular-nums}
+.kr-gain-list strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kr-band{display:grid;grid-template-columns:86px minmax(0,1fr) 74px;gap:10px;align-items:center;padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.kr-band>span{color:#aebcd8}
+.kr-band>div{display:grid;gap:3px}
+.kr-band i{display:block;height:9px;border-radius:0 4px 4px 0;min-width:0}
+.kr-band-now{background:#ff9f56}.kr-band-then{background:#6f7ba3}
+.kr-band small{color:#8c9cbd;font-weight:500}
+.kr-band-key{display:flex;gap:16px;font-size:12px;color:#aebcd8;margin-bottom:8px}
+.kr-band-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kr-spark{width:98px;height:28px;display:block}
+.kr-spark polyline{fill:none;stroke:#ff9f56;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.kr-spark circle{fill:#ffd18f}
+.kr-pb{display:inline-block;padding:1px 6px;border-radius:99px;font-size:10.5px;font-weight:850;background:rgba(95,226,139,.16);color:#7ff0a6}
+.kr-pb.kr-first{background:rgba(76,201,255,.16);color:#8fdcff}
+.kr-more{padding:12px;text-align:center}
+@media(max-width:1200px){.kr-breakdown-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.kr-breakdown-grid{grid-template-columns:minmax(0,1fr)}}
+/* Page artwork peeks out from behind the figures instead of covering them. */
+@media(min-width:801px){#page-kraken .pb-toolbar-controls,#page-kraken .kr-history-controls,#page-kraken .kr-kpis{position:relative;z-index:4}}

@@ -16,6 +16,17 @@
     const start=first+elapsed*35*DAY;
     return {start:iso(start),end:iso(start+34*DAY),days:35};
   }
+  // Leader rule 2026-12-23: the four Flashes of the first week of each 35-day
+  // clan league pay no Sparks. Printed Sparks always win, so callers also check
+  // that the recorded value really is zero before showing the label.
+  function noSparksFlashWeek(date){
+    if(!validDate(date))return false;
+    const days=Math.floor((utc(date)-utc(ANCHOR))/DAY);
+    return days>=0&&days%35<7;
+  }
+  function flashSparksText(date,sparks,format){
+    return Number(sparks)===0&&noSparksFlashWeek(date)?'No Sparks':format(sparks);
+  }
   function summarize(history,asOf){
     if(!Array.isArray(history))throw Error('Canonical event history required');
     const period=periodFor(asOf),seen=new Set();
@@ -89,5 +100,5 @@
     if(value==='he/him'||value==='he/him/his')return 'Piggy King';
     return 'Piggy Leader';
   }
-  return {periodFor,summarize,rankMemberTotals,piggyLeaderTitle,KINDS};
+  return {periodFor,noSparksFlashWeek,flashSparksText,summarize,rankMemberTotals,piggyLeaderTitle,KINDS};
 });

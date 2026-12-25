@@ -568,7 +568,9 @@
     box.id='p2QuickFind';
     box.className='card p2-full';
     box.innerHTML='<div class="card-body"><div class="p2-explorer-head"><div><div class="p2-section-title">Player Explorer</div><div class="p2-section-sub">Jump straight to any tracked player profile, including inactive members.</div></div><div class="p2-field grow"><input id="p2QuickPlayer" list="p2QuickPlayerList" placeholder="Search player…"><datalist id="p2QuickPlayerList">'+allNames.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join('')+'</datalist></div><button class="p2-primary-btn" id="p2QuickGo">Open profile</button></div></div>';
-    root.insertBefore(box,root.firstChild);
+    // The member's own stats stay on top of the page.
+    var home=document.getElementById('memberHome');
+    root.insertBefore(box,home?home.nextSibling:root.firstChild);
     function go(){
       var inp=document.getElementById('p2QuickPlayer');
       var raw=(inp&&inp.value||'').trim();

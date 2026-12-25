@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: '24'
       - name: Owner roster authorization and canonical projection
-        run: npm install --no-audit --no-fund && node --test scripts/roster-editor.test.cjs
+        run: npm install --no-audit --no-fund && node --test scripts/roster-editor.test.cjs scripts/council-checkin.test.cjs
+      - name: My stats, league race and Kraken breakdown
+        run: node --test scripts/member-home.test.cjs
       - name: Syntax-check server functions
         run: |
           set -e

@@ -8,8 +8,8 @@ On 2026-11-09 the leader extended this to the weekly recap, to be sent **alongsi
 
 | When | First look for | If not there |
 | --- | --- | --- |
-| Friday 3:00 AM | Piggy Flash Set | — |
-| Friday 3:00 AM (same run) | Space Race | Big Pig |
+| Friday 8:00 AM | Piggy Flash Set | — |
+| Friday 8:00 AM (same run) | Space Race | Big Pig |
 | Sunday 5:00 PM | Big Pig | Space Race |
 
 Times set by the leader 2026-12-24. Catch-up runs follow Friday 9:00 AM and Sunday 8:00 PM; see `docs/CLAUDE_RESULTS_IMPORT.md`.

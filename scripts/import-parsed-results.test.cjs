@@ -134,7 +134,7 @@ test('a slight variation of an absent member is that member; of a racing member 
   const gone=world();gone.projection={people:people.map(p=>p.name==='AV-ColdCreeps'?{...p,status:'Inactive'}:p)};
   assert.match(plan([img([r(1,'AV-GoldCreeps',900,100000,10000,10)])],{baseline:gone}).look[0].why,/new name/);
 });
-test('real names: Elgatotriste is Elgatogordo, FLUID and known look-alikes are not merged',()=>{
+test('real names: Elgatotriste is Elgatogordo, but a completely new name (FLUID) and known look-alikes are never matched by spelling',()=>{
   const live=create({newPlayers:{schemaVersion:1,players:[]}}),names=live.projection.people.filter(p=>['Active','AV2'].includes(p.status)).map(p=>p.name);
   const without=n=>Object.fromEntries(Object.entries(live.globals.AVENGERS_DATA.aliasMap).filter(([k])=>k!==n));
   const v=(n,pool=names)=>makeResolver({people:pool.map(name=>({name})),aliases:without(n),events:[]}).variation(n,()=>true);

@@ -50,8 +50,9 @@
       "clan": "AVENGERS",
       "firstSeen": "2026-12-24",
       "firstEvent": "piggy|2026-12-24",
-      "status": "confirmed-new",
-      "resolvedOn": "2026-12-25"
+      "status": "renamed",
+      "resolvedOn": "2026-12-25",
+      "renamedFrom": "AV-BORNEO"
     }
   ]
 }

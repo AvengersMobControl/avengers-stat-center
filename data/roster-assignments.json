@@ -32,6 +32,41 @@
       "date": "2026-12-24",
       "basis": "raced",
       "event": "piggy|2026-12-24"
+    },
+    {
+      "name": "AV.ziyad",
+      "status": "Inactive",
+      "afterRevision": 44,
+      "date": "2026-12-25",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-Fahad",
+      "status": "Inactive",
+      "afterRevision": 44,
+      "date": "2026-12-25",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-7-STAR",
+      "status": "AV2",
+      "afterRevision": 44,
+      "date": "2026-12-25",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-J",
+      "status": "AV2",
+      "afterRevision": 44,
+      "date": "2026-12-25",
+      "basis": "leader"
+    },
+    {
+      "name": "AV.atarIX",
+      "status": "AV2",
+      "afterRevision": 44,
+      "date": "2026-12-25",
+      "basis": "leader"
     }
   ]
 }

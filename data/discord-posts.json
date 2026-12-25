@@ -583,6 +583,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Big Pig December 24 2026 results"
+    },
+    "flash|flash|2026-12-22-A|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-12-22-A",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_December_22_2026.png",
+      "sha256": "3806464b06502131e39fb5fd5fe0228c18d0c6de4a6a67fbf84c02be6baa9aeb",
+      "size": 1211107,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n⚡ **AVENGERS Piggy Flashes — December 22** ⚡\n\n<:Goldenglasspiggybankemoji2:1566910563437649951> **The Numbers**\n34 racers piled up **66,323 lines** across PF1–PF3 (no PF4 ran this week) — **1,951 per racer** — down 54.1% on our 4-set average (-44.6% per racer). First week of the new clan league, so no Sparks paid yet.\n\n👑 **Standout Pot**\nPF3: 2.47M Stars — #1 L10, 82.4% AVENGERS share, all-time rank #9/50, Arena-era #9/20\n\n**PF Winners**\nPF1: OLI (1.37M pot) · PF2: Robert (1.52M pot) · PF3: L10 (2.47M pot)\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nOLI led the whole set with 7,096 lines and 420,720 Stars — all-time rank #65/1,904, Arena-era #63/903, 1 all-time 1st, 2 podiums.\nHoops logged the set's biggest jump: +58.5% vs his own average (1,752 vs 1,105 avg over 42 sets).\nLeague Flash Lines leader: OLI, 7,096 lines (no Flash Sparks paid yet this league).\n\n<:AV_100:1557570343173099620> **Personal Bests**\nNo new PBs this set. 4/30 set totals and 14/59 single-Flash results still beat the player's own average.\n\n<:AV_ThumbsUp:1557571088488206356> **New Faces** — first tracked Piggy Flash\nOLI (7,096 over 3 PFs), L10 (3,412 in PF3), Slurricane (2,210 over 2 PFs) and STRIKE.EAGLE (1,036 in PF1)!\n\n🎯 **Milestones**\n22 cleared 1K+ (Arena-era #19 of 22), 15 cleared 2K+ (#18 of 22), 7 cleared 3K+ (#18 of 22), 2 cleared 5K+ (T-#18 of 22).\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes December 22 2026 results"
     }
   }
 }

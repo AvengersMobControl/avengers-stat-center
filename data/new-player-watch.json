@@ -50,7 +50,8 @@
       "clan": "AVENGERS",
       "firstSeen": "2026-12-24",
       "firstEvent": "piggy|2026-12-24",
-      "status": "watching"
+      "status": "confirmed-new",
+      "resolvedOn": "2026-12-25"
     }
   ]
 }

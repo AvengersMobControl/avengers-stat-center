@@ -1,8 +1,8 @@
-## 2026-12-24 — Earlier runs: Friday 3 AM, Sunday 5 PM
+## 2026-12-24 — First runs: Friday 8 AM, Sunday 5 PM
 
-- Leader moved the first runs from Friday 8 AM / Sunday 7 PM to Friday 3 AM / Sunday 5 PM Central. The collection windows are unchanged, so the first run waits for the collector to catch up before importing (latest Friday 5:30 AM / Sunday 6:30 PM).
-- The 9 AM / 8 PM backups are now catch-up runs: they add late screenshots to the site and finish anything the first run did not. They never post an event twice.
-- Known trade-off: Space lobbies are often posted between 4:45 and 8:30 AM Friday (6 of 15 images on Dec 18, 3 of 12 on Dec 11). Those rows reach the site later but miss the Space poster.
+- Leader moved the Sunday first run from 7 PM to 5 PM Central. Friday was briefly set to 3 AM and put back to 8 AM the same evening, so late Space lobbies (often posted between 4:45 and 8:30 AM) make the poster.
+- The collection windows are unchanged. The Sunday first run waits for the collector to catch up before importing, at the latest until 6:30 PM.
+- The 9 AM / 8 PM backups add late screenshots to the site and finish anything the first run did not. They never post an event twice.
 
 ## 2026-12-22 — Claude takes over the import; unknown racers are new players
 

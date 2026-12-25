@@ -2,7 +2,9 @@ name: Publish owner roster changes
 
 on:
   schedule:
-    - cron: '3-58/5 * * * *'
+    # At most every 48 hours (2026-12-25 leader direction); run the workflow
+    # manually (workflow_dispatch) any time an immediate sync is wanted.
+    - cron: '0 3 */2 * *'
   workflow_dispatch:
   push:
     branches: [main]

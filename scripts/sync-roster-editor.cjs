@@ -24,7 +24,8 @@ async function main(){
   if(!rows.length){console.log('Roster queue is current at revision '+base.revision+'.');return;}
   const changes=rows.map((row,index)=>{
     if(row.revision!==base.revision+index+1)throw Error('Roster queue has a revision gap.');
-    return operation(row.operation);
+    // The day of the edit: only a race after it may move the member again.
+    return {...operation(row.operation),...(/^\d{4}-\d{2}-\d{2}$/.test(row.day||'')?{on:row.day}:{})};
   });
   const next={revision:rows.at(-1).revision,changes:base.changes.concat(changes)};
   create({rosterChanges:next}); // No commit unless the complete canonical release validates.

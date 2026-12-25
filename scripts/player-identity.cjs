@@ -2,6 +2,8 @@
 // Who is this name? (leader rule 2026-12-22)
 // 1. A known spelling, or a shortened / look-alike-letter version of exactly one
 //    known spelling, is that existing player.
+// 1b. A slight variation of one current member who is NOT in that event is that
+//    member (leader rule 2026-12-25). See variation() below.
 // 2. Anything else is a NEW player: it publishes as new and goes on the watch
 //    list (data/new-player-watch.json). It is never held back for being unknown.
 // 3. Later runs read replies in #Performance Statistics. When somebody says the
@@ -17,6 +19,27 @@ const squash=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const loose=s=>squash(s).replace(/[l1!|]/g,'i').replace(/0/g,'o').replace(/rn/g,'m').replace(/vv/g,'w');
 const core=s=>{const out=String(s).trim().replace(TAG,'');return squash(out)?out:String(s).trim();};
 const looksClan=s=>/^AV(?:[\s._\-/>#<|]|2[\s._\-]|S9)/i.test(String(s||'').trim());
+// Drop the season tag and a trailing country code: (S9)AV-Pablin, AV-jacko-TWN.
+const plain=s=>core(String(s).trim().replace(/^\(S\d+\)\s*/i,'').replace(ELLIPSIS,'')).replace(/[\s._-]+[A-Z]{2,3}$/,'');
+const letters=s=>loose(s);
+const SECOND=/^(?:\d+|20|mini|jr|alt|ii|two)$/;
+// 'sure'  - safe to treat as the same person once the member is known to be absent
+// 'maybe' - worth asking about: short names, or a "2"/"mini" that may be a second account
+function closeness(a,b){
+  if(a===b)return a.length>=3?'sure':'maybe';
+  const [s,l]=a.length<=b.length?[a,b]:[b,a];
+  if(s.length<3)return null;
+  if(l.startsWith(s)){
+    if(SECOND.test(l.slice(s.length)))return 'maybe';
+    return s.length>=5?'sure':s.length>=4?'maybe':null;
+  }
+  if(l.endsWith(s))return s.length>=5?'sure':'maybe';
+  const d=distance(a,b);
+  if(s.length>=6&&d/l.length<=.25)return 'sure';
+  let same=0;while(same<s.length&&a[same]===b[same])same++;
+  if(same>=6&&same/s.length>=.5)return 'sure'; // AV.Elgatotriste / AV.Elgatogordo
+  return s.length>=4&&d===1||s.length>=5&&d/l.length<=.34?'maybe':null;
+}
 function distance(a,b){
   const d=Array.from({length:a.length+1},(_,i)=>[i]);
   for(let j=1;j<=b.length;j++)d[0][j]=j;
@@ -72,7 +95,26 @@ function makeResolver({people,aliases,events}){
     }
     return [...scores].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).slice(0,3).map(x=>x[0]);
   }
-  return {resolve,similar,known,looksClan};
+  // The leader's rule: a slightly different spelling belongs to an existing member
+  // when that member is not already in the event. `free(player)` says whether
+  // somebody could be this racer: a current member who is absent from the event.
+  function variation(name,free){
+    const raw=plain(name),mine=letters(raw);if(!mine)return {player:null,maybe:[]};
+    const sure=new Map(),maybe=new Map();
+    for(const [spelling,players] of spellings){
+      if(ELLIPSIS.test(spelling))continue;
+      const other=letters(plain(spelling)),how=other&&closeness(mine,other);if(!how)continue;
+      for(const p of players){
+        if(!free(p))continue;
+        if(how==='sure')sure.set(p,spelling);else maybe.set(p,spelling);
+      }
+    }
+    const all=new Set([...sure.keys(),...maybe.keys()]);
+    // Two possible owners is a question for the leader, never a coin toss.
+    if(sure.size===1&&all.size===1)return {player:[...sure.keys()][0],maybe:[]};
+    return {player:null,maybe:[...all].sort()};
+  }
+  return {resolve,similar,variation,known,looksClan};
 }
 const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 function validateWatch(watch){
@@ -103,4 +145,4 @@ function watchChanges(watch){
     ?{kind:'link',name:p.name,target:p.renamedFrom}
     :{kind:'add',name:p.name,status:p.clan==='AVENGERS'?'Active':'AV2'});
 }
-module.exports={makeResolver,validateWatch,ignored,watchChanges,squash,loose,core,looksClan,distance,WATCH_DAYS};
+module.exports={makeResolver,closeness,validateWatch,ignored,watchChanges,squash,loose,core,looksClan,distance,WATCH_DAYS};

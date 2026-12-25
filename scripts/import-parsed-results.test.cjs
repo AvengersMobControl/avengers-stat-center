@@ -113,3 +113,33 @@ test('committed watch list is valid',()=>{
   validateWatch(require('../data/new-player-watch.json'));
   assert.throws(()=>watchChanges({schemaVersion:1,players:[{name:'A',clan:'Other',firstSeen:'2027-01-01',status:'watching'}]}));
 });
+test('a slight variation of an absent member is that member; of a racing member it is a question',()=>{
+  const img=(rows,n=1)=>shot(n,'piggyFlash1','2027-02-02T09:00:00-06:00',rows),W=world();
+  const one=plan([img([r(1,'AV-Alpha',900,100000,10000,10),r(2,'AV-GoldCreeps',800,90000,9000,9)])],{baseline:W});
+  assert.equal(one.look.length,0);assert.equal(only(one).add.length,2);
+  assert.deepEqual(one.newPlayers.map(p=>[p.name,p.renamedFrom]),[['AV-GoldCreeps','AV-ColdCreeps']]);
+  // The member is in the same event under the usual name, also on another screenshot.
+  const both=plan([img([r(1,'AV-ColdCreeps',900,100000,10000,10),r(2,'AV-GoldCreeps',800,90000,9000,9)])],{baseline:W});
+  assert.match(both.look[0].why,/AV-GoldCreeps: new name/);assert.equal(both.newPlayers.length,0);
+  const split=plan([img([r(1,'AV-ColdCreeps',900,100000,10000,10)]),img([r(2,'AV-GoldCreeps',800,90000,9000,9)],2)],{baseline:W});
+  assert.equal(split.newPlayers.length,0);
+  // Two new spellings of one member, and a short name: ask.
+  const two=plan([img([r(1,'AV-GoldCreeps',900,100000,10000,10),r(2,'AV-ColdCreepy',800,90000,9000,9)])],{baseline:W});
+  assert.equal(two.newPlayers.length,1);assert.match(two.look[0].why,/ask the leader: AV-ColdCreeps/);
+  assert.match(plan([img([r(1,'AV-Twin2',900,100000,10000,10)])],{baseline:W}).look[0].why,/ask the leader: AV-Twin/);
+  // The leader's word that somebody really is new always wins.
+  const forced=plan([img([r(1,'AV-GoldCreeps',900,100000,10000,10)])],{baseline:W,fixes:{new:['AV-GoldCreeps']}});
+  assert.equal(forced.newPlayers[0].renamedFrom,undefined);
+  // Somebody who left is never matched.
+  const gone=world();gone.projection={people:people.map(p=>p.name==='AV-ColdCreeps'?{...p,status:'Inactive'}:p)};
+  assert.match(plan([img([r(1,'AV-GoldCreeps',900,100000,10000,10)])],{baseline:gone}).look[0].why,/new name/);
+});
+test('real names: Elgatotriste is Elgatogordo, FLUID and known look-alikes are not merged',()=>{
+  const live=create({newPlayers:{schemaVersion:1,players:[]}}),names=live.projection.people.filter(p=>['Active','AV2'].includes(p.status)).map(p=>p.name);
+  const without=n=>Object.fromEntries(Object.entries(live.globals.AVENGERS_DATA.aliasMap).filter(([k])=>k!==n));
+  const v=(n,pool=names)=>makeResolver({people:pool.map(name=>({name})),aliases:without(n),events:[]}).variation(n,()=>true);
+  assert.equal(v('AV.Elgatotriste').player,'AV.Elgatogordo');
+  assert.deepEqual(v('AV-FLUID'),{player:null,maybe:[]});
+  for(const [n,like] of [['AV-FIREN','AV-FRIREN'],['AV-March','AV-MARCO'],['AV-OLI','AV-TheOli'],['AV-INFINITY','AV-TRINITY'],['AV-jacko-mini','AV-jacko']])
+    assert.equal(v(n,[like]).player,null,n);
+});

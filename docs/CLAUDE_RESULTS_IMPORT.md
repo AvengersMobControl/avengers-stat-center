@@ -58,13 +58,14 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
 
 - Give only the fields you are correcting. Copy text exactly as printed, rounded values included.
 - `new`: an unknown name whose spelling **and** printed AVENGERS / AV-2 tag you confirmed. `{"drop": true}` in `rows` if no such tag is printed (the reader sometimes invents one).
-- `same`: only when the *reader* misread a letter and the screenshot really shows the existing player's name. Never use it for "probably the same person".
+- `same`: only when the *reader* misread a letter and the screenshot really shows the existing player's name. Never use it for "probably the same person": section 4 handles variations.
 - `final`: a cropped screenshot you can see is a finished result. `events`: a second race of the same kind close to another one, after checking the scores really differ.
 - If a value cannot be read, leave the row held and tell the leader. Never guess. One held row never delays the others.
 
 ## 4. Unknown names are new players (leader rule 2026-12-22)
 
 1. **Same person, different spelling?** Known spellings, names the game shortens (`AV-FrankAbagn...`) and look-alike letters (I/l/1, O/0) resolve to the existing player automatically, only when exactly one player fits.
+   **A slight variation counts too (leader rule 2026-12-25)**, when that member is on the roster and not already in the event: AV.Elgatotriste is AV.Elgatogordo. The plan lists these under "MATCHED AS A NAME VARIATION". Tell the leader each one. If a held name says it "may be the same person", ask the leader; if he is not there, publish it as new with `new` and ask in the notification. `new` always wins over a match.
 2. **Otherwise they are new.** They publish straight away as a new player in the clan printed under their name and go on the watch list, `data/new-player-watch.json`. Being unknown is never a reason to hold a result. A leader roster edit always overrides the clan shown.
 3. **Welcome them in the write-up** and add one short line inviting a correction, for example: "Not actually new, just a new name? Reply here with who you were."
 4. **Next runs read the replies.** `node scripts/new-player-watch.cjs --list` shows who is being watched (14 days). For each, read #Performance Statistics with `check_posted_reports` from the welcome post onward (page until done; `replyToMessageId` shows which post a reply answers).
@@ -83,6 +84,20 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
 4. Wait for the Pages workflow on the merge commit to succeed, and check `release-manifest.json.sourceCommit` equals it. Then continue with posting.
 
 Authorization: `leader-standing-website-publication-2026-10-22`.
+
+## 6. Roster assignments and missing members (leader rule 2026-12-25)
+
+Run this after the import is applied, so the moves go out in the same PR. Run it even when there was nothing to import.
+
+1. **The leader's answers first.** Read the project doc `claude/roster-questions.md`. For each answer not yet applied: `node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left`. "No-show" changes nothing on the roster. If two names are one person, use `new-player-watch.cjs --rename`.
+2. `node scripts/roster-assign.cjs` shows the plan, `--apply` writes the moves to `data/roster-assignments.json`. Then run `node --test scripts/roster-assign.test.cjs`.
+   - A member goes to the clan they last raced for in Space, Big Pig or Flash. Somebody marked inactive who races again comes back.
+   - Kraken never moves anybody: line-ups mix the clans on purpose.
+   - Somebody who filled in for AVENGERS and is absent from a later race with all 50 places taken stays where they were.
+   - A leader edit newer than the race wins. Never edit `data/roster-changes.json` by hand; use `--set`.
+3. **Ask about everyone under "ASK THE LEADER"**, except names already waiting or answered in the project doc for that same absence. Ask again only if they raced since and went missing again. One short question in the notification: no-show, in AV-2 now, or gone from both clans? A new name in the same race may be one of them, so ask that too.
+4. Record new questions, with the date, in the project doc. Questions and answers stay out of this public repo.
+5. Report every move by name.
 
 ## Rules the importer enforces
 

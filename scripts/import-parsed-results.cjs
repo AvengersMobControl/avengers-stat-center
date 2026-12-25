@@ -133,6 +133,28 @@ function plan(images,{baseline,fixes={},ignore=[]}){
     const date=id.split('|')[1];
     target(id,()=>({kind:shot.kind,date,prior:old(id)})).shots.push(shot);
   }
+  // Who is already in each event, so a variation is only matched to someone absent.
+  // Every name read counts, including rows that are held for another reason.
+  const present=new Map(),withName=new Map();
+  for(const t of targets.values()){
+    const players=new Set((t.prior?.rows||[]).map(r=>r.player).filter(Boolean));
+    for(const s of t.shots)for(const r of s.rows){
+      const p=who(r);if(p)players.add(p);
+      if(!withName.has(r.name))withName.set(r.name,new Set());withName.get(r.name).add(t.id);
+    }
+    present.set(t.id,players);
+  }
+  const current=p=>['Active','AV2'].includes(status.get(p));
+  const guesses=new Map(),taken=new Map();
+  const variation=name=>{
+    if(!guesses.has(name)){
+      const v=resolver.variation(name,p=>current(p)&&![...(withName.get(name)||[])].some(id=>present.get(id).has(p)));
+      // Two new spellings for one member: at most one is right, so ask.
+      if(v.player&&taken.has(v.player))guesses.set(name,{player:null,maybe:[v.player]});
+      else{if(v.player)taken.set(v.player,name);guesses.set(name,v);}
+    }
+    return guesses.get(name);
+  };
   // ---- 3. Merge screenshots into lobbies and check every row -------------
   const fresh=new Map(),out=[];
   for(const t of targets.values()){
@@ -239,12 +261,21 @@ function plan(images,{baseline,fixes={},ignore=[]}){
           const name=same[r.name]||r.name;
           if(res.how==='shortened-name-ambiguous'||res.how==='new-shortened'){
             problems.push(res.how==='new-shortened'?'new name is shortened by the game; need the full name':'shortened name fits several players ('+res.candidates.join(', ')+')');
+          }else if(!confirmNew.has(name)&&variation(name).player){
+            // A slightly different spelling of a member who is not in this event.
+            // Kept as its own watch entry, so --undo can split it again.
+            player=name;
+            const f=fresh.get(name)||{name,clan,firstSeen:t.date,firstEvent:t.id,similar:[],renamedFrom:variation(name).player};
+            if(t.date<f.firstSeen){f.firstSeen=t.date;f.firstEvent=t.id;}
+            fresh.set(name,f);
           }else if(!confirmNew.has(name)){
             // Only the SPELLING is checked by eye; being unknown is not a reason to hold.
-            problems.push('new name: on the screenshot, check the spelling and that '+clan+' is printed under it, then list it under "new"'+(res.candidates?.length?' (or "same" if it is a misread of '+res.candidates.join(' / ')+')':''));
+            problems.push('new name: on the screenshot, check the spelling and that '+clan+' is printed under it, then list it under "new"'+
+              (variation(name).maybe.length?' (not in this event and may be the same person, so ask the leader: '+variation(name).maybe.join(' / ')+')':'')+
+              (res.candidates?.length?' (or "same" if it is a misread of '+res.candidates.join(' / ')+')':''));
           }else{
             player=name;
-            const f=fresh.get(name)||{name,clan,firstSeen:t.date,firstEvent:t.id,similar:res.candidates||[]};
+            const f=fresh.get(name)||{name,clan,firstSeen:t.date,firstEvent:t.id,similar:[...new Set([...variation(name).maybe,...(res.candidates||[])])]};
             if(t.date<f.firstSeen){f.firstSeen=t.date;f.firstEvent=t.id;}
             fresh.set(name,f);
           }
@@ -308,7 +339,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
   return {events:out,look,notes,newPlayers:[...fresh.values()],images:new Map(images.map(i=>[i.image_sha256,i]))};
 }
 // Build each update through the same gates a hand review uses.
-function build(result,{baseline,current,watch}){
+function build(result,{baseline,current,watch,today=centralDay(Date.now())}){
   let updates=current;const pots={},digests=[];
   const setIds=new Map();
   for(const e of baseline.ledger.events)if(e.kind==='flash'&&e.metadata?.setId)setIds.set(monday(e.date),e.metadata.setId);
@@ -339,7 +370,8 @@ function build(result,{baseline,current,watch}){
   }
   const names=new Set(watch.players.map(p=>p.name.toLowerCase()));
   const players=watch.players.concat(result.newPlayers.filter(p=>!names.has(p.name.toLowerCase()))
-    .map(p=>({name:p.name,clan:p.clan,firstSeen:p.firstSeen,firstEvent:p.firstEvent,status:'watching',...(p.similar.length?{similar:p.similar}:{})})));
+    .map(p=>({name:p.name,clan:p.clan,firstSeen:p.firstSeen,firstEvent:p.firstEvent,
+      ...(p.renamedFrom?{status:'renamed',renamedFrom:p.renamedFrom,how:'variation',resolvedOn:today}:{status:'watching'}),...(p.similar.length?{similar:p.similar}:{})})));
   return {updates,pots,watch:validateWatch({...watch,players}),digests};
 }
 function report(result){
@@ -347,7 +379,10 @@ function report(result){
   for(const {summary:s} of result.events)if(s.adding||s.isNew)lines.push((s.isNew?'NEW ':'ADD ')+s.event+': +'+s.adding+' rows ('+s.AVENGERS+' AVENGERS, '+s['AV-2']+' AV-2, '+
     s.sparks.toLocaleString('en-US')+' Sparks); site had '+s.alreadyOnSite+'; lobbies '+(s.lobbies.join(', ')||'none'));
   if(!lines.length)lines.push('Nothing new to import.');
-  if(result.newPlayers.length)lines.push('','NEW PLAYERS',...result.newPlayers.map(p=>'  '+p.name+' ('+p.clan+', '+p.firstEvent+')'+(p.similar.length?' - similar to '+p.similar.join(', '):'')));
+  const matched=result.newPlayers.filter(p=>p.renamedFrom),brandNew=result.newPlayers.filter(p=>!p.renamedFrom);
+  if(matched.length)lines.push('','MATCHED AS A NAME VARIATION (tell the leader; undo with new-player-watch.cjs --undo "NAME")',
+    ...matched.map(p=>'  '+p.name+' = '+p.renamedFrom+' ('+p.clan+', '+p.firstEvent+')'));
+  if(brandNew.length)lines.push('','NEW PLAYERS',...brandNew.map(p=>'  '+p.name+' ('+p.clan+', '+p.firstEvent+')'+(p.similar.length?' - similar to '+p.similar.join(', '):'')));
   if(result.look.length){
     lines.push('','LOOK AT THESE SCREENSHOTS (rows held, not imported)');
     const shots=new Map();for(const l of result.look){if(!shots.has(l.image))shots.set(l.image,[]);shots.get(l.image).push(l);}

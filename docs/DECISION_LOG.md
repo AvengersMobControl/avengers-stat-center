@@ -1,3 +1,14 @@
+## 2026-12-25 — Name variations, automatic roster assignments, questions about absent members
+
+Leader: recognize slight variations of the same name if that person is not already in that event; manage roster assignments from who races where; ask whether missing people are no-shows or have left the clans.
+
+- **Variations.** An unknown name close to exactly one current member who is absent from the event is linked to that member (`variation()` in `scripts/player-identity.cjs`). Checked against the past: of 59 real spellings members have used, 34 matched, 9 became a question, 16 look nothing alike, and none went to the wrong person. Of 209 newcomers in the site's history, it would have linked three, each to a near-identical name (Elgatotriste/Elgatogordo, AV2-MayyaZ/MayyaZ, AV-(SP)gaby/AV-spGABY), and asked about three.
+- AV.Elgatotriste is AV.Elgatogordo (leader, 2026-12-25).
+- **Roster.** `scripts/roster-assign.cjs` writes `data/roster-assignments.json`. Each move is placed after the leader edits that existed at the time, so later edits win. Roster-editor edits now carry their date.
+- **First moves:** AV-Brisket, AV-Pablin and AV-SiFra to AVENGERS (Big Pig Dec 24); AV-SB to AV-2 (AV-2 Flash, week of Dec 21).
+- Nine AV-2 members who raced for AVENGERS earlier in December were not moved: they were not among the 50 in the Dec 24 Big Pig.
+- Absent members are only ever asked about.
+
 ## 2026-12-25 — Site upgrades (leader: "Do em all")
 
 - **Phone layout.** Page artwork moves beside the page title on phones, so it no longer covers controls or text; on desktop the Overview art sits in the banner. Compact leaderboards show rank, name and score on one line. The roster selector is now visible on phones, so AV-2 members can switch.

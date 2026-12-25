@@ -5,8 +5,10 @@ Leader direction 2026-12-22: ChatGPT no longer imports results. The Vercel colle
 | Step | Who | When (Central) |
 | --- | --- | --- |
 | Collect and machine-read screenshots | Vercel cron (`api/discord/result-intake*.js`) | Fri 2:15–7:30 AM, Sun 4:00–6:30 PM |
-| Import → website → posters → Discord | Claude scheduled task | Fri 8 AM, Sun 7 PM |
-| Same job again, only if the first one did not finish | Claude backup task | Fri 9 AM, Sun 8 PM |
+| Import → website → posters → Discord | Claude scheduled task (first run) | Fri 3 AM, Sun 5 PM |
+| Catch-up: late screenshots, or a first run that did not finish | Claude backup task | Fri 9 AM, Sun 8 PM |
+
+The first run starts while the collector is still working (leader set these times 2026-12-24). It waits until every channel of the window has been scanned (`channel_checkpoints`, key `window:<friday|sunday>-<date>:<channel>`, `last_scan_complete`) and no verified original from the last 9 days is still unread, checking every 10 minutes, at the latest until Fri 5:30 AM / Sun 6:30 PM. The catch-up run stops at once when nothing new was read and everything is posted. Late results go onto the site; an event that was already posted does not get a second post.
 
 ## 1. Export the reads
 

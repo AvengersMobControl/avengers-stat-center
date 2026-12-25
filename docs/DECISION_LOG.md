@@ -1,3 +1,9 @@
+## 2026-12-24 — Earlier runs: Friday 3 AM, Sunday 5 PM
+
+- Leader moved the first runs from Friday 8 AM / Sunday 7 PM to Friday 3 AM / Sunday 5 PM Central. The collection windows are unchanged, so the first run waits for the collector to catch up before importing (latest Friday 5:30 AM / Sunday 6:30 PM).
+- The 9 AM / 8 PM backups are now catch-up runs: they add late screenshots to the site and finish anything the first run did not. They never post an event twice.
+- Known trade-off: Space lobbies are often posted between 4:45 and 8:30 AM Friday (6 of 15 images on Dec 18, 3 of 12 on Dec 11). Those rows reach the site later but miss the Space poster.
+
 ## 2026-12-22 — Claude takes over the import; unknown racers are new players
 
 Leader: every automatic ChatGPT pull has failed (it keeps creating new scheduled tasks that run in Instant mode), and unrecognized participants should be treated as new, with the bot then checking the channel for anyone saying the "new" person is somebody who changed their name.

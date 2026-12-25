@@ -41,7 +41,8 @@ async function catalog(withLedger){
   return {published:revision(manifest.rosterRevision??0),people:projection.people,aliases,ledger};
 }
 async function pending(sql,after){
-  return sql`SELECT revision, operation FROM avengers_identity_private.roster_editor_changes
+  return sql`SELECT revision, operation, to_char(submitted_at AT TIME ZONE 'America/Chicago','YYYY-MM-DD') AS day
+    FROM avengers_identity_private.roster_editor_changes
     WHERE revision > ${after} ORDER BY revision ASC LIMIT 401`;
 }
 function state(cat,rows){

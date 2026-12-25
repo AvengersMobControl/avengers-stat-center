@@ -47,7 +47,7 @@ jobs:
       - name: Guarded native result release handoff
         run: node --test scripts/guarded-result-handoff.test.cjs
       - name: Machine-read results import and new-player rule
-        run: node --test scripts/import-parsed-results.test.cjs
+        run: node --test scripts/import-parsed-results.test.cjs scripts/roster-assign.test.cjs
       - name: Unit test suite
         run: >-
           node --test

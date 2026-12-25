@@ -1,6 +1,12 @@
 # AVENGERS Mob Control — Agent Operating Instructions
 
-## December 22, 2026 — LATEST: Claude imports; unknown names are new players
+## December 25, 2026 — LATEST: name variations and roster assignments
+
+- **A slight variation of a member's name is that member, if they are not already in that event.** The importer links it by itself (`how: variation` in `data/new-player-watch.json`, reversible with `--undo`) and lists it for the leader. Two possible members, short names, or a "2" / "mini" that could be a second account are questions, not links. This replaces the Nov 20 line against inferring identity from similar spelling. AV-OLI and AV-TheOli stay two people.
+- **Claude keeps roster assignments current** from the clan each member last raced for: `node scripts/roster-assign.cjs`, runbook section 6. A newer leader edit always wins. Kraken never moves anybody.
+- **Absent members are a question for the leader:** no-show, in AV-2 now, or gone from both clans? Never mark anybody as gone, and never move anybody only for being absent, without the leader's answer.
+
+## December 22, 2026 — Claude imports; unknown names are new players
 
 - **ChatGPT no longer imports results** and must not create scheduled tasks for this project. The Vercel collector reads the screenshots; Claude's Friday 8 AM / Sunday 5 PM runs import them, publish the site and post to Discord. Runbook: `docs/CLAUDE_RESULTS_IMPORT.md`. This replaces the 2026-11-01 "ChatGPT imports, Claude posts" split and every later instruction that gives the import to ChatGPT. Collection windows, Kraken manual-only, AV-2 pool and Discord posting rules are unchanged.
 - **Unrecognized participants are treated as NEW players** and published, not held. They go on `data/new-player-watch.json`, and later runs read replies in #Performance Statistics to see whether somebody says the "new" player is an existing member who changed their name. This replaces the parts of the 2026-11-20 rule below that hold unknown identities or need leader confirmation first. The leader still gets the list of new names and of every link made.

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "moves": [
+    {
+      "name": "AV-SB",
+      "status": "AV2",
+      "afterRevision": 44,
+      "date": "2026-12-21",
+      "basis": "raced",
+      "event": "flash|2026-12-25|av2pool"
+    },
+    {
+      "name": "AV-Brisket",
+      "status": "Active",
+      "afterRevision": 44,
+      "date": "2026-12-24",
+      "basis": "raced",
+      "event": "piggy|2026-12-24"
+    },
+    {
+      "name": "AV-Pablin",
+      "status": "Active",
+      "afterRevision": 44,
+      "date": "2026-12-24",
+      "basis": "raced",
+      "event": "piggy|2026-12-24"
+    },
+    {
+      "name": "AV-SiFra",
+      "status": "Active",
+      "afterRevision": 44,
+      "date": "2026-12-24",
+      "basis": "raced",
+      "event": "piggy|2026-12-24"
+    }
+  ]
+}

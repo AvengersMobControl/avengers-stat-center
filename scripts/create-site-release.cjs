@@ -5,6 +5,7 @@ const {migrate,copy,number}=require('./migrate-event-ledger.cjs');
 const {apply,project,canonical,normalize}=require('./event-projection-core.cjs');
 const {applyChanges}=require('../server/roster-changes.cjs');
 const {watchChanges}=require('./player-identity.cjs');
+const {interleave,validateAssignments}=require('./roster-assign.cjs');
 const sum=(rs,key)=>rs.reduce((s,r)=>s+(number(r[key])||0),0);
 const average=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
 function numberedFlashSetIds(events){
@@ -104,7 +105,8 @@ function refreshHistoricalPayouts(ledger){
 }
 function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approved-event-updates.json'),'utf8')).updates,
   rosterChanges=JSON.parse(fs.readFileSync(path.join(root,'data/roster-changes.json'),'utf8')),
-  newPlayers=JSON.parse(fs.readFileSync(path.join(root,'data/new-player-watch.json'),'utf8'))}={}){
+  newPlayers=JSON.parse(fs.readFileSync(path.join(root,'data/new-player-watch.json'),'utf8')),
+  assignments=JSON.parse(fs.readFileSync(path.join(root,'data/roster-assignments.json'),'utf8'))}={}){
   const legacy=load(),migration=migrate(legacy);
   // Leader-confirmed identity: TheBoss; Kira and LoveKira are historical aliases.
   const aliases={...migration.aliases};
@@ -157,14 +159,22 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
   const hasCutover=rosterChanges.changes.length>=rosterEditorCutover &&
     rosterChanges.changes[rosterEditorCutover-1]?.kind==='status' &&
     rosterChanges.changes[rosterEditorCutover-1]?.name==='IrmaFerkengerd';
+  // Leader rule 2026-12-25: a member belongs to the clan they last raced for. Each
+  // move sits after the owner edits that existed when it was made, so a later
+  // owner edit still wins.
+  const ownerChanges=interleave(rosterChanges.changes,validateAssignments(assignments).moves);
   const effectiveChanges=hasCutover?[
     ...rosterChanges.changes.slice(0,rosterEditorCutover),
     ...leaderNov27Corrections,
-    ...rosterChanges.changes.slice(rosterEditorCutover)
-  ]:rosterChanges.changes;
+    ...ownerChanges.slice(rosterEditorCutover)
+  ]:ownerChanges;
   // Leader rule 2026-12-22: unrecognized participants are new players, and are
   // linked to an existing profile if the channel says they only changed name.
   const newPlayerChanges=watchChanges(newPlayers);
+  // A link or a move needs its member to exist, also in builds with few events.
+  // First in the list, so any fuller record of the same member replaces it.
+  candidates.unshift(...[...newPlayers.players.filter(p=>p.status==='renamed').map(p=>p.renamedFrom),
+    ...assignments.moves.map(m=>m.name)].map(name=>({name,status:'Inactive'})));
   const managed=applyChanges(candidates,aliases,[...newPlayerChanges,...effectiveChanges]);
   Object.assign(aliases,managed.aliases);
   const resolve=n=>canonical(n,aliases);

@@ -7,6 +7,12 @@
 - **My stats:** a member picks their name once; it is remembered only in that browser (`localStorage`). **Share card** draws a PNG in the browser; nothing is uploaded.
 - **Council check-in** (`/api/council-checkin`): private, on the Vercel site only. Open to the roster owner and to live server members with the Council role, checked on every request. "None" means nothing recorded, not proof of absence; members new to a clan or racing for the other clan are not counted as missing. Needs two event types down 25% against the clan average to list someone as trending down.
 
+## 2026-12-25 — Members-only clips (built, not switched on)
+
+- Leader asked for a video index only server members can see, narrowed by stats. Built at `/api/clips`; see `docs/CLIPS.md`.
+- Videos go in a private Vercel Blob store rather than Cloudflare R2: no new account, and the project's existing hosting signs the expiring links.
+- Clips link to published results instead of copying scores, so later corrections and renames show up on their own.
+
 ## 2026-12-24 — First runs: Friday 8 AM, Sunday 5 PM
 
 - Leader moved the Sunday first run from 7 PM to 5 PM Central. Friday was briefly set to 3 AM and put back to 8 AM the same evening, so late Space lobbies (often posted between 4:45 and 8:30 AM) make the poster.

@@ -335,6 +335,7 @@ tbody tr:last-child td{border-bottom:0}
         <button class="nav-btn" data-page="records"><span>🏆</span> Records</button>
         <button class="nav-btn" data-page="achievements"><span>🏅</span> Achievements</button>
         <button class="nav-btn" data-page="weeklyRecap"><span>📰</span> Weekly Recap</button>
+        <a class="nav-btn" style="text-decoration:none" href="https://avengers-stat-center.vercel.app/api/clips"><span>🎬</span> Clips</a>
       </nav>
 
       <div class="sidebar-foot">
@@ -2769,7 +2770,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
   }
 
   // Events
-  $$('.nav-btn').forEach(b=>b.addEventListener('click',()=>{state.page=b.dataset.page;renderPage();}));
+  $$('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>{state.page=b.dataset.page;renderPage();}));
   $('#globalStatusFilter').addEventListener('change',e=>{state.status=e.target.value;renderPage();});
   $('#piggyTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;state.piggyView=b.dataset.view;$$('#piggyTabs button').forEach(x=>x.classList.toggle('active',x===b));renderPiggy();});
   $('#spaceTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;state.spaceView=b.dataset.view;$$('#spaceTabs button').forEach(x=>x.classList.toggle('active',x===b));renderSpace();});

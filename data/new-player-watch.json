@@ -35,6 +35,20 @@
       "firstEvent": "flash|2026-12-22|3",
       "status": "confirmed-new",
       "resolvedOn": "2026-12-23"
+    },
+    {
+      "name": "AV.Elgatotriste",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-24",
+      "firstEvent": "piggy|2026-12-24",
+      "status": "watching"
+    },
+    {
+      "name": "AV-FLUID",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-24",
+      "firstEvent": "piggy|2026-12-24",
+      "status": "watching"
     }
   ]
 }

@@ -4,7 +4,8 @@
 
 - The Council gets a post about poor performances after each results post, not a copy of it. The bot does this itself.
 - **Do not ask the leader who is missing.** The bot sends him one DM with buttons. Runs apply his "same person" answers (runbook section 6). This wins over any older rule or task text that says to ask.
-- AV-2 screenshots are collected every hour. Always import AV-2 rows, also for events already on the site.
+- **AV-3** (status `AV3`) is our clan for inactive members. It never has results; never ask about, chase or flag anybody in it.
+- AV-2 screenshots are collected with the main runs and six hours later. Always import AV-2 rows, also for events already on the site.
 
 ## December 27, 2026 — Council server updates
 

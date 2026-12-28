@@ -14,7 +14,7 @@
   const weekStart=date=>{const d=new Date(date+'T12:00:00Z');return addDays(date,-((d.getUTCDay()+6)%7));};
   const rangeLabel=start=>dateLabel(start)+' – '+dateLabel(addDays(start,6));
   const statusNorm=s=>String(s||'').toLowerCase().replace(/[-\s]/g,'');
-  const statusBadge=s=>'<span class="status '+(statusNorm(s)==='active'?'active':statusNorm(s)==='av2'?'av2':'inactive')+'">'+esc(s==='AV2'?'AV-2':s||'Inactive')+'</span>';
+  const statusBadge=s=>'<span class="status '+(statusNorm(s)==='active'?'active':statusNorm(s)==='av2'?'av2':s==='AV3'?'av3':'inactive')+'">'+esc(s==='AV2'?'AV-2':s==='AV3'?'AV-3':s||'Inactive')+'</span>';
   const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''));
   const clanName=s=>{const k=String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');return k==='av2'?'AV-2':k==='avengers'||k==='av'?'AVENGERS':null;};
   const scoreLabel=(kind,value)=>kind==='space'?num(value,1)+'B':kind==='kraken'?num(value,1):num(value);

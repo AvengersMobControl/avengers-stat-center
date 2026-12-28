@@ -1,7 +1,7 @@
 'use strict';
 
 const options='<option value="">Select a status</option><option value="Active">AVENGERS</option>'+
- '<option value="AV2">AV-2</option><option value="Inactive">Inactive</option>';
+ '<option value="AV2">AV-2</option><option value="AV3">AV-3 (on a break)</option><option value="Inactive">Inactive</option>';
 function memberPicker(id, name, label){
   return '<label for="'+id+'-search">Search '+label.toLowerCase()+'</label>'+
     '<input type="search" id="'+id+'-search" data-member-search placeholder="Type part of a name" autocomplete="off" aria-controls="'+id+'">'+
@@ -38,7 +38,7 @@ function browser(){
   const feedback=document.getElementById('feedback');
   const forms=[...document.querySelectorAll('form')];
   const controls=forms.map(form=>form.querySelector('fieldset'));
-  const statusLabel={Active:'AVENGERS',AV2:'AV-2',Inactive:'Inactive',Unassigned:'Unassigned'};
+  const statusLabel={Active:'AVENGERS',AV2:'AV-2',AV3:'AV-3',Inactive:'Inactive',Unassigned:'Unassigned'};
   const pickers=[...document.querySelectorAll('[data-member-search]')].map(search=>{
     const select=document.getElementById(search.getAttribute('aria-controls'));
     return {search,select,matches:select.nextElementSibling};

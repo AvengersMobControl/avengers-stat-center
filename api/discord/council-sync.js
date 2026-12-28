@@ -1,7 +1,8 @@
 'use strict';
 /**
  * Council server updates and roster questions (leader 2026-12-27 and 2026-12-28), run by a
- * Vercel cron once an hour (more often would keep the database awake all day):
+ * Vercel cron four times a day (9:07 AM, 1:07, 5:07 and 11:07 PM Central, an hour later in
+ * summer), because every run wakes the database:
  *  - three hours after a results post, who fell short in that event and who is sliding;
  *  - a roster update when members join, move or leave;
  *  - the weekly check-in, Mondays from 9 AM Central;
@@ -76,10 +77,11 @@ async function readReplies(state,channel,{sql,call}){
   await sql('UPDATE '+S+'.state SET last_message_id=$1',[newest]);
   return kept;
 }
-async function published(doFetch=fetch){
-  const get=async f=>{const r=await doFetch(PAGES+f,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Published results are unavailable.');return r.json();};
+async function readSite(doFetch=fetch){
+  let published=null;
+  const get=async f=>{const r=await doFetch(PAGES+f,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Published results are unavailable.');if(f==='release-manifest.json')published=Date.parse(r.headers.get('last-modified'))||null;return r.json();};
   const manifest=await get('release-manifest.json');
-  return {version:manifest.version,async load(){
+  return {version:manifest.version,published,async load(){
     const [projection,aliases]=[await get(manifest.exports.projection),await get(manifest.exports.identityAliases)];
     if(projection.version!==manifest.version||aliases.version!==manifest.version)throw Error('The site is updating.');
     return {projection:projection.data,aliases:aliases.data};
@@ -91,11 +93,12 @@ async function queueReports(state,{sql,call,site,now,data,step}){
   if(state.seen_version!==site.version){
     await sql('UPDATE '+S+'.state SET seen_version=$1,seen_at=now()',[site.version]);state.seen_version=site.version;state.seen_at=now;
   }
-  const settled=now-new Date(state.seen_at)>=SETTLE_MINUTES*60000;
+  // The site says when it was published, so an update need not wait for a second run.
+  const since=Math.min(new Date(state.seen_at),site.published||Infinity),settled=now-since>=SETTLE_MINUTES*60000;
   const checkinKey='checkin|'+clock.date,checked=site.version+'|'+clock.date;
   const checkinDue=clock.weekday==='Mon'&&clock.hour>=9&&!(await sql('SELECT 1 FROM '+S+'.outbox WHERE dedupe_key=$1',[checkinKey])).length;
   const rosterDue=settled&&state.posted_version!==site.version;
-  const questionsDue=settled&&clock.hour>=9&&clock.hour<=20&&state.questions_checked!==checked;
+  const questionsDue=clock.hour>=9&&clock.hour<=20&&state.questions_checked!==checked;
   const races=await sql(RACES,[state.copy_results_from]);
   if(!checkinDue&&!rosterDue&&!questionsDue&&!races.length)return;
   const {projection,aliases}=await site.load();
@@ -146,7 +149,7 @@ module.exports=async function handler(req,res){
   if(req.method!=='GET'||env.VERCEL_ENV!=='production'||!authorized(req.headers?.authorization,env.CRON_SECRET))return res.status(404).json({ok:false});
   try{
     const {neon}=require('@neondatabase/serverless'),db=neon(env.AVENGERS_DISPATCH_DATABASE_URL);
-    return res.status(200).json(await run({sql:(q,p=[])=>db.query(q,p),call:discord(env.DISCORD_BOT_TOKEN),env,site:published,
+    return res.status(200).json(await run({sql:(q,p=[])=>db.query(q,p),call:discord(env.DISCORD_BOT_TOKEN),env,site:readSite,
       saveEdit:(change,member,key)=>require('../roster-editor.js').queueEdit(change,member,key,env)}));
   }catch(e){console.error('[council-sync]',String(e?.message).slice(0,120));return res.status(503).json({ok:false});}
 };

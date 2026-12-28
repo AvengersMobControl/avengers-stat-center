@@ -224,7 +224,7 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
   // Display exactly one surviving row per canonical player. Retain sourceName
   // for private audit/provenance, but never offer retired aliases as players.
   const canonicalRoster=new Map();
-  const statusRank={Active:3,AV2:2,Unassigned:1,Inactive:0};
+  const statusRank={Active:4,AV2:3,AV3:2,Unassigned:1,Inactive:0};
   for(const row of R.rows){
     const name=resolve(row.profileName||row.name),prior=canonicalRoster.get(name);
     const retiredLabels=new Set(['AV-#ZOLISTAR','AV-Adiagrion','AV-BXI','AV-FenXistentiel','AV-Frenchie(-4)','AV-J-Zo','AV-JustSomeGuy']);

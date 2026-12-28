@@ -107,6 +107,7 @@ tbody tr:last-child td{border-bottom:0}
 .status{display:inline-flex;padding:3px 7px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.03em}
 .status.active{background:rgba(95,226,139,.12);color:#7cf1a2}
 .status.av2{background:rgba(255,211,92,.12);color:#ffda72}
+.status.av3{background:rgba(122,190,255,.12);color:#9ccbff}
 .status.inactive{background:rgba(145,165,191,.10);color:#8294aa}
 .metric-bar{position:relative;min-width:110px}
 .metric-bar::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:var(--w,0%);border-radius:4px;background:linear-gradient(90deg,rgba(88,225,143,.24),rgba(88,225,143,.06));z-index:0}
@@ -593,11 +594,12 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
     const x=String(s||'').toLowerCase().replace(/[-\s]/g,'');
     if(x==='active') return 'active';
     if(x==='av2') return 'av2';
+    if(x==='av3') return 'av3'; // our clan for inactive members; it has no results of its own
     return 'inactive';
   }
   function statusLabel(s){
     const n=statusNorm(s);
-    return n==='active'?'Active':n==='av2'?'AV-2':'Inactive';
+    return {active:'Active',av2:'AV-2',av3:'AV-3'}[n]||'Inactive';
   }
   function statusBadge(s,name=''){
     if(canonicalPlayerName(name).toLowerCase()==='av-lucky') return '<span class="status inactive notranslate" translate="no" title="Clan-confirmed cheating; historical results retained">inactive-cheater</span>';
@@ -1813,6 +1815,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
         <div class="segmented" id="rosterTabs">
           <button data-roster="active">AVENGERS</button>
           <button data-roster="av2">AV-2</button>
+          <button data-roster="av3">AV-3</button>
           <button data-roster="kraken" class="active">🐙 Kraken</button>
           <button data-roster="all">All Members</button>
         </div>
@@ -2032,6 +2035,9 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
     }else if(target==='av2'){
       label='AV-2';
       rows=rosterRows.filter(r=>statusNorm(r.status)==='av2').map(r=>materialize(r.name));
+    }else if(target==='av3'){
+      label='AV-3';
+      rows=rosterRows.filter(r=>statusNorm(r.status)==='av3').map(r=>materialize(r.name));
     }else if(target==='kraken'){
       // Independent in-game membership list. Do NOT update primary clan statuses.
       label='Kraken';
@@ -2155,6 +2161,8 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
       ? 'Current membership reflects approved roster changes since the Oct 15 screenshot baseline; former members remain in tracked history.'
       : target==='active'
         ? `${rows.length} current AVENGERS members. Membership reflects approved updates; Oct 15 snapshot values remain separate.`
+        : target==='av3'
+        ? `${rows.length} member${rows.length===1?'':'s'} on a break in AV-3. Totals are from AVENGERS and AV-2.`
         : `${rows.length} current AV-2 members. Membership reflects approved transfers and additions.`;
 
     root.innerHTML=`
@@ -2162,6 +2170,7 @@ window.AVENGERS_DATA = {"meta":{"title":"AVENGERS Stat Center","generated":"2026
         <div class="segmented" id="rosterTabs">
           <button data-roster="active" class="${target==='active'?'active':''}">AVENGERS</button>
           <button data-roster="av2" class="${target==='av2'?'active':''}">AV-2</button>
+          <button data-roster="av3" class="${target==='av3'?'active':''}">AV-3</button>
           <button data-roster="kraken" class="${target==='kraken'?'active':''}">🐙 Kraken</button>
           <button data-roster="all" class="${target==='all'?'active':''}">All Members</button>
         </div>

@@ -90,6 +90,7 @@ tbody tr:last-child td{border-bottom:0}
 .status{display:inline-flex;padding:3px 7px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.03em}
 .status.active{background:rgba(95,226,139,.12);color:#7cf1a2}
 .status.av2{background:rgba(255,211,92,.12);color:#ffda72}
+.status.av3{background:rgba(122,190,255,.12);color:#9ccbff}
 .status.inactive{background:rgba(145,165,191,.10);color:#8294aa}
 .metric-bar{position:relative;min-width:110px}
 .metric-bar::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:var(--w,0%);border-radius:4px;background:linear-gradient(90deg,rgba(88,225,143,.24),rgba(88,225,143,.06));z-index:0}

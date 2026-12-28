@@ -1,3 +1,9 @@
+## 2026-12-28 — AV-3, and fewer background checks
+
+- **AV-3 (leader)** is the clan for inactive members. It is its own roster status (`AV3`) with its own Rosters tab, badge and roster-editor choice. AV-3 never has results. Its members keep their history and rating like past members, and do not count for current-member ranks or crowns. Only the leader (or his DM answer) puts somebody there; racing again brings them back. First members: AV-Jess-PT and AV-JAMO.
+- **AV-2 screenshots (leader):** no longer hourly. Checked just before the main results runs and once more six hours later: Friday 7:50 AM and 1:50 PM, Sunday 4:50 PM and 10:50 PM Central.
+- The Council job runs four times a day instead of hourly: every run wakes the database for five minutes.
+
 ## 2026-12-28 — Council lowlights, roster questions by DM, hourly AV-2 collection
 
 - **Council posts (leader):** no copies of results posts. Three hours after each AVENGERS results post, the Council gets its own: who missed the clan minimum, who is at least 40% under their usual, who is sliding (same yardstick as the check-in), who is behind the league average, and who had no result. A slow event for the whole clan is not held against anyone. If the clan rules change, update `RULES` in `server/event-lowlights.cjs`.

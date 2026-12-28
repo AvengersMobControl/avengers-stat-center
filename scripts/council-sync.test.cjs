@@ -6,7 +6,7 @@ const {bullets}=require('../server/council-text.cjs');
 const {analyse,lowlights,leagueStart}=require('../server/event-lowlights.cjs');
 const questions=require('../server/roster-questions.cjs');
 const {queueEdit}=require('../api/roster-editor.js');
-const {collect}=require('../api/discord/av2-intake.js');
+const {collect,due}=require('../api/discord/av2-intake.js');
 const {create}=require('./create-site-release.cjs');
 const COUNCIL='222222222222222222',MAIN='111111111111111111',CH='333333333333333333';
 const people=o=>({people:Object.entries(o).map(([name,status])=>({name,status})),events:[]});
@@ -108,7 +108,13 @@ test('an answer becomes one roster edit, however often it is saved',async()=>{
   assert.equal(await queueEdit(edit,'111111111111111111','k2',{},{sql,load}),'already so');assert.equal(saved.length,1);
   await assert.rejects(queueEdit(edit,'x','k',{},{sql,load}),/Unknown member/);
 });
-test('the hourly AV-2 check starts with the newest posts and stops when it has caught up',async()=>{
+test('AV-2 is checked with the main results and six hours later, summer and winter',()=>{
+  const at=(...t)=>t.map(x=>due(new Date(x)));
+  assert.deepEqual(at('2027-01-08T13:50Z','2027-01-08T19:50Z','2027-01-10T22:50Z','2027-01-11T04:50Z'),[true,true,true,true]);
+  assert.deepEqual(at('2027-01-08T12:50Z','2027-01-08T20:50Z','2027-01-10T21:50Z','2027-01-11T03:50Z'),[false,false,false,false]);
+  assert.deepEqual(at('2027-07-09T12:50Z','2027-07-09T18:50Z','2027-07-11T21:50Z','2027-07-12T03:50Z'),[true,true,true,true]);
+});
+test('the AV-2 check starts with the newest posts and stops when it has caught up',async()=>{
   let n=0;const r=await collect({now:1e12,scan:async o=>{assert.equal(o.channelKey,'av2');assert.equal(o.checkpointKey,'av2-hourly');return {status:'source-captured',newOriginalProofs:1,cycleComplete:++n===3};}});
   assert.deepEqual([r.pages,r.saved,r.complete],[3,3,true]);
 });

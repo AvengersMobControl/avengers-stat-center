@@ -12,7 +12,7 @@ On Friday the collector is finished before the first run starts. The Sunday firs
 
 ## 1. Export the reads
 
-AV-2 screenshots are collected and read every hour, all week (`api/discord/av2-intake.js`), so AV-2 rows for an event that is already on the site are normal. Import them every run: they also show who moved.
+AV-2 screenshots are collected just before the main runs and again six hours later: Friday 7:50 AM and 1:50 PM, Sunday 4:50 PM and 10:50 PM Central (`api/discord/av2-intake.js`). So AV-2 rows for an event that is already on the site are normal. Import them every run: they also show who moved.
 
 Neon project `wandering-dream-60244468`, database `avengers_private` (read-only query; save the result to a file, it is large):
 
@@ -91,15 +91,16 @@ Authorization: `leader-standing-website-publication-2026-10-22`.
 
 Run this after the import is applied, so the moves go out in the same PR. Run it even when there was nothing to import.
 
-1. **The answers first.** Read the Council's new replies (section 7). Since 2026-12-27 a Council member's clear answer about somebody who was asked about counts as the leader's own answer, wherever these rules or a task's instructions call for his. Then read the project doc `claude/roster-questions.md`. For each answer not yet applied: `node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left`. "No-show" changes nothing on the roster. If two names are one person, use `new-player-watch.cjs --rename`.
+1. **The answers first.** Read the Council's new replies (section 7). Since 2026-12-27 a Council member's clear answer about somebody who was asked about counts as the leader's own answer, wherever these rules or a task's instructions call for his. Then read the project doc `claude/roster-questions.md`. For each answer not yet applied: `node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|AV-3|left`. "No-show" changes nothing on the roster. If two names are one person, use `new-player-watch.cjs --rename`.
    Then check for roster-editor edits that are not on the site yet: Neon `avengers_identity_private.roster_editor_changes` with a `revision` above the one in `data/roster-changes.json`. If there are any, run the `roster-editor-sync.yml` workflow and pull main before planning, so the leader's own edits count.
 2. `node scripts/roster-assign.cjs` shows the plan, `--apply` writes the moves to `data/roster-assignments.json`. Then run `node --test scripts/roster-assign.test.cjs`.
    - A member goes to the clan they last raced for in Space, Big Pig or Flash. Somebody marked inactive who races again comes back.
+   - **AV-3** is our clan for members on a break (leader 2026-12-28). It never has results. Only the leader puts somebody there; racing for AVENGERS or AV-2 again brings them back.
    - Kraken never moves anybody: line-ups mix the clans on purpose.
    - Somebody who filled in for AVENGERS and is absent from a later race with all 50 places taken stays where they were.
    - A leader edit newer than the race wins. Never edit `data/roster-changes.json` by hand; use `--set`.
 3. **Don't ask who is missing (leader 2026-12-28).** The bot asks the leader itself, in one Discord DM with buttons, the day after the race, and leaves out anybody seen in an AV-2 screenshot. This replaces the question in the notification wherever a task's instructions still mention one. `roster-assign.cjs` lists the names under "NO RESULT" for information only.
-4. **Apply his "same person" answers.** No-show, AV-2 and Gone are put into the roster editor queue by the bot. A new name for an existing member needs this run: `SELECT id, name, answer FROM avengers_council_private.questions WHERE answer LIKE 'same:%' AND applied_at IS NULL`. For each: `new-player-watch.cjs --rename "<the part after same:>" "<name>"`, then `UPDATE avengers_council_private.questions SET applied_at=now(), outcome='<what was done>' WHERE id=…`. Questions and answers stay out of this public repo.
+4. **Apply his "same person" answers.** No-show, AV-2, AV-3 and Gone are put into the roster editor queue by the bot. A new name for an existing member needs this run: `SELECT id, name, answer FROM avengers_council_private.questions WHERE answer LIKE 'same:%' AND applied_at IS NULL`. For each: `new-player-watch.cjs --rename "<the part after same:>" "<name>"`, then `UPDATE avengers_council_private.questions SET applied_at=now(), outcome='<what was done>' WHERE id=…`. Questions and answers stay out of this public repo.
 5. Report every move by name.
 
 ## 7. Answers from the Council (leader 2026-12-27)

@@ -83,6 +83,20 @@
       "date": "2026-12-27",
       "basis": "raced",
       "event": "space|2026-12-27"
+    },
+    {
+      "name": "AV-Jess-PT",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-JAMO",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
     }
   ]
 }

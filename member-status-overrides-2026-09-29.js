@@ -27,7 +27,7 @@
   };
   const known=new Set((D.members||[]).map(m=>m.name));
   (R.rows||[]).forEach(row=>{
-    if(!row || (row.status!=='Active' && row.status!=='AV2')) return;
+    if(!row || !['Active','AV2','AV3'].includes(row.status)) return;
     const canonical=resolve(row.name);
     const existing=(D.members||[]).find(m=>m.name===canonical || m.name===row.name);
     if(existing){

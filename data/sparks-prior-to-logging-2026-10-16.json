@@ -17,7 +17,6 @@
     "AV-Fahad": 190674,
     "AV-MONSTER": 137742,
     "AV-ColdCreeps": 104490,
-    "AV2-MayyaZ": 83398,
     "Basecreature": 25817,
     "AV-Frenchie2": 21123,
     "AV-Keyler": 18658,
@@ -31,6 +30,13 @@
     "AV-KO": 11201,
     "DedHed": 9771,
     "GANESH": 5487
+  },
+  "leaderCorrections": {
+    "AV2-MayyaZ": {
+      "removedUnloggedSparks": 83398,
+      "date": "2026-12-28",
+      "reason": "Not unlogged: the same Sparks as the October 11 Kraken and Big Pig results (83,420) recorded under MayyaZ, which became the same member on 2026-12-25."
+    }
   },
   "rounding": "nearest whole Spark (0.5 rounds upward); does not change four-event Logged rewards",
   "originalFractionalGaps": {
@@ -140,7 +146,7 @@
     "AV-JAMO": 22,
     "Punchy": 14
   },
-  "approvedCount": 28,
-  "approvedTotalSparks": 32404095,
+  "approvedCount": 27,
+  "approvedTotalSparks": 32320697,
   "approvalDate": "2026-10-16"
 }

@@ -411,14 +411,15 @@ test('transfer restoration reconciles every current member, not only Hoops',()=>
  assert(result.rows.find(r=>r.name==='AV-Adigarian').screenshots>=2);
 });
 
-test('official 28 Unlogged Sparks remain frozen after one-time 1% exclusion',()=>{
+// 27 since 2026-12-28: MayyaZ's 83,398 were already logged under her other name.
+test('official 27 Unlogged Sparks remain frozen after one-time 1% exclusion',()=>{
  const fixed=require('../data/sparks-prior-to-logging-2026-10-16.json');
  const amounts=fixed.amounts;
- assert.equal(Object.keys(amounts).length,28);
+ assert.equal(Object.keys(amounts).length,27);
  assert.equal(Object.keys(fixed.excludedBelowOnePercent).length,13);
  assert.equal(Object.keys(fixed.excludedRoundingReview).length,6);
- assert.equal(Object.values(amounts).reduce((s,n)=>s+n,0),32404095);
- assert.equal(fixed.approvedTotalSparks,32404095);
+ assert.equal(Object.values(amounts).reduce((s,n)=>s+n,0),32320697);
+ assert.equal(fixed.approvedTotalSparks,32320697);
  for(const [name,prior] of Object.entries(amounts)){
    assert(Number.isSafeInteger(prior)&&prior>=1000,'not a rounded historical amount: '+name);
    const p=BASE.projection.people.find(x=>x.name===name);

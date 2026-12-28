@@ -1,20 +1,24 @@
 'use strict';
 /**
- * Council server updates (leader 2026-12-27), run by a Vercel cron once an hour (more often
- * would keep the database awake all day):
- *  - a copy of each results post that was verified in #Performance Statistics;
- *  - a roster update when the published roster changes, with a question about who is missing;
+ * Council server updates and roster questions (leader 2026-12-27 and 2026-12-28), run by a
+ * Vercel cron once an hour (more often would keep the database awake all day):
+ *  - three hours after a results post, who fell short in that event and who is sliding;
+ *  - a roster update when members join, move or leave;
  *  - the weekly check-in, Mondays from 9 AM Central;
- *  - replies in its own channel are stored for the next results run to read.
- * It posts in one channel of the Council server, never pings, never edits or deletes, and
- * never retries a send that may have gone through. Off unless `enabled` is set in Neon.
+ *  - who is missing: one DM to the leader with buttons, and his answers put into the
+ *    roster editor queue;
+ *  - replies in the Council channel are stored for the next results run to read.
+ * It never pings, edits or deletes, and never retries a send that may have gone through.
+ * Off unless `enabled` is set in Neon.
  */
 const crypto=require('node:crypto');
-const {rosterUpdate,weeklyCheckin,resultCopy}=require('../../server/council-updates.cjs');
+const {rosterUpdate,weeklyCheckin}=require('../../server/council-updates.cjs');
+const {lowlights}=require('../../server/event-lowlights.cjs');
+const questions=require('../../server/roster-questions.cjs');
 const S='avengers_council_private',API='https://discord.com/api/v10';
 const PAGES='https://avengersmobcontrol.github.io/avengers-stat-center/';
 const SETTLE_MINUTES=45; // several imports in a row become one roster update
-const TOPIC='Roster updates, the weekly check-in and copies of the results posts. Replies here are read by the Stat Center.';
+const TOPIC='Who fell short in each event, roster updates and the weekly check-in. Replies here are read by the Stat Center.';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function authorized(header,secret){
   if(typeof secret!=='string'||secret.length<16)return false;
@@ -26,10 +30,9 @@ function central(now){
 }
 function discord(token,doFetch=fetch){
   return async(path,method='GET',body)=>{
-    const form=body instanceof FormData;
     let r;
-    try{r=await doFetch(API+path,{method,headers:{Authorization:'Bot '+token,'User-Agent':'AVENGERS-Stat-Center/1.0',...(body&&!form?{'Content-Type':'application/json'}:{})},
-      body:body?(form?body:JSON.stringify(body)):undefined,signal:AbortSignal.timeout(20000)});}
+    try{r=await doFetch(API+path,{method,headers:{Authorization:'Bot '+token,'User-Agent':'AVENGERS-Stat-Center/1.0',...(body?{'Content-Type':'application/json'}:{})},
+      body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});}
     catch{throw Object.assign(Error('Discord did not answer'),{status:0});}
     if(!r.ok)throw Object.assign(Error('Discord HTTP '+r.status),{status:r.status});
     return r.status===204?null:r.json();
@@ -47,39 +50,12 @@ async function channelFor(state,{sql,call,env}){
   await sql('UPDATE '+S+'.state SET channel_id=$1,last_message_id=COALESCE(last_message_id,$1)',[id]);
   return id;
 }
-async function files(post,doFetch=fetch){
-  const list=post.files||[{file:post.file,sha256:post.sha256,size:post.size,description:post.description}],out=[];
-  for(const f of list){
-    if(!/^[A-Za-z0-9_.-]+\.png$/.test(f.file||''))throw Error('Bad poster name');
-    const r=await doFetch('https://avengers-stat-center.vercel.app/assets/reports/'+f.file,{signal:AbortSignal.timeout(16000)});
-    const bytes=r.ok?Buffer.from(await r.arrayBuffer()):Buffer.alloc(0);
-    if(sha(bytes)!==f.sha256)throw Error('Poster does not match '+f.file);
-    out.push({...f,bytes});
-  }
-  return out;
-}
-async function sendOne(row,channel,{sql,call,posts,loadFiles=files}){
+async function sendOne(row,channel,{sql,call}){
   const mark=(status,extra={})=>sql('UPDATE '+S+'.outbox SET status=$2,message_id=$3,error=$4,sent_at=CASE WHEN $2=\'sent\' THEN now() END WHERE id=$1',[row.id,status,extra.message||null,extra.error||null]);
-  // Everything that can fail safely happens before the row is claimed.
-  let content=row.body,images=[];
-  if(row.kind==='result'){
-    // Nothing is posted yet, so a passing problem is simply tried again for six hours.
-    try{
-      const post=posts[row.post_key];if(!post)throw Error('Post is not in this deploy');
-      images=await loadFiles(post);content=resultCopy(post.body);
-    }catch(e){return mark(Date.now()-new Date(row.created_at)<6*3600000?'queued':'failed',{error:String(e.message).slice(0,120)});}
-  }
   const claimed=await sql('UPDATE '+S+'.outbox SET status=\'sending\' WHERE id=$1 AND status=\'queued\' RETURNING id',[row.id]);
   if(claimed.length!==1)return;
-  const payload={content,allowed_mentions:{parse:[]},nonce:'council-'+row.id,enforce_nonce:true};
-  let body=payload;
-  if(images.length){
-    body=new FormData();
-    body.append('payload_json',JSON.stringify({...payload,attachments:images.map((f,i)=>({id:i,filename:f.file,description:f.description||f.file}))}));
-    images.forEach((f,i)=>body.append('files['+i+']',new Blob([f.bytes],{type:'image/png'}),f.file));
-  }
   let sent;
-  try{sent=await call('/channels/'+channel+'/messages','POST',body);}
+  try{sent=await call('/channels/'+channel+'/messages','POST',{content:row.body,allowed_mentions:{parse:[]},nonce:'council-'+row.id,enforce_nonce:true});}
   catch(e){
     if(e.status===429)return mark('queued',{error:e.message});           // definitely not posted
     return mark(e.status>=400&&e.status<500?'failed':'uncertain',{error:e.message});
@@ -109,26 +85,41 @@ async function published(doFetch=fetch){
     return {projection:projection.data,aliases:aliases.data};
   }};
 }
-async function queueReports(state,{sql,site,now,data}){
+const RACES='SELECT s.event_id,min(r.verified_at) AS at FROM avengers_dispatch_private.message_receipts r JOIN avengers_dispatch_private.publication_slots s ON s.id=r.slot_id WHERE r.verified_at>=$1 AND r.verified_at<now()-interval \'3 hours\' AND r.verified_at>now()-interval \'3 days\' AND s.kind IN (\'space\',\'piggy\',\'flash\',\'kraken\') AND s.event_time_clan<>\'AV-2\' AND NOT EXISTS (SELECT 1 FROM '+S+'.outbox o WHERE o.dedupe_key=\'lowlights|\'||s.event_id) GROUP BY 1 ORDER BY at';
+async function queueReports(state,{sql,call,site,now,data,step}){
   const clock=central(now);
   if(state.seen_version!==site.version){
     await sql('UPDATE '+S+'.state SET seen_version=$1,seen_at=now()',[site.version]);state.seen_version=site.version;state.seen_at=now;
   }
   const settled=now-new Date(state.seen_at)>=SETTLE_MINUTES*60000;
-  const checkinKey='checkin|'+clock.date;
+  const checkinKey='checkin|'+clock.date,checked=site.version+'|'+clock.date;
   const checkinDue=clock.weekday==='Mon'&&clock.hour>=9&&!(await sql('SELECT 1 FROM '+S+'.outbox WHERE dedupe_key=$1',[checkinKey])).length;
   const rosterDue=settled&&state.posted_version!==site.version;
-  if(!checkinDue&&!rosterDue)return;
+  const questionsDue=settled&&clock.hour>=9&&clock.hour<=20&&state.questions_checked!==checked;
+  const races=await sql(RACES,[state.copy_results_from]);
+  if(!checkinDue&&!rosterDue&&!questionsDue&&!races.length)return;
   const {projection,aliases}=await site.load();
-  if(rosterDue){
+  const add=(kind,key,body)=>sql('INSERT INTO '+S+'.outbox(kind,dedupe_key,body) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[kind,key,body]);
+  for(const {event_id} of races)await step('lowlights',async()=>{
+    const event=projection.events.find(e=>e.id===event_id||(event_id.startsWith('flash|')&&e.metadata?.setId===event_id.slice(6)));
+    if(!event)return;
+    const active=projection.people.filter(p=>p.status==='Active').map(p=>p.name);
+    const inAv2=questions.seenInAv2(await questions.av2Since(sql,event.date),active,aliases);
+    const text=lowlights(projection,event_id,{inAv2});if(text)await add('lowlights','lowlights|'+event_id,text);
+  });
+  if(rosterDue)await step('roster',async()=>{
+    const u=rosterUpdate({before:state.people,projection,aliases,today:clock.date});
+    // One statement, so an update is never queued without remembering what it said.
+    await sql('WITH q AS (INSERT INTO '+S+'.outbox(kind,dedupe_key,body) SELECT \'roster\',$1::text,$2::text WHERE $2::text IS NOT NULL ON CONFLICT DO NOTHING) UPDATE '+S+'.state SET posted_version=$3,people=$4::jsonb',
+      ['roster|'+site.version,u.text,site.version,JSON.stringify(u.people)]);
+  });
+  if(checkinDue)await step('checkin',()=>add('checkin',checkinKey,weeklyCheckin(projection)));
+  if(questionsDue)await step('questions',async()=>{
     const {plan}=require('../../scripts/roster-assign.cjs');
     const p=plan({projection,globals:{AVENGERS_DATA:{aliasMap:aliases}}},{...data(),today:clock.date});
-    const u=rosterUpdate({before:state.people,projection,aliases,plan:p,asked:state.asked||{},today:clock.date});
-    // One statement, so an update is never queued without remembering what it said.
-    await sql('WITH q AS (INSERT INTO '+S+'.outbox(kind,dedupe_key,body) SELECT \'roster\',$1::text,$2::text WHERE $2::text IS NOT NULL ON CONFLICT DO NOTHING) UPDATE '+S+'.state SET posted_version=$3,people=$4::jsonb,asked=$5::jsonb',
-      ['roster|'+site.version,u.text,site.version,JSON.stringify(u.people),JSON.stringify(u.asked)]);
-  }
-  if(checkinDue)await sql('INSERT INTO '+S+'.outbox(kind,dedupe_key,body) VALUES(\'checkin\',$1,$2) ON CONFLICT DO NOTHING',[checkinKey,weeklyCheckin(projection)]);
+    await questions.ask(state,{sql,call,plan:p,aliases,clock});
+    await sql('UPDATE '+S+'.state SET questions_checked=$1',[checked]);
+  });
 }
 const repoData=()=>({rosterChanges:require('../../data/roster-changes.json'),assignments:require('../../data/roster-assignments.json'),watch:require('../../data/new-player-watch.json')});
 async function run(d){
@@ -140,8 +131,8 @@ async function run(d){
   try{
     channel=await step('channel',()=>channelFor(state,d));
     if(channel){
-      await step('results',()=>sql('INSERT INTO '+S+'.outbox(kind,dedupe_key,post_key) SELECT \'result\',\'result|\'||k,k FROM (SELECT s.kind||\'|\'||s.event_id||\'|\'||s.event_time_clan AS k,min(r.verified_at) AS at FROM avengers_dispatch_private.message_receipts r JOIN avengers_dispatch_private.publication_slots s ON s.id=r.slot_id WHERE r.verified_at>=$1 GROUP BY 1) x ORDER BY at ON CONFLICT DO NOTHING',[state.copy_results_from]));
-      await step('reports',async()=>queueReports(state,{sql,now,site:await d.site(),data:d.data||repoData}));
+      await step('answers',()=>questions.apply(d));
+      await step('reports',async()=>queueReports(state,{...d,now,step,site:await d.site(),data:d.data||repoData}));
       const queue=await step('queue',()=>sql('SELECT * FROM '+S+'.outbox WHERE status=\'queued\' ORDER BY id LIMIT 5'))||[];
       for(const row of queue)await step('send '+row.id,()=>sendOne(row,channel,d));
       replies=await step('replies',()=>readReplies(state,channel,d))||0;
@@ -155,7 +146,8 @@ module.exports=async function handler(req,res){
   if(req.method!=='GET'||env.VERCEL_ENV!=='production'||!authorized(req.headers?.authorization,env.CRON_SECRET))return res.status(404).json({ok:false});
   try{
     const {neon}=require('@neondatabase/serverless'),db=neon(env.AVENGERS_DISPATCH_DATABASE_URL);
-    return res.status(200).json(await run({sql:(q,p=[])=>db.query(q,p),call:discord(env.DISCORD_BOT_TOKEN),env,posts:require('../../data/discord-posts.json').posts,site:published}));
+    return res.status(200).json(await run({sql:(q,p=[])=>db.query(q,p),call:discord(env.DISCORD_BOT_TOKEN),env,site:published,
+      saveEdit:(change,member,key)=>require('../roster-editor.js').queueEdit(change,member,key,env)}));
   }catch(e){console.error('[council-sync]',String(e?.message).slice(0,120));return res.status(503).json({ok:false});}
 };
 module.exports.maxDuration=120;

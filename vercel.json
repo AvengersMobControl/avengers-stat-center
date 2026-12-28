@@ -55,11 +55,18 @@
     {
       "path": "/api/discord/council-sync",
       "schedule": "7 * * * *"
+    },
+    {
+      "path": "/api/discord/av2-intake",
+      "schedule": "4 * * * *"
     }
   ],
   "functions": {
     "api/discord/council-read.js": {
       "maxDuration": 120
+    },
+    "api/discord/av2-intake.js": {
+      "maxDuration": 300
     },
     "api/discord/council-sync.js": {
       "maxDuration": 120

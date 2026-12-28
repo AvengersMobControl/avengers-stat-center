@@ -52,6 +52,15 @@ async function handler(req,res){
  let body;
  try{body=JSON.parse(raw.toString('utf8'));}catch{return answer(res,400,{error:'Invalid JSON'});}
  if(body.type===1)return answer(res,200,{type:1});
+ // Roster questions answered by button in the leader's DM (2026-12-28).
+ const questions=require('../../server/roster-questions.cjs');
+ if(questions.isQuestion(body)){
+  try{
+   const {neon}=require('@neondatabase/serverless'),db=neon(process.env.AVENGERS_DISPATCH_DATABASE_URL);
+   return answer(res,200,await questions.handle(body,(q,p=[])=>db.query(q,p)));
+  }catch(e){console.error('[roster-question]',String(e?.message).slice(0,120));}
+  return answer(res,200,{type:4,data:{flags:64,content:'That didn’t save. Please tap again.'}});
+ }
  // Message translation (leader 2026-11-23): the "Translate" message command
  // and their language dropdown share this signed endpoint (one per Discord app).
  const translator=require('../../server/discord-translate.cjs');

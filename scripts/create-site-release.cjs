@@ -150,7 +150,7 @@ function create({updates=JSON.parse(fs.readFileSync(path.join(root,'data/approve
     {kind:'status',name:'AV-Chuck',status:'AV2'},
     {kind:'status',name:'AV-SiFra',status:'Active'},
     {kind:'status',name:'AV-WolfLegend',status:'Active'},
-    // Leader withdrew FARTING-ALBERT; no profile or result is to be created.
+    // FARTING-ALBERT was withdrawn here; the leader brought him back 2026-12-28 (data/new-player-watch.json).
     {kind:'add',name:'AV.Elgatogordo',status:'Active'},
     {kind:'link',name:'IrmaFerkengerd',target:'AV.Elgatogordo'},
     {kind:'link',name:'AV-RobCorps',target:'AV-Robcorp'}

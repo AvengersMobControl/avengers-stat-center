@@ -1,3 +1,11 @@
+## 2026-12-28 — AV-2 roster from the in-game member list
+
+- The leader supplied the in-game AV-2 list (47 members) and settled everyone it left open. AV-2 is those 47 plus AV-Vadik-UA, who is joining. AV-Caklet, AV-Chuck, AV-DrDetroit, AV-FrenchieUSA and AV-KNAVEN are in AV-3. AV-JefhKintz05, AV-ayaz, AV-LittleZ, AV2-Froyo and AV.L10 have left.
+- **Same person (leader):** AV-PhilMcKraken is AV-HarryBallsagna; AV-WEED is AV-GABBER. AV-Bugalugs is a genuinely new member.
+- **AV-FARTING-ALBERT is back (leader).** He was withdrawn in November and his results were skipped. The ignore entry is gone and his nine results since Nov 24 are on the site, read from the original screenshots.
+- AV-2-Nymee was never added. Her four results are in; their Sparks (47,806) equal the total on the in-game list exactly. The Dec 4 Space lobby she raced in had been missed whole, so its other six AV-2 results went in too.
+- December Kraken AV-2 rank 22 (one of three private identity holds) stays held until the leader confirms who it is.
+
 ## 2026-12-28 — AV-3, and fewer background checks
 
 - **AV-3 (leader)** is the clan for inactive members. It is its own roster status (`AV3`) with its own Rosters tab, badge and roster-editor choice. AV-3 never has results. Its members keep their history and rating like past members, and do not count for current-member ranks or crowns. Only the leader (or his DM answer) puts somebody there; racing again brings them back. First members: AV-Jess-PT and AV-JAMO.

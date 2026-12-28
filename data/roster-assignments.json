@@ -97,6 +97,104 @@
       "afterRevision": 45,
       "date": "2026-12-28",
       "basis": "leader"
+    },
+    {
+      "name": "AV-JefhKintz05",
+      "status": "Inactive",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-ayaz",
+      "status": "Inactive",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-LittleZ",
+      "status": "Inactive",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV2-Froyo",
+      "status": "Inactive",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV.L10",
+      "status": "Inactive",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-Caklet",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-Chuck",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-DrDetroit",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-FrenchieUSA",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-KNAVEN",
+      "status": "AV3",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-Vadik-UA",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-no",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "Mickzzz",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
+    },
+    {
+      "name": "AV-AC3",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-28",
+      "basis": "leader"
     }
   ]
 }

@@ -53,6 +53,13 @@
       "status": "renamed",
       "resolvedOn": "2026-12-25",
       "renamedFrom": "AV-BORNEO"
+    },
+    {
+      "name": "AV-Bugalugs",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-27",
+      "firstEvent": "space|2026-12-27",
+      "status": "watching"
     }
   ]
 }

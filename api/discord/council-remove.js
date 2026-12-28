@@ -38,6 +38,17 @@ module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   const env=process.env,token=/^Bearer ([a-f0-9]{64})$/.exec(req.headers?.authorization||'')?.[1];
   if(req.method!=='POST'||!allowed(token,env))return res.status(404).json({ok:false});
+  // Leave a server the leader did not add the bot to. Needs its exact id and name.
+  const leave=req.body?.leave;
+  if(leave){
+    if(!ID.test(leave.id||'')||!ID.test(env.DISCORD_GUILD_ID||'')||leave.id===env.DISCORD_GUILD_ID)return res.status(400).json({ok:false});
+    try{
+      const found=(await client(env.DISCORD_BOT_TOKEN)('/users/@me/guilds')).find(g=>g.id===leave.id);
+      if(!found||found.name!==leave.name)return res.status(400).json({ok:false});
+      const r=await fetch(API+'/users/@me/guilds/'+leave.id,{method:'DELETE',headers:{Authorization:'Bot '+env.DISCORD_BOT_TOKEN},signal:AbortSignal.timeout(15000)});
+      return res.status(r.status===204?200:502).json({ok:r.status===204});
+    }catch{return res.status(502).json({ok:false});}
+  }
   const posts=req.body?.posts;
   if(!Array.isArray(posts)||!posts.length||posts.length>MAX||posts.some(p=>!ID.test(p?.channel||'')||!ID.test(p?.message||'')||!HEX.test(p?.text||'')))
     return res.status(400).json({ok:false});

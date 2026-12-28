@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Keep roster assignments in step with who races for which clan (leader rule 2026-12-25).
-//   node scripts/roster-assign.cjs                    plan: moves, and who to ask the leader about
+//   node scripts/roster-assign.cjs                    plan: moves, and who had no result
 //   node scripts/roster-assign.cjs --apply            write the moves (data/roster-assignments.json)
 //   node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left    the leader's own answer
 // Never marks anybody as gone by itself: being absent is a question, not a move.
@@ -96,12 +96,12 @@ function report(p){
   if(!p.moves.length)out.push('  none');
   if(p.unsure.length)out.push('','NOT MOVED, UNCLEAR',...p.unsure.map(x=>'  '+x));
   out.push('','After this: '+p.sizes.AVENGERS+' AVENGERS, '+p.sizes['AV-2']+' AV-2 (the game allows '+CLAN_SIZE+' each)');
-  if(p.missing.length)out.push('','ASK THE LEADER: on the AVENGERS list but not in '+p.race.id+' ('+p.race.count+' raced)',
+  if(p.missing.length)out.push('','NO RESULT (the bot asks the leader by DM; do not ask again): on the AVENGERS list but not in '+p.race.id+' ('+p.race.count+' raced)',
     p.race.full?'  That race had a full '+CLAN_SIZE+', so they were not in AVENGERS that day: in AV-2 now, or left both clans?'
       :'  No-show, left the clans, or just a missing screenshot?',
     ...p.missing.map(m=>'  '+m.name+' - last seen '+(m.lastSeen?m.lastSeen+' ('+m.lastEvent+')':'never')+(m.inARow>1?', missing '+m.inARow+' races in a row':'')),
     ...(p.newcomers.length?['  New names in that race: '+p.newcomers.join(', ')+'. Is one of them a missing member under a new name?']:[]));
-  if(p.quiet.length)out.push('','ASK THE LEADER: AV-2 members with no result of any kind for '+QUIET_DAYS+'+ days',...p.quiet.map(m=>'  '+m.name+' - last seen '+(m.lastSeen||'never')));
+  if(p.quiet.length)out.push('','NO RESULT (the bot asks the leader by DM; do not ask again): AV-2 members with no result of any kind for '+QUIET_DAYS+'+ days',...p.quiet.map(m=>'  '+m.name+' - last seen '+(m.lastSeen||'never')));
   return out.join('\n');
 }
 module.exports={validateAssignments,interleave,plan,report,STATUS};

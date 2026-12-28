@@ -1,3 +1,10 @@
+## 2026-12-28 — Council lowlights, roster questions by DM, hourly AV-2 collection
+
+- **Council posts (leader):** no copies of results posts. Three hours after each AVENGERS results post, the Council gets its own: who missed the clan minimum, who is at least 40% under their usual, who is sliding (same yardstick as the check-in), who is behind the league average, and who had no result. A slow event for the whole clan is not held against anyone. If the clan rules change, update `RULES` in `server/event-lowlights.cjs`.
+- **Roster questions (leader):** sent to him as one DM with buttons the day after a race, 9 AM to 8 PM Central. A tap can be changed for ten minutes, then goes into the roster editor queue as his own edit. The Council is no longer asked.
+- **AV-2 (leader):** screenshots are collected every hour. On December 27 all four AV-2 Space Race posts came in after the 6:30 PM cutoff, so two members who had simply raced for AV-2 were asked about.
+- **MayyaZ (leader-approved):** 83,398 Unlogged Sparks removed. They were the October 11 results already logged under her other name, merged on December 25. Total 113,758. The frozen list is now 27 members and 32,320,697 Sparks.
+
 ## 2026-12-27 — Council server updates
 
 Leader: post roster updates, a weekly check-in and copies of the results posts in the Council server, and let Council members answer who is missing.

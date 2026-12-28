@@ -121,3 +121,22 @@ module.exports=async function handler(req,res){
   }
 };
 module.exports.owner=owner;
+/** The leader's answer to a roster question (server/roster-questions.cjs), saved exactly like an edit made here. */
+module.exports.queueEdit=async function queueEdit(input,memberId,key,env=process.env,{sql=neon(env.AVENGERS_IDENTITY_DATABASE_URL),load=catalog}={}){
+  const change=operation(input);
+  if(!/^\d{17,22}$/.test(memberId||''))throw Error('Unknown member.');
+  const h=require('node:crypto').createHash('sha256').update(key).digest('hex');
+  const id=h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32);
+  const done=await sql`SELECT revision FROM avengers_identity_private.roster_editor_changes WHERE request_id=${id}`;
+  if(done.length)return 'roster edit '+done[0].revision;
+  const cat=await load(false),rows=await pending(sql,cat.published),now=state(cat,rows);
+  const before=applyChanges(cat.people,cat.aliases,rows.map(r=>r.operation));
+  const after=applyChanges(before.people,before.aliases,[change],{validateNew:true});
+  if(JSON.stringify(before.people)===JSON.stringify(after.people))return 'already so';
+  const saved=await sql`INSERT INTO avengers_identity_private.roster_editor_changes
+    (revision,request_id,submitted_by,operation)
+    VALUES (${now.revision+1},${id},${memberId},${JSON.stringify(change)}::jsonb)
+    ON CONFLICT DO NOTHING RETURNING revision`;
+  if(!saved.length)throw Error('Another roster change was saved first.');
+  return 'roster edit '+saved[0].revision;
+};

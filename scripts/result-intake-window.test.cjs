@@ -45,10 +45,11 @@ test('outside the two scheduled windows cannot start a source scan',()=>{
   '2026-11-22T19:00:00Z','2026-11-23T01:00:00Z','2027-07-02T07:14:00Z']){
   assert.equal(activeWindow(ts(s)),null,s);
  }
- const all=JSON.parse(fs.readFileSync('vercel.json','utf8')).crons,council='/api/discord/council-sync';
- // The Council updates never scan screenshots, and run at most hourly so Neon can sleep.
- assert.deepEqual(all.filter(x=>x.path===council).map(x=>x.schedule),['7 * * * *']);
- const v={crons:all.filter(x=>x.path!==council)};
+ const all=JSON.parse(fs.readFileSync('vercel.json','utf8')).crons;
+ // Council updates and the AV-2 check run at most hourly, minutes apart, so Neon can sleep.
+ const hourly={'/api/discord/council-sync':'7 * * * *','/api/discord/av2-intake':'4 * * * *'};
+ for(const [path,schedule] of Object.entries(hourly))assert.deepEqual(all.filter(x=>x.path===path).map(x=>x.schedule),[schedule]);
+ const v={crons:all.filter(x=>!hourly[x.path])};
  assert.equal(v.crons.length,3);
  assert.equal(v.crons.find(x=>x.path==='/api/discord/result-intake-friday')?.schedule,
   '*/5 7-13 * * 5','UTC Friday cron includes 02:15 CT in both CST and CDT; server gates out earlier ticks');

@@ -1,8 +1,14 @@
 # AVENGERS Mob Control — Agent Operating Instructions
 
+## December 28, 2026 — Council lowlights, roster questions by DM, AV-2
+
+- The Council gets a post about poor performances after each results post, not a copy of it. The bot does this itself.
+- **Do not ask the leader who is missing.** The bot sends him one DM with buttons. Runs apply his "same person" answers (runbook section 6). This wins over any older rule or task text that says to ask.
+- AV-2 screenshots are collected every hour. Always import AV-2 rows, also for events already on the site.
+
 ## December 27, 2026 — Council server updates
 
-- Roster updates, the weekly check-in and copies of the results posts go to the Council server automatically (`api/discord/council-sync.js`). Do not post there by hand. Results runs read the Council's replies: section 7 of `docs/CLAUDE_RESULTS_IMPORT.md`.
+- Roster updates and the weekly check-in go to the Council server automatically (`api/discord/council-sync.js`). Do not post there by hand. Results runs read the Council's replies: section 7 of `docs/CLAUDE_RESULTS_IMPORT.md`.
 - A Council member's clear reply about a member who was asked about (no-show, AV-2, gone, or a new name) counts as the leader's answer. Disagreement or doubt still goes to the leader, and he is told of every change.
 - Roster moves and missing members are still never mentioned in the main AVENGERS server.
 

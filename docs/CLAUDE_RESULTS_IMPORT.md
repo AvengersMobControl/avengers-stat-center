@@ -12,6 +12,8 @@ On Friday the collector is finished before the first run starts. The Sunday firs
 
 ## 1. Export the reads
 
+AV-2 screenshots are collected and read every hour, all week (`api/discord/av2-intake.js`), so AV-2 rows for an event that is already on the site are normal. Import them every run: they also show who moved.
+
 Neon project `wandering-dream-60244468`, database `avengers_private` (read-only query; save the result to a file, it is large):
 
 ```sql
@@ -96,13 +98,13 @@ Run this after the import is applied, so the moves go out in the same PR. Run it
    - Kraken never moves anybody: line-ups mix the clans on purpose.
    - Somebody who filled in for AVENGERS and is absent from a later race with all 50 places taken stays where they were.
    - A leader edit newer than the race wins. Never edit `data/roster-changes.json` by hand; use `--set`.
-3. **Ask about everyone under "ASK THE LEADER"**, except names already waiting or answered in the project doc for that same absence. Ask again only if they raced since and went missing again. One short question in the notification: no-show, in AV-2 now, or gone from both clans? A new name in the same race may be one of them, so ask that too.
-4. Record new questions, with the date, in the project doc. Questions and answers stay out of this public repo.
+3. **Don't ask who is missing (leader 2026-12-28).** The bot asks the leader itself, in one Discord DM with buttons, the day after the race, and leaves out anybody seen in an AV-2 screenshot. This replaces the question in the notification wherever a task's instructions still mention one. `roster-assign.cjs` lists the names under "NO RESULT" for information only.
+4. **Apply his "same person" answers.** No-show, AV-2 and Gone are put into the roster editor queue by the bot. A new name for an existing member needs this run: `SELECT id, name, answer FROM avengers_council_private.questions WHERE answer LIKE 'same:%' AND applied_at IS NULL`. For each: `new-player-watch.cjs --rename "<the part after same:>" "<name>"`, then `UPDATE avengers_council_private.questions SET applied_at=now(), outcome='<what was done>' WHERE id=…`. Questions and answers stay out of this public repo.
 5. Report every move by name.
 
 ## 7. Answers from the Council (leader 2026-12-27)
 
-`api/discord/council-sync.js` posts roster updates, the weekly check-in and copies of the results posts in the Council server by itself. **Runs never post there.** They only read the replies, before step 1 of section 6:
+`api/discord/council-sync.js` posts in the Council server by itself: who fell short after each results post (against the clan minimums posted November 20, 2026, in `server/event-lowlights.cjs`), roster updates and the weekly check-in. **Runs never post there.** They only read the replies, before step 1 of section 6:
 
 ```sql
 SELECT i.message_id, i.author_name, i.body, i.sent_at, o.kind, o.body AS replying_to

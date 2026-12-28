@@ -51,10 +51,17 @@
     {
       "path": "/api/discord/result-intake-monday",
       "schedule": "*/5 0 * * 1"
+    },
+    {
+      "path": "/api/discord/council-sync",
+      "schedule": "7 * * * *"
     }
   ],
   "functions": {
     "api/discord/council-read.js": {
+      "maxDuration": 120
+    },
+    "api/discord/council-sync.js": {
       "maxDuration": 120
     },
     "api/discord/council-remove.js": {

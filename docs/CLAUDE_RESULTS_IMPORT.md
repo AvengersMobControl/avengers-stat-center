@@ -89,7 +89,7 @@ Authorization: `leader-standing-website-publication-2026-10-22`.
 
 Run this after the import is applied, so the moves go out in the same PR. Run it even when there was nothing to import.
 
-1. **The leader's answers first.** Read the project doc `claude/roster-questions.md`. For each answer not yet applied: `node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left`. "No-show" changes nothing on the roster. If two names are one person, use `new-player-watch.cjs --rename`.
+1. **The answers first.** Read the Council's new replies (section 7). Since 2026-12-27 a Council member's clear answer about somebody who was asked about counts as the leader's own answer, wherever these rules or a task's instructions call for his. Then read the project doc `claude/roster-questions.md`. For each answer not yet applied: `node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left`. "No-show" changes nothing on the roster. If two names are one person, use `new-player-watch.cjs --rename`.
    Then check for roster-editor edits that are not on the site yet: Neon `avengers_identity_private.roster_editor_changes` with a `revision` above the one in `data/roster-changes.json`. If there are any, run the `roster-editor-sync.yml` workflow and pull main before planning, so the leader's own edits count.
 2. `node scripts/roster-assign.cjs` shows the plan, `--apply` writes the moves to `data/roster-assignments.json`. Then run `node --test scripts/roster-assign.test.cjs`.
    - A member goes to the clan they last raced for in Space, Big Pig or Flash. Somebody marked inactive who races again comes back.

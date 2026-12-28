@@ -3,6 +3,7 @@
 ## December 27, 2026 — Council server updates
 
 - Roster updates, the weekly check-in and copies of the results posts go to the Council server automatically (`api/discord/council-sync.js`). Do not post there by hand. Results runs read the Council's replies: section 7 of `docs/CLAUDE_RESULTS_IMPORT.md`.
+- A Council member's clear reply about a member who was asked about (no-show, AV-2, gone, or a new name) counts as the leader's answer. Disagreement or doubt still goes to the leader, and he is told of every change.
 - Roster moves and missing members are still never mentioned in the main AVENGERS server.
 
 ## December 25, 2026 — LATEST: name variations and roster assignments

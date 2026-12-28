@@ -44,6 +44,16 @@ async function server(get,guild){
     emojis:(info.emojis||[]).map(e=>e.name),stickers:(info.stickers||[]).map(s=>[s.name,s.description].filter(Boolean).join(': ')),
     members:members&&members.map(m=>({id:m.user.id,user:m.user.username,name:m.user.global_name,nick:m.nick,bot:m.user.bot||undefined,roles:m.roles}))};
 }
+// What the bot itself did in a server: when it joined and its own posts. Reads
+// nobody else's messages.
+async function usage(get,guild){
+  const me=await get('/users/@me'),info=await get('/guilds/'+guild+'?with_counts=true'),member=await get('/guilds/'+guild+'/members/'+me.id);
+  let posts;try{
+    const found=await get('/guilds/'+guild+'/messages/search?limit=25&author_id='+me.id);
+    posts={total:found.total_results,latest:(found.messages||[]).flat().filter(m=>m.author?.id===me.id).map(slim),indexing:found.code||undefined};
+  }catch(e){posts={error:e.message};}
+  return {name:info.name,members:info.approximate_member_count,ownerId:info.owner_id,locale:info.preferred_locale,joined:member.joined_at,posts};
+}
 async function history(get,channel,before,pages){
   const out=[];let cursor=before;
   for(let i=0;i<pages;i++){
@@ -62,6 +72,7 @@ module.exports=async function handler(req,res){
     const get=client(env.DISCORD_BOT_TOKEN),guilds=await get('/users/@me/guilds');
     if(q.view==='servers')return res.status(200).json({ok:true,servers:guilds.map(g=>({id:g.id,name:g.name,permissions:g.permissions,main:g.id===env.DISCORD_GUILD_ID}))});
     if(q.view==='server'&&guilds.some(g=>g.id===q.id))return res.status(200).json({ok:true,server:await server(get,q.id)});
+    if(q.view==='usage'&&guilds.some(g=>g.id===q.id))return res.status(200).json({ok:true,usage:await usage(get,q.id)});
     if(q.view==='messages'&&ID.test(q.channel||'')&&(!q.before||ID.test(q.before))){
       const c=await get('/channels/'+q.channel);
       if(!guilds.some(g=>g.id===c.guild_id)||!TEXTUAL.has(c.type))return res.status(400).json({ok:false});

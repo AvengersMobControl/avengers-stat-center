@@ -596,6 +596,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Piggy Flashes December 22 2026 results"
+    },
+    "space|space|2026-12-27|AVENGERS": {
+      "kind": "space",
+      "eventId": "space|2026-12-27",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Space_Race_December_27_2026.png",
+      "sha256": "5970cab7a3cbc7840a0e5b7c9c54db24da4fb4358e6f684bec76c926bbc09947",
+      "size": 1367626,
+      "template": "space-poster-v4-20261026-candidate",
+      "body": "@everyone\n🚀 **AVENGERS Space Race — December 27** 🚀\n\n<:Silvericebluerocketemojicutout3:1566910561059475456> **The Numbers**\n48 racers • 6 lobbies • 9,352.0B lightyears (+4.1% vs 4-race avg) • avg/racer 194.8B (+6.2% vs avg)\n67,792,182 Stars earned • 6,780,124 Sparks earned\n\n👑 **Standout Lobby Pot**\nL3: 21.38M Stars — #1 AV-AnotherRound, 100% AVENGERS share, 9/9 racers, 2,888.2B lightyears\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nAV-AnotherRound topped the whole race at 715.0B lightyears — all-time rank #6/2,060, Arena-era #6/1,177.\nAV-CHEN1972 posted the race's biggest jump: +206.3% vs his own average (493.6B vs 161.1B across 42 races).\nLeague Space leader this cycle: AV-AnotherRound — 715.0B distance and 534,531 Sparks.\n\n<:Polishedbluesparkemoji1:1566910553358598175> **Personal Bests** — 7 new\nAV-Havoc 252.2B (+36.2%), AV-RkHendrix 86.4B (+23.4%), AV-ColdCreeps 202.4B (+22.4%), AV-INTEN 488.3B (+20.2%), AV-istanbuL 469.2B (+11.9%), AV-Nicefellow 183.6B (+10.1%), AV-BORNEO 98.2B (+1.3%)\n27/44 returning racers beat their own average.\n\n<:AV_ThumbsUp:1557571088488206356> **New Face**\nWelcome AV-Bugalugs — 7th in L4 at 102.3B lightyears, 542,037 Stars! Not actually new, just a new name? Reply here with who you were.\n\n<:AV_Strong:1557570655833170031> **First Space Race**\nAV-Slurricane (2nd, 453.2B), AV-STRIKE.EAGLE (1st in L4, 312.0B) and AV-OLI (4th, 173.1B) — welcome to the stars!\n\n<:AV_HighFive:1557570978815414322> **Effort Shoutout** (lowest Sparks/billion LY, 100B+ raced): AV-Robcorp (213.0 Sp/B), AV-Nicefellow (366.7 Sp/B), AV-Obajoba (374.8 Sp/B) — grinding hard for smaller payouts, nice work!\n\n<:AV_100:1557570343173099620> **Milestones** — 34 cleared 100B+ (#10/21), 18 cleared 200B+ (T-#8/21), 8 cleared 300B+ (T-#8/21), 6 cleared 400B+ (T-#3/21), 1 cleared 700B+ (T-#2/21)\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Space Race December 27 2026 results"
     }
   }
 }

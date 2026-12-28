@@ -153,7 +153,7 @@ function calculateRating(history,kinds,windows,eventById,arenaStart,{name,status
     return scores.length?avg(scores):null;
   };
   const flash=flashDailyTotals(history,eventById,arenaStart);
-  const alumnus=status==='Inactive';
+  const alumnus=status==='Inactive'||status==='AV3'; // AV-3 members are on a break: sitting out never lowers their rating
   const allTimeAverage=HISTORICAL_AVERAGE_EXCEPTIONS.has(name)&&status==='AV2';
   // Alumni use historical averages only if no Arena-era result exists in that
   // category. These three named AV-2 accounts instead use overall averages.

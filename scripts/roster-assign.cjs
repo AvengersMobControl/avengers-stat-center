@@ -3,11 +3,11 @@
 // Keep roster assignments in step with who races for which clan (leader rule 2026-12-25).
 //   node scripts/roster-assign.cjs                    plan: moves, and who had no result
 //   node scripts/roster-assign.cjs --apply            write the moves (data/roster-assignments.json)
-//   node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|left    the leader's own answer
+//   node scripts/roster-assign.cjs --set "NAME" AVENGERS|AV-2|AV-3|left    the leader's own answer
 // Never marks anybody as gone by itself: being absent is a question, not a move.
 const fs=require('node:fs'),path=require('node:path');
 const FILE='data/roster-assignments.json';
-const STATUS={AVENGERS:'Active','AV-2':'AV2',left:'Inactive'},LABEL={Active:'AVENGERS',AV2:'AV-2',Inactive:'left / inactive'};
+const STATUS={AVENGERS:'Active','AV-2':'AV2','AV-3':'AV3',left:'Inactive'},LABEL={Active:'AVENGERS',AV2:'AV-2',AV3:'AV-3',Inactive:'left / inactive'};
 const CLAN_SIZE=50;       // the game allows 50 members in a clan
 const FULL_ENOUGH=45;     // below this, too many screenshots are missing to ask about absences
 const QUIET_DAYS=30;      // AV-2 screenshots are sparse, so only ask after a month of silence
@@ -25,7 +25,7 @@ function validateAssignments(file){
     need(Number.isInteger(m.afterRevision)&&m.afterRevision>=44&&m.afterRevision>=last,'bad revision for '+m.name);last=m.afterRevision;
     need(day(m.date),'bad date for '+m.name);
     need(m.basis==='leader'||(m.basis==='raced'&&typeof m.event==='string'),'bad basis for '+m.name);
-    need(m.basis==='leader'||m.status!=='Inactive','only the leader can mark '+m.name+' as gone');
+    need(m.basis==='leader'||!['Inactive','AV3'].includes(m.status),'only the leader can mark '+m.name+' as gone or in AV-3');
   }
   return file;
 }
@@ -89,13 +89,13 @@ function plan(release,{rosterChanges,assignments,watch,today}){
   const quiet=[...after].filter(([n,s])=>s==='AV2'&&(!seen.has(n)||gap(seen.get(n).date,today)>=QUIET_DAYS)&&!(word.has(n)&&gap(word.get(n),today)<QUIET_DAYS))
     .map(([name])=>({name,lastSeen:seen.get(name)?.date||null})).sort((a,b)=>String(a.lastSeen).localeCompare(String(b.lastSeen))||a.name.localeCompare(b.name));
   const size=s=>[...after.values()].filter(x=>x===s).length;
-  return {moves,unsure,race:race&&{id:race.id,date:race.date,count:race.av.size,full},missing,newcomers,quiet,sizes:{AVENGERS:size('Active'),'AV-2':size('AV2')}};
+  return {moves,unsure,race:race&&{id:race.id,date:race.date,count:race.av.size,full},missing,newcomers,quiet,sizes:{AVENGERS:size('Active'),'AV-2':size('AV2'),'AV-3':size('AV3')}};
 }
 function report(p){
   const out=['ROSTER MOVES (by the clan they last raced for)',...(p.moves.map(m=>'  '+m.name+': '+LABEL[m.from]+' -> '+LABEL[m.status]+' ('+m.event+')'))];
   if(!p.moves.length)out.push('  none');
   if(p.unsure.length)out.push('','NOT MOVED, UNCLEAR',...p.unsure.map(x=>'  '+x));
-  out.push('','After this: '+p.sizes.AVENGERS+' AVENGERS, '+p.sizes['AV-2']+' AV-2 (the game allows '+CLAN_SIZE+' each)');
+  out.push('','After this: '+p.sizes.AVENGERS+' AVENGERS, '+p.sizes['AV-2']+' AV-2, '+p.sizes['AV-3']+' AV-3 (the game allows '+CLAN_SIZE+' each)');
   if(p.missing.length)out.push('','NO RESULT (the bot asks the leader by DM; do not ask again): on the AVENGERS list but not in '+p.race.id+' ('+p.race.count+' raced)',
     p.race.full?'  That race had a full '+CLAN_SIZE+', so they were not in AVENGERS that day: in AV-2 now, or left both clans?'
       :'  No-show, left the clans, or just a missing screenshot?',
@@ -115,7 +115,7 @@ if(require.main===module){
     const save=moves=>{const next=validateAssignments({...assignments,moves:assignments.moves.concat(moves)});create({assignments:next});
       fs.writeFileSync(path.join(root,FILE),JSON.stringify(next,null,2)+'\n');};
     if(args[0]==='--set'){
-      const status=STATUS[args[2]];if(!args[1]||!status)throw Error('Usage: --set "NAME" AVENGERS|AV-2|left');
+      const status=STATUS[args[2]];if(!args[1]||!status)throw Error('Usage: --set "NAME" AVENGERS|AV-2|AV-3|left');
       const {resolve}=require('../server/roster-changes.cjs'),name=resolve(args[1],release.globals.AVENGERS_DATA.aliasMap);
       const person=release.projection.people.find(p=>p.name.toLowerCase()===name.toLowerCase());
       if(!person)throw Error('No member is called '+args[1]+'.');
@@ -126,6 +126,6 @@ if(require.main===module){
       console.log(report(p));
       if(args.includes('--apply')&&p.moves.length){save(p.moves.map(({from,...m})=>m));console.log('\nAPPLIED '+p.moves.length+' move(s) to '+FILE);}
       else if(!args.includes('--apply'))console.log('\nPLAN ONLY. Re-run with --apply to write the moves.');
-    }else throw Error('Usage: [--apply] | --set "NAME" AVENGERS|AV-2|left');
+    }else throw Error('Usage: [--apply] | --set "NAME" AVENGERS|AV-2|AV-3|left');
   }catch(e){console.error(e.message);process.exitCode=1;}
 }

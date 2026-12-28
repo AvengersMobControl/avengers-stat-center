@@ -2,7 +2,7 @@
 // The messages posted in the Council server. Built only from the published site;
 // nothing here talks to Discord or the database.
 const {checkin}=require('./council-checkin.cjs');
-const CLAN={Active:'AVENGERS',AV2:'AV-2'},LIMIT=2000;
+const CLAN={Active:'AVENGERS',AV2:'AV-2',AV3:'AV-3'},LIMIT=2000;
 const CHECKIN_PAGE='https://avengers-stat-center.vercel.app/api/council-checkin';
 const {day,plain,bullets}=require('./council-text.cjs');
 const percent=v=>(v>0?'+':'−')+Math.abs(Math.round(v*100))+'%';
@@ -31,7 +31,7 @@ function rosterUpdate({before,projection,aliases,today}){
   section('Same person, new name',c.linked.map(m=>plain(m.name)+' is '+plain(m.target)),350);
   if(!parts.length)return {text:null,people:after};
   const size=s=>Object.values(after).filter(x=>x===s).length;
-  const text='🔁 **Roster update, '+day(today)+'**\nAVENGERS '+size('Active')+' · AV-2 '+size('AV2')+'\n\n'+parts.join('\n\n');
+  const text='🔁 **Roster update, '+day(today)+'**\nAVENGERS '+size('Active')+' · AV-2 '+size('AV2')+' · AV-3 '+size('AV3')+'\n\n'+parts.join('\n\n');
   if(text.length>LIMIT)throw Error('Roster update is too long.');
   return {text,people:after};
 }

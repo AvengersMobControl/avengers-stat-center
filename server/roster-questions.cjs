@@ -9,15 +9,15 @@ const S='avengers_council_private',V2=1<<15,PER_MESSAGE=6;
 const KIND={space:'Space Race',piggy:'Big Pig'};
 const row=(...buttons)=>({type:1,components:buttons});
 const button=(q,answer,label,style=2)=>({type:2,style,label:label.slice(0,80),custom_id:'rq:'+q.id+':'+answer});
-const say=(name,answer)=>answer==='noshow'?'no-show, stays in AVENGERS':answer==='av2'?'in AV-2 now':answer==='gone'?'gone from both clans':answer==='stay'?'still in AV-2':'is '+plain(answer.slice(5));
+const say=(name,answer)=>answer==='noshow'?'no-show, stays in AVENGERS':answer==='av2'?'in AV-2 now':answer==='av3'?'in AV-3 (on a break)':answer==='gone'?'gone from both clans':answer==='stay'?'still in AV-2':'is '+plain(answer.slice(5));
 function message(questions){
   const missing=questions.filter(q=>q.kind==='missing'),quiet=questions.filter(q=>q.kind==='quiet'),components=[];
   const text=content=>components.push({type:10,content});
   const ask=q=>{
     if(q.answer){text('✅ **'+plain(q.name)+'**: '+say(q.name,q.answer));components.push(row(button(q,'change','Change')));return;}
     text('**'+plain(q.name)+'**'+(q.last_seen==='never'?'':' · last raced '+day(q.last_seen)));
-    components.push(q.kind==='quiet'?row(button(q,'stay','Still in AV-2'),button(q,'gone','Gone',4)):
-      row(button(q,'noshow','No-show'),button(q,'av2','In AV-2'),button(q,'gone','Gone',4),...(q.about.newcomers||[]).slice(0,2).map((n,i)=>button(q,'same'+i,'Is '+n,1))));
+    components.push(q.kind==='quiet'?row(button(q,'stay','Still in AV-2'),button(q,'av3','AV-3'),button(q,'gone','Gone',4)):
+      row(button(q,'noshow','No-show'),button(q,'av2','AV-2'),button(q,'av3','AV-3'),button(q,'gone','Gone',4),...(q.about.newcomers||[]).slice(0,1).map((n,i)=>button(q,'same'+i,'Is '+n,1))));
   };
   if(missing.length){
     const {race,count}=missing[0].about,[kind,date]=race.split('|');
@@ -25,7 +25,7 @@ function message(questions){
     missing.forEach(ask);
   }
   if(quiet.length){text((missing.length?'':'🔁 **Roster check**\n')+'AV-2 members with no results for a month or more:');quiet.forEach(ask);}
-  text('-# Tap to answer. You can change it. AV-2 and Gone reach the site with the next results run or roster sync.');
+  text('-# Tap to answer. You can change it. AV-2, AV-3 and Gone reach the site with the next results run or roster sync.');
   return {flags:V2,components,allowed_mentions:{parse:[]}};
 }
 // Who shows up under an AV-2 clan tag in the screenshots posted since the race.
@@ -72,7 +72,7 @@ const isQuestion=body=>body.type===3&&/^rq:/.test(String(body.data?.custom_id||'
 /** One button tap. Returns the reply Discord expects within three seconds. */
 async function handle(body,sql){
   const note=content=>({type:4,data:{flags:64,content}});
-  const [,id,pick]=/^rq:(\d{1,18}):(noshow|av2|gone|stay|same[01]|change)$/.exec(body.data.custom_id)||[];
+  const [,id,pick]=/^rq:(\d{1,18}):(noshow|av2|av3|gone|stay|same[01]|change)$/.exec(body.data.custom_id)||[];
   const user=String(body.user?.id||body.member?.user?.id||'');
   const [state]=await sql('SELECT leader_ids FROM '+S+'.state');
   if(!id||!state?.leader_ids?.includes(user))return note('Only the leader can answer this.');
@@ -88,7 +88,7 @@ async function handle(body,sql){
 async function apply({sql,saveEdit}){
   const due=await sql('SELECT * FROM '+S+'.questions WHERE answer IS NOT NULL AND answer NOT LIKE \'same:%\' AND applied_at IS NULL AND answered_at<now()-interval \'10 minutes\' ORDER BY answered_at LIMIT 10');
   for(const q of due){
-    const status={av2:'AV2',gone:'Inactive'}[q.answer];
+    const status={av2:'AV2',av3:'AV3',gone:'Inactive'}[q.answer];
     const outcome=status?await saveEdit({kind:'status',name:q.name,status},q.answered_by,'rq|'+q.id+'|'+new Date(q.answered_at).toISOString()):'nothing to change';
     await sql('UPDATE '+S+'.questions SET applied_at=now(),outcome=$2 WHERE id=$1 AND answered_at<=$3::timestamptz+interval \'1 millisecond\'',[q.id,outcome,q.answered_at]);
   }

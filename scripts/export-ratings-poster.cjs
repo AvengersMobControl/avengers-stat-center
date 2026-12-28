@@ -41,7 +41,7 @@ function select(people){
   const av2=sorted.filter(p=>p.status==='AV2'&&DISCORD_BOUND.has(p.name));
   const alumniSlots=SELECTION.totalPlayers-left.length-av2.length;
   if(alumniSlots<0)throw Error('Active + AV-2 slots exceed the '+SELECTION.totalPlayers+'-player poster');
-  const alumni=sorted.filter(p=>p.status==='Inactive').slice(0,alumniSlots);
+  const alumni=sorted.filter(p=>p.status==='Inactive'||p.status==='AV3').slice(0,alumniSlots);
   return {left,av2,alumni};
 }
 
@@ -65,7 +65,7 @@ function previousSnapshot(date){
 function build(date){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))throw Error('Date must be YYYY-MM-DD');
   const release=exportRelease(),projection=release.projection;
-  const people=projection.people.filter(p=>['Active','AV2','Inactive'].includes(p.status)&&Number.isFinite(p.ratingAdjusted));
+  const people=projection.people.filter(p=>['Active','AV2','AV3','Inactive'].includes(p.status)&&Number.isFinite(p.ratingAdjusted));
   const {left,av2,alumni}=select(people);
   const shown=[...left,...av2,...alumni].sort(byRating);
   const posterRank=competitionRanks(shown);

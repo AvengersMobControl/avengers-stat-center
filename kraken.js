@@ -25,6 +25,7 @@
     const x=String(s||'').toLowerCase().replace(/[-\s]/g,'');
     if(x==='active') return 'active';
     if(x==='av2') return 'av2';
+    if(x==='av3') return 'av3';
     return 'inactive';
   };
   const currentStatus=(name,fallback='')=>{
@@ -61,7 +62,7 @@
   function statusBadge(s,name=''){
     if(String(name).toLowerCase()==='av-lucky') return '<span class="status inactive notranslate" translate="no">inactive-cheater</span>';
     const n=norm(s);
-    const label=n==='active'?'Active':n==='av2'?'AV-2':'Inactive';
+    const label={active:'Active',av2:'AV-2',av3:'AV-3'}[n]||'Inactive';
     return '<span class="status '+n+'">'+label+'</span>';
   }
   function playerButton(name){

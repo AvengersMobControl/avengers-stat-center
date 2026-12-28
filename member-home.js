@@ -127,7 +127,7 @@
     return '<section class="card mh-card mh-pick" aria-label="My stats"><div><h2>Which player are you?</h2>'+
       '<p>Pick your name once and this page opens on your own results.</p></div>'+
       '<div class="mh-pick-row"><label class="mh-sr" for="mhPlayer">Your player name</label><select id="mhPlayer"><option value="">Choose your name…</option>'+
-      group('AVENGERS',s=>s==='active')+group('AV-2',s=>s==='av2')+group('Past members',s=>s!=='active'&&s!=='av2')+'</select>'+
+      group('AVENGERS',s=>s==='active')+group('AV-2',s=>s==='av2')+group('AV-3',s=>s==='av3')+group('Past members',s=>!['active','av2','av3'].includes(s))+'</select>'+
       (current?'<button type="button" class="ghost-btn" data-mh="cancel">Cancel</button>':'')+'</div></section>';
   }
   function kindHtml(k){

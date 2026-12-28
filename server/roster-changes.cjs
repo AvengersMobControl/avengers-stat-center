@@ -1,6 +1,6 @@
 'use strict';
 
-const statuses=['Active','AV2','Inactive'];
+const statuses=['Active','AV2','AV3','Inactive'];
 const reserved=new Set(['__proto__','constructor','prototype','keyler','av-keyler','blade','av-2(tamim)']);
 const key=name=>name.toLowerCase();
 function nameOf(value){

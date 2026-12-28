@@ -152,7 +152,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
     }
     present.set(t.id,players);
   }
-  const current=p=>['Active','AV2'].includes(status.get(p));
+  const current=p=>['Active','AV2','AV3'].includes(status.get(p));
   const guesses=new Map(),taken=new Map();
   const variation=name=>{
     if(!guesses.has(name)){

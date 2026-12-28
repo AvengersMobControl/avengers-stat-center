@@ -263,7 +263,7 @@ AV-TRINITY\tActive\t8\t\t\tPhilippines`;
   const discordMembers=window.AVENGERS_DISCORD_UTC_ROSTER?.members||[];
   discordMembers.forEach(entry=>{
     const suppliedName=String(entry.name||'').trim();
-    if(!suppliedName||!['Active','AV2','Inactive'].includes(entry.status))return;
+    if(!suppliedName||!['Active','AV2','AV3','Inactive'].includes(entry.status))return;
     const alias=Object.keys(aliases).find(a=>a.toLowerCase()===suppliedName.toLowerCase());
     const memberName=alias?aliases[alias]:suppliedName;
     // Number(null) === 0 in JavaScript. Do not turn a country-only Council

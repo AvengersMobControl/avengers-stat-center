@@ -4,7 +4,8 @@
 - **Same person (leader):** AV-PhilMcKraken is AV-HarryBallsagna; AV-WEED is AV-GABBER. AV-Bugalugs is a genuinely new member.
 - **AV-FARTING-ALBERT is back (leader).** He was withdrawn in November and his results were skipped. The ignore entry is gone and his nine results since Nov 24 are on the site, read from the original screenshots.
 - AV-2-Nymee was never added. Her four results are in; their Sparks (47,806) equal the total on the in-game list exactly. The Dec 4 Space lobby she raced in had been missed whole, so its other six AV-2 results went in too.
-- December Kraken AV-2 rank 22 (one of three private identity holds) stays held until the leader confirms who it is.
+- December Kraken AV-2 rank 22 (1,003.8M) is AV-FARTING-ALBERT: confirmed by the leader the same afternoon and released from its hold. The AV-2 rows now add up to the displayed 182,094.1M. The two remaining holds (ranks 30 and 31) are zeros.
+- Four AV-2 results missing from the Dec 11 Space Race (AV-TRINITY, AV-Fred, AV-Clueless, AV#Rafa#Tun) were added from the original screenshot.
 
 ## 2026-12-28 — AV-3, and fewer background checks
 

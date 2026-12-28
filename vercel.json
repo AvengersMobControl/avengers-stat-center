@@ -54,6 +54,12 @@
     }
   ],
   "functions": {
+    "api/discord/council-read.js": {
+      "maxDuration": 120
+    },
+    "api/discord/council-remove.js": {
+      "maxDuration": 120
+    },
     "api/discord/result-intake.js": {
       "maxDuration": 120
     },

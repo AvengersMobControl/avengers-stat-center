@@ -2,8 +2,8 @@
 
 Leader: post roster updates, a weekly check-in and copies of the results posts in the Council server, and let Council members answer who is missing.
 
-- `api/discord/council-sync.js` (Vercel cron, every ten minutes) does all of it without a Claude run. It uses one channel of its own, `#stat-center`, never pings, edits or deletes, and refuses the main server.
-- Roster updates go out 45 minutes after the site last changed, so several imports become one message. Each absence is asked about once. The check-in goes out Mondays from 9 AM Central, after the Sunday catch-up run.
+- `api/discord/council-sync.js` (Vercel cron, once an hour so the database can sleep) does all of it without a Claude run. It uses one channel of its own, `#stat-center`, never pings, edits or deletes, and refuses the main server.
+- Roster updates go out once the site has been unchanged for at least 45 minutes, so several imports become one message. Each absence is asked about once. The check-in goes out Mondays from 9 AM Central, after the Sunday catch-up run.
 - A results post is copied only after its receipt is verified in the publication ledger. The same send-once rule applies: an uncertain send is never repeated.
 - Ids, names, questions and replies stay in Neon (`avengers_council_private`, migration 015). The runtime role can add and read but not delete, and cannot turn itself on or change the server.
 - Members' replies are applied by the results runs: section 7 of `docs/CLAUDE_RESULTS_IMPORT.md`.

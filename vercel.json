@@ -54,7 +54,7 @@
     },
     {
       "path": "/api/discord/council-sync",
-      "schedule": "*/10 * * * *"
+      "schedule": "7 * * * *"
     }
   ],
   "functions": {

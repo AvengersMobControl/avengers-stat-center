@@ -1,6 +1,7 @@
 'use strict';
 /**
- * Council server updates (leader 2026-12-27), run by a Vercel cron every ten minutes:
+ * Council server updates (leader 2026-12-27), run by a Vercel cron once an hour (more often
+ * would keep the database awake all day):
  *  - a copy of each results post that was verified in #Performance Statistics;
  *  - a roster update when the published roster changes, with a question about who is missing;
  *  - the weekly check-in, Mondays from 9 AM Central;

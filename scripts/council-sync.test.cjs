@@ -95,6 +95,12 @@ test('questions wait for the next day, and a refused DM is asked again',async()=
   const refused=await go({date:'2026-12-28',hour:9},async p=>{if(/messages/.test(p))throw Object.assign(Error('no'),{status:403});return {id:'7'};});assert(refused[1].some(s=>/^DELETE/.test(s)));
   const unknown=await go({date:'2026-12-28',hour:9},async p=>{if(/messages/.test(p))throw Object.assign(Error('no'),{status:0});return {id:'7'};});assert(!unknown[1].some(s=>/^DELETE/.test(s)));
 });
+test('a new name that raced alongside the missing member is not offered as him',async()=>{
+  const h=(...e)=>e.map(eventId=>({eventId})),people=[{name:'AV-Gone',history:h('a','b')},{name:'AV-New',history:h('c')},{name:'AV-Other',history:h('b','c')}];
+  const plan={race:{id:'space|2026-12-27',date:'2026-12-27',count:48},missing:[{name:'AV-Gone',lastSeen:'2026-12-24'}],quiet:[],newcomers:['AV-Other','AV-New']};let about;
+  await questions.ask({leader_ids:['1']},{plan,people,aliases:{},clock:{date:'2026-12-28',hour:9},call:async()=>({id:'7'}),sql:async(s,p)=>/RETURNING/.test(s)?(about=JSON.parse(p[3]),[q()]):[]});
+  assert.deepEqual(about.newcomers,['AV-New']);
+});
 test('an answer becomes one roster edit, however often it is saved',async()=>{
   const saved=[],sql=async(parts,...v)=>/SELECT revision FROM/.test(parts.join('?'))?saved.filter(x=>x.id===v[0]):/^\s*SELECT/.test(parts[0])?saved.map(x=>({revision:x.revision,operation:x.op})):(saved.push({revision:v[0],id:v[1],op:JSON.parse(v[3])}),[{revision:v[0]}]);
   const load=async()=>({published:45,people:[{name:'AV-Gone',status:'Active'}],aliases:{}}),edit={kind:'status',name:'AV-Gone',status:'Inactive'};

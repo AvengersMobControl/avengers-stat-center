@@ -85,6 +85,14 @@ test('events: late posts join their race, a second race nearby is confirmed firs
   assert.equal(only(plan(other,{baseline:world([old]),fixes:{events:['piggy|2027-02-02']}})).target.id,'piggy|2027-02-02');
   assert.equal(poolFriday('2027-02-02'),'2027-02-05');assert.equal(poolFriday('2027-02-07'),'2027-02-05');
 });
+test('later pages of a claimed result in the same post count; loose cropped lists do not',()=>{
+  const when='2027-02-05T09:49:00-06:00',pig={eventKind:'piggy',headerText:'PIGGY RACE Pro',starPotText:'7.38M'};
+  const top=shot(1,'piggy',when,[r(1,'AV-Alpha',9000,745140,74514,10),r(2,'AV-Bravo',8000,670620,67062,9)],pig);
+  const page={...pig,classification:'not-results',finalEvidence:'none'},rows=[r(3,'AV-ColdCreeps',4000,275700,27570,3.7),r(4,'AV-TheOli',3000,260800,26080,3.5)];
+  assert.equal(only(plan([top,shot(2,'piggy',when,rows,page)],{baseline:world()})).add.length,4);
+  for(const other of [shot(2,'piggy','2027-02-05T10:00:00-06:00',rows,page),shot(2,'piggy',when,rows,{...page,starPotText:'5M'}),shot(2,'piggy',when,rows,{...page,classification:'progress',finalEvidence:'time-left'})])
+    assert.equal(only(plan([top,other],{baseline:world()})).add.length,2);
+});
 test('a conflicting result never overwrites the site',()=>{
   const old={id:'flash|2027-02-02|1',kind:'flash',date:'2027-02-02',status:'partial',sources:[],metadata:{flash:1},rows:[{player:'AV-Alpha',clan:'AVENGERS',score:901,stars:1,sparks:1,metadata:{lobby:'main'}}]};
   const res=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)])],{baseline:world([old])});

@@ -67,6 +67,22 @@
       "afterRevision": 44,
       "date": "2026-12-25",
       "basis": "leader"
+    },
+    {
+      "name": "AV-Brisket",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-27",
+      "basis": "raced",
+      "event": "space|2026-12-27"
+    },
+    {
+      "name": "AV-Supreeth",
+      "status": "AV2",
+      "afterRevision": 45,
+      "date": "2026-12-27",
+      "basis": "raced",
+      "event": "space|2026-12-27"
     }
   ]
 }

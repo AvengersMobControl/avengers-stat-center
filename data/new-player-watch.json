@@ -60,6 +60,27 @@
       "firstSeen": "2026-12-27",
       "firstEvent": "space|2026-12-27",
       "status": "watching"
+    },
+    {
+      "name": "AV-2-Sree",
+      "clan": "AV-2",
+      "firstSeen": "2026-12-24",
+      "firstEvent": "piggy|2026-12-24",
+      "status": "watching"
+    },
+    {
+      "name": "AV-WEED",
+      "clan": "AV-2",
+      "firstSeen": "2026-12-24",
+      "firstEvent": "piggy|2026-12-24",
+      "status": "watching"
+    },
+    {
+      "name": "AV-GABBER",
+      "clan": "AV-2",
+      "firstSeen": "2026-12-27",
+      "firstEvent": "space|2026-12-27",
+      "status": "watching"
     }
   ]
 }

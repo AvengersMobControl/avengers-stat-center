@@ -57,6 +57,12 @@ function plan(images,{baseline,fixes={},ignore=[]}){
   const covered=new Set(events.flatMap(e=>e.sources||[]).map(s=>/^reviewed-image-sha256:([a-f0-9]{64})$/.exec(s)?.[1]).filter(Boolean));
 
   // ---- 1. One reading per screenshot -------------------------------------
+  // A long result is posted as several screenshots at once. Only the first or last page shows
+  // CLAIM; the others are the same final result when post, event and prize pot are the same.
+  const read=i=>typeof i.parsed==='string'?JSON.parse(i.parsed):i.parsed;
+  const pageKey=(i,p)=>potKey(p.starPotText)&&[i.channel_key,i.posted,kindOf({...i,parsed:p}).kind,potKey(p.starPotText)].join('|');
+  const claimed=new Set(images.filter(i=>i.parsed&&!skip.has(i.image_sha256)).map(i=>[i,read(i)])
+    .filter(([,p])=>p.classification==='final-claim'&&p.finalEvidence==='claim-button').map(([i,p])=>pageKey(i,p)).filter(Boolean));
   const seen=new Set(),shots=[];
   for(const image of images){
     const sha=image.image_sha256;
@@ -66,8 +72,10 @@ function plan(images,{baseline,fixes={},ignore=[]}){
     const p=image.parsed=typeof image.parsed==='string'?JSON.parse(image.parsed):image.parsed;
     if(skip.has(sha)||!p)continue;
     const k=kindOf(image);
-    if(k.kind==='kraken'||p.classification==='not-results')continue;
-    if(p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)){
+    const page=p.classification==='not-results'&&p.finalEvidence==='none'&&(p.rows||[]).length>1&&claimed.has(pageKey(image,p));
+    if(k.kind==='kraken'||(p.classification==='not-results'&&!page))continue;
+    if(page)notes.push({note:'Later page of a claimed result in the same post, used',...at(image)});
+    if(!page&&p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)){
       notes.push({note:'Not final, ignored',...at(image)});continue;}
     if(!['space','piggy','flash'].includes(k.kind)){flag('Cannot tell which event this is',at(image));continue;}
     if(k.odd){flag('Screen title says '+k.odd+' but it was posted in '+image.channel_key,at(image));continue;}
@@ -90,7 +98,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
         share:Number.isFinite(a.sharePct)?Math.round(a.sharePct*1e4)/1e6:null,fixed:true,edge:false,sha,image});
     }
     if(!rows.length)continue;
-    const proven=final.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
+    const proven=page||final.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
     shots.push({image,sha,...k,rows,proven,pot:potKey(p.starPotText),potStars:p.potStars||null,
       day:centralDay(image.posted),time:Date.parse(image.posted)});
   }
@@ -252,7 +260,8 @@ function plan(images,{baseline,fixes={},ignore=[]}){
             r.stars=r.sparks*10;provenance.unshift('derived from exact Sparks x10; displayed Stars rounded');
             if(r.starsRounded!==null&&Math.abs(r.stars/r.starsRounded-1)>0.012)problems.push('Stars and Sparks disagree');
           }else problems.push('Stars not read');
-          if(r.stars!==null&&r.sparks>0&&Math.abs(r.sparks*10/r.stars-1)>0.01)problems.push('Stars and Sparks disagree');
+          if(r.stars!==null&&r.sparks>0&&Math.abs(r.sparks*10/r.stars-1)>(t.kind==='space'?0.015:0.01)) // small Space pots print slightly more Sparks
+            problems.push('Stars and Sparks disagree');
           if(median&&r.stars&&r.share>0&&Math.abs(r.stars/r.share/median-1)>0.0006/r.share+0.012)problems.push('Stars do not fit the share %');
         }else if(r.edgeOnly&&!r.fixed)problems.push('row is cut off at the edge');
         else notes.push({note:r.name+': no reward shown (tier not reached)',event:t.id});

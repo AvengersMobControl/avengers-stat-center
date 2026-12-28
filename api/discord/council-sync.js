@@ -117,7 +117,7 @@ async function queueReports(state,{sql,call,site,now,data,step}){
   if(questionsDue)await step('questions',async()=>{
     const {plan}=require('../../scripts/roster-assign.cjs');
     const p=plan({projection,globals:{AVENGERS_DATA:{aliasMap:aliases}}},{...data(),today:clock.date});
-    await questions.ask(state,{sql,call,plan:p,aliases,clock});
+    await questions.ask(state,{sql,call,plan:p,aliases,clock,people:projection.people});
     await sql('UPDATE '+S+'.state SET questions_checked=$1',[checked]);
   });
 }

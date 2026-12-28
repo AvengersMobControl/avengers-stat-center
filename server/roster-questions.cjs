@@ -45,12 +45,15 @@ async function av2Since(sql,date){
   return (await sql('SELECT p.parsed FROM avengers_results_private.source_parses p JOIN avengers_results_private.source_attachments a USING(channel_key,attachment_id) JOIN avengers_results_private.source_messages m USING(channel_key,message_id) WHERE p.status=\'parsed\' AND m.message_timestamp>=($1::date)::timestamp AT TIME ZONE \'America/Chicago\'',[date])).map(r=>r.parsed);
 }
 /** Ask, during the day, the day after the race: AV-2 screenshots have come in by then. */
-async function ask(state,{sql,call,plan,aliases,clock}){
+async function ask(state,{sql,call,plan,aliases,clock,people=[]}){
   if(!state.leader_ids?.length||clock.hour<9||clock.hour>20)return 0;
   const race=plan.race,asked=state.asked||{},fresh=m=>asked[m.name]!==(m.lastSeen||'never');
   let missing=race&&race.date<clock.date?plan.missing.filter(fresh):[];
   if(missing.length){const seen=seenInAv2(await av2Since(sql,race.date),missing.map(m=>m.name),aliases);missing=missing.filter(m=>!seen.has(m.name));}
-  const list=[...missing.map(m=>['missing',m,{race:race.id,count:race.count,newcomers:plan.newcomers}]),...plan.quiet.filter(fresh).map(m=>['quiet',m,{}])].slice(0,PER_MESSAGE);
+  // Two names in the same event are two people, so such a new name is not offered.
+  const raced=n=>new Set((people.find(p=>p.name===n)?.history||[]).map(h=>h.eventId));
+  const could=m=>{const mine=raced(m.name);return plan.newcomers.filter(n=>![...raced(n)].some(e=>mine.has(e)));};
+  const list=[...missing.map(m=>['missing',m,{race:race.id,count:race.count,newcomers:could(m)}]),...plan.quiet.filter(fresh).map(m=>['quiet',m,{}])].slice(0,PER_MESSAGE);
   if(!list.length)return 0;
   const batch=clock.date+'|'+clock.hour,rows=[];
   for(const [kind,m,about] of list)rows.push(...await sql('INSERT INTO '+S+'.questions(kind,name,last_seen,about,batch) VALUES($1,$2,$3,$4::jsonb,$5) ON CONFLICT DO NOTHING RETURNING *',[kind,m.name,m.lastSeen||'never',JSON.stringify(about),batch]));

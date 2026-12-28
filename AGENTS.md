@@ -1,5 +1,10 @@
 # AVENGERS Mob Control — Agent Operating Instructions
 
+## December 27, 2026 — Council server updates
+
+- Roster updates, the weekly check-in and copies of the results posts go to the Council server automatically (`api/discord/council-sync.js`). Do not post there by hand. Results runs read the Council's replies: section 7 of `docs/CLAUDE_RESULTS_IMPORT.md`.
+- Roster moves and missing members are still never mentioned in the main AVENGERS server.
+
 ## December 25, 2026 — LATEST: name variations and roster assignments
 
 - **A slight variation of a member's name is that member, if they are not already in that event.** The importer links it by itself (`how: variation` in `data/new-player-watch.json`, reversible with `--undo`) and lists it for the leader. Two possible members, short names, or a "2" / "mini" that could be a second account are questions, not links. This replaces the Nov 20 line against inferring identity from similar spelling. AV-OLI and AV-TheOli stay two people.

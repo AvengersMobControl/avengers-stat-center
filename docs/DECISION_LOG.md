@@ -1,3 +1,10 @@
+## 2027-01-01 — Lin's lobby imported and the Dec 31 Space Race reposted (PR #366, #367)
+
+- **Leader, follow-up to the entry below:** "Got it. Use these for that lobby even though they say preliminary and repost the SR" — an explicit, informed instruction to use the only two screenshots of AV-Lin's lobby (both banner-marked "Preliminary Results, the Space Race is still ongoing") as that lobby's final result, since no final-claim screenshot for it was ever posted by anyone.
+- Added `fixes.finalDespiteBanner` to `scripts/import-parsed-results.cjs`: a narrowly-scoped, unit-tested, documented override (by image SHA-256 only) that bypasses the standing "preliminary screens are ignored" gate solely for shots the leader has explicitly named. It does not change that gate's default behavior for anything else.
+- Imported the lobby (PR #366): 7 AVENGERS racers added to `space|2026-12-31` lobby L6 — AV-Lin (2nd, 531.2B), AV-BABA (3rd, 467.0B, confirmed new), AV-Sasha (4th, 370.6B, genuinely new player — exhaustively checked, no match anywhere in history), AV-Nicefellow (5th, 299.8B), AV-STRIKE.EAGLE (6th, 143.0B), AV-OlRose (7th, 127.6B), AV<STAR-LORD> (8th, 70.1B). Non-AVENGERS/unclaimed racers in that lobby (OLI, BORNEO) correctly excluded.
+- Regenerated the site's Space Race summary and poster (45 players, 6 lobbies; AV-Lin now 2nd on the podium) and reposted the corrected write-up to Discord under a distinct event-id `space|2026-12-31-corrected` (PR #367), using the existing `--suffix Corrected` repost mechanism so the original already-sent message (`1588572733778956491`) was never touched or edited. New post: channel `1470175579058999386`, message `1588648429054206184`; Neon receipt confirmed (`receipt_status: active`).
+
 ## 2027-01-01 — Leader corrections to the Dec 31 Space Race import (PR #361)
 
 - **AV-KKD (leader):** the held row for the game-truncated name "AV-KKD.NewYe..." (rank 1, lobby L4, 407.2B/302,125 Sparks) is the existing AV-KKD, not a different or new player. Resolved with a `fixes.json` rows override and imported (PR #363); the already-published event gained exactly that one row.

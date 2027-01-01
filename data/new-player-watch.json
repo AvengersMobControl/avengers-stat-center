@@ -141,6 +141,13 @@
       "firstSeen": "2026-12-31",
       "firstEvent": "space|2026-12-31",
       "status": "watching"
+    },
+    {
+      "name": "AV-Sasha",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-31",
+      "firstEvent": "space|2026-12-31",
+      "status": "watching"
     }
   ]
 }

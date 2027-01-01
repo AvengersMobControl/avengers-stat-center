@@ -53,6 +53,7 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
   "new":   ["AV-Slurricane"],
   "same":  {"AV-GoldCreeps": "AV-ColdCreeps"},
   "final": ["<image sha>"],
+  "finalDespiteBanner": ["<image sha>"],
   "skip":  ["<image sha>"],
   "events": ["space|2026-12-27"]
 }
@@ -62,6 +63,7 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
 - `new`: an unknown name whose spelling **and** printed AVENGERS / AV-2 tag you confirmed. `{"drop": true}` in `rows` if no such tag is printed (the reader sometimes invents one).
 - `same`: only when the *reader* misread a letter and the screenshot really shows the existing player's name. Never use it for "probably the same person": section 4 handles variations.
 - `final`: a cropped screenshot you can see is a finished result. `events`: a second race of the same kind close to another one, after checking the scores really differ.
+- `finalDespiteBanner`: a screenshot still marked "still ongoing"/preliminary or with a time-left banner, that the **leader has explicitly told you** to use as that lobby's final result anyway (for example: nobody ever posted a CLAIM-button screen for it, and the leader confirms no other one is coming). This is a deliberate, rare, leader-directed exception to "preliminary screens are ignored" below — never use it on your own judgment, and never to avoid asking the leader. It does not relax any other check (clan tag, spelling, row-by-row corroboration between screenshots of the same lobby, etc.).
 - If a value cannot be read, leave the row held and tell the leader. Never guess. One held row never delays the others.
 
 ## 4. Unknown names are new players (leader rule 2026-12-22)
@@ -123,7 +125,7 @@ WHERE i.handled_at IS NULL ORDER BY i.sent_at
 
 ## Rules the importer enforces
 
-- Final results only: a CLAIM button or header must be visible, or another final screenshot of the same lobby must show the same numbers. Preliminary, progress and Kraken screens are ignored.
+- Final results only: a CLAIM button or header must be visible, or another final screenshot of the same lobby must show the same numbers. Preliminary, progress and Kraken screens are ignored, unless the leader explicitly directs otherwise for a specific screenshot (`fixes.finalDespiteBanner`, section 3) because no final screen for that lobby exists or is coming.
 - Rounded Stars become exact Sparks × 10. Missing Piggy/Flash Sparks become Stars ÷ 10 (the game rounds a half down) only when other rows of that event print Sparks. Space Sparks are never calculated.
 - **Every fifth week the four Flashes pay no Sparks** (leader 2026-12-23): the first week of each 35-day clan league, e.g. Dec 21, 2026 and Jan 25, 2027. They are recorded as 0. Sparks that are actually printed always win. No Sparks printed in any other week holds the rows.
 - Held: scores out of rank order, Stars and Sparks that disagree, Stars that do not fit the share %, screenshots that contradict each other, results that contradict the site.

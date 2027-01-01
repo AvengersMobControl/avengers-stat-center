@@ -49,7 +49,13 @@ function plan(images,{baseline,fixes={},ignore=[]}){
   const resolver=makeResolver({people,aliases:baseline.globals.AVENGERS_DATA.aliasMap,events});
   const same=fixes.same||{},confirmNew=new Set(fixes.new||[]),final=new Set(fixes.final||[]),skip=new Set(fixes.skip||[]);
   const newEventsOk=new Set(fixes.events||[]),rowFix=fixes.rows||{};
-  for(const k of Object.keys(fixes))need(['same','new','final','skip','events','rows','add'].includes(k),'Unknown fixes key '+k);
+  // A screenshot the leader has explicitly looked at and confirmed is the final
+  // result for its lobby, despite an on-screen "still ongoing"/countdown banner
+  // saying otherwise (for example: nobody ever posted a CLAIM-button screen for
+  // that lobby). This is a deliberate, rare override of the normal
+  // preliminary-screens-are-ignored rule, never a default or a guess.
+  const finalDespiteBanner=new Set(fixes.finalDespiteBanner||[]);
+  for(const k of Object.keys(fixes))need(['same','new','final','skip','events','rows','add','finalDespiteBanner'].includes(k),'Unknown fixes key '+k);
   for(const [from,to] of Object.entries(same))need(resolver.known.has(to),'fixes.same: unknown existing player '+to+' for '+from);
   const look=[],notes=[];
   const flag=(why,x)=>look.push({why,...x});
@@ -75,8 +81,10 @@ function plan(images,{baseline,fixes={},ignore=[]}){
     const page=p.classification==='not-results'&&p.finalEvidence==='none'&&(p.rows||[]).length>1&&claimed.has(pageKey(image,p));
     if(k.kind==='kraken'||(p.classification==='not-results'&&!page))continue;
     if(page)notes.push({note:'Later page of a claimed result in the same post, used',...at(image)});
-    if(!page&&p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)){
+    if((!page&&p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence))&&!finalDespiteBanner.has(sha)){
       notes.push({note:'Not final, ignored',...at(image)});continue;}
+    if(finalDespiteBanner.has(sha)&&(p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)))
+      notes.push({note:'Leader-confirmed final despite the on-screen banner, used',...at(image)});
     if(!['space','piggy','flash'].includes(k.kind)){flag('Cannot tell which event this is',at(image));continue;}
     if(k.odd){flag('Screen title says '+k.odd+' but it was posted in '+image.channel_key,at(image));continue;}
     const rows=(p.rows||[]).map((r,i)=>{
@@ -98,7 +106,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
         share:Number.isFinite(a.sharePct)?Math.round(a.sharePct*1e4)/1e6:null,fixed:true,edge:false,sha,image});
     }
     if(!rows.length)continue;
-    const proven=page||final.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
+    const proven=page||final.has(sha)||finalDespiteBanner.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
     shots.push({image,sha,...k,rows,proven,pot:potKey(p.starPotText),potStars:p.potStars||null,
       day:centralDay(image.posted),time:Date.parse(image.posted)});
   }

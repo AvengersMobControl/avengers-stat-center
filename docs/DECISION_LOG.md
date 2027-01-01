@@ -1,3 +1,11 @@
+## 2027-01-01 — Leader corrections to the Dec 31 Space Race import (PR #361)
+
+- **AV-KKD (leader):** the held row for the game-truncated name "AV-KKD.NewYe..." (rank 1, lobby L4, 407.2B/302,125 Sparks) is the existing AV-KKD, not a different or new player. Resolved with a `fixes.json` rows override and imported (PR #363); the already-published event gained exactly that one row.
+- **AV-V8.sleep is not new (leader):** it is the existing AV-V8. `new-player-watch.cjs --rename "AV-V8.sleep" "AV-V8"` merged it; no event rows were altered.
+- **AV-Lexor and AV-BABA are confirmed genuinely new** — no change needed.
+- **A whole lobby AV-.:LIN:. posted is missing from the site (leader).** Checked directly against Discord and Neon: Lin's lobby (OLI, AV-.:LIN:., AV-BABA, AV-Sasha, AV-Nicefellow, AV-STRIKE.EA..., plus a second partial screenshot of the same lobby adding AV-OlRose, AV/<STAR-LOR..., BORNEO) was posted twice on 2026-12-31, both explicitly banner-marked "Preliminary Results, the Space Race is still ongoing." No final-claim screenshot of that lobby exists anywhere in the space channel's history, from that post through the present. This is a genuine gap — nobody in that lobby posted a final screenshot — not an import or parsing failure; it is still outstanding and needs a final screenshot before it can be added.
+- The already-sent Discord post for space|2026-12-31 (message `1588572733778956491`) was not edited or reposted for these corrections, per "an existing result/post is never changed" — the site gained the AV-KKD row but the Discord message is now slightly behind the site. No new post was made; this is the usual rule that a late correction to an already-posted event does not get a second post without explicit leader direction.
+
 ## 2026-12-28 — AV-2 roster from the in-game member list
 
 - The leader supplied the in-game AV-2 list (47 members) and settled everyone it left open. AV-2 is those 47 plus AV-Vadik-UA, who is joining. AV-Caklet, AV-Chuck, AV-DrDetroit, AV-FrenchieUSA and AV-KNAVEN are in AV-3. AV-JefhKintz05, AV-ayaz, AV-LittleZ, AV2-Froyo and AV.L10 have left.

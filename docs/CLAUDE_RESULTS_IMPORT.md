@@ -53,6 +53,7 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
   "new":   ["AV-Slurricane"],
   "same":  {"AV-GoldCreeps": "AV-ColdCreeps"},
   "final": ["<image sha>"],
+  "leaderFinal": ["<image sha>"],
   "skip":  ["<image sha>"],
   "events": ["space|2026-12-27"]
 }
@@ -61,6 +62,7 @@ Open only the listed screenshots with the read-only connector (`pull_discord_res
 - Give only the fields you are correcting. Copy text exactly as printed, rounded values included.
 - `new`: an unknown name whose spelling **and** printed AVENGERS / AV-2 tag you confirmed. `{"drop": true}` in `rows` if no such tag is printed (the reader sometimes invents one).
 - `same`: only when the *reader* misread a letter and the screenshot really shows the existing player's name. Never use it for "probably the same person": section 4 handles variations.
+- `leaderFinal`: only when the leader says so for a specific screenshot, a preliminary-banner ("race is still ongoing") screenshot that he accepts as the final result (first used 2027-01-01 for Lin's Dec 28 PF3 and Dec 31 Space lobby). Never on your own judgment.
 - `final`: a cropped screenshot you can see is a finished result. `events`: a second race of the same kind close to another one, after checking the scores really differ.
 - If a value cannot be read, leave the row held and tell the leader. Never guess. One held row never delays the others.
 

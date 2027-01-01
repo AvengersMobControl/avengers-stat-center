@@ -36,7 +36,7 @@ const noSparksWeek=d=>{const n=daysBetween('2026-10-12',monday(d));return n>=0&&
 const potKey=t=>typeof t==='string'?t.replace(',','.').replace(/\s/g,'').toUpperCase():null;
 
 function kindOf(image){
-  const c=image.channel_key,p=image.parsed,h=String(p.headerText||'');
+  const c=image.channel_key,p=image.parsed,h0=String(p.headerText||''),h=/preliminary|still ongoing/i.test(h0)?'':h0; // a preliminary banner is not the screen title
   const title=/flash|вспышк|フラッシュ|플래시|闪|閃/i.test(h)?'flash':/space|космич|宇宙|スペース|우주|太空/i.test(h)?'space':
     /piggy|свин|ブタ|돼지|小猪/i.test(h)?'piggy':/kraken|кракен/i.test(h)?'kraken':null;
   if(/^piggyFlash[1-4]$/.test(c))return {kind:'flash',flash:Number(c.slice(-1)),odd:title&&title!=='flash'?title:null};
@@ -47,9 +47,9 @@ function plan(images,{baseline,fixes={},ignore=[]}){
   const events=baseline.ledger.events.filter(e=>e.status!=='revoked');
   const people=baseline.projection.people,status=new Map(people.map(p=>[p.name,p.status]));
   const resolver=makeResolver({people,aliases:baseline.globals.AVENGERS_DATA.aliasMap,events});
-  const same=fixes.same||{},confirmNew=new Set(fixes.new||[]),final=new Set(fixes.final||[]),skip=new Set(fixes.skip||[]);
+  const same=fixes.same||{},confirmNew=new Set(fixes.new||[]),final=new Set(fixes.final||[]),leaderFinal=new Set(fixes.leaderFinal||[]),skip=new Set(fixes.skip||[]);
   const newEventsOk=new Set(fixes.events||[]),rowFix=fixes.rows||{};
-  for(const k of Object.keys(fixes))need(['same','new','final','skip','events','rows','add'].includes(k),'Unknown fixes key '+k);
+  for(const k of Object.keys(fixes))need(['same','new','final','leaderFinal','skip','events','rows','add'].includes(k),'Unknown fixes key '+k);
   for(const [from,to] of Object.entries(same))need(resolver.known.has(to),'fixes.same: unknown existing player '+to+' for '+from);
   const look=[],notes=[];
   const flag=(why,x)=>look.push({why,...x});
@@ -75,7 +75,9 @@ function plan(images,{baseline,fixes={},ignore=[]}){
     const page=p.classification==='not-results'&&p.finalEvidence==='none'&&(p.rows||[]).length>1&&claimed.has(pageKey(image,p));
     if(k.kind==='kraken'||(p.classification==='not-results'&&!page))continue;
     if(page)notes.push({note:'Later page of a claimed result in the same post, used',...at(image)});
-    if(!page&&p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)){
+    // leaderFinal: the leader accepted a preliminary-banner screenshot as the final result (2027-01-01).
+    if(leaderFinal.has(sha)&&p.classification==='preliminary')notes.push({note:'Preliminary screenshot accepted as final by the leader',...at(image)});
+    else if(!page&&p.classification!=='final-claim'||['preliminary-banner','time-left'].includes(p.finalEvidence)){
       notes.push({note:'Not final, ignored',...at(image)});continue;}
     if(!['space','piggy','flash'].includes(k.kind)){flag('Cannot tell which event this is',at(image));continue;}
     if(k.odd){flag('Screen title says '+k.odd+' but it was posted in '+image.channel_key,at(image));continue;}
@@ -98,7 +100,7 @@ function plan(images,{baseline,fixes={},ignore=[]}){
         share:Number.isFinite(a.sharePct)?Math.round(a.sharePct*1e4)/1e6:null,fixed:true,edge:false,sha,image});
     }
     if(!rows.length)continue;
-    const proven=page||final.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
+    const proven=page||final.has(sha)||leaderFinal.has(sha)||p.finalEvidence==='claim-button'||(p.finalEvidence===undefined&&!!p.headerText);
     shots.push({image,sha,...k,rows,proven,pot:potKey(p.starPotText),potStars:p.potStars||null,
       day:centralDay(image.posted),time:Date.parse(image.posted)});
   }

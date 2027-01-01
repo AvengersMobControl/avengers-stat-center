@@ -622,6 +622,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Space Race December 31 2026 results"
+    },
+    "space|space|2026-12-31-corrected|AVENGERS": {
+      "kind": "space",
+      "eventId": "space|2026-12-31-corrected",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Space_Race_December_31_2026_Corrected.png",
+      "sha256": "62b2a618cc883ea823812d1123e39cdd0bf452a9f81a49c32518205d6c8ce7f2",
+      "size": 1374523,
+      "template": "space-poster-v4-20261026-candidate",
+      "body": "@everyone\n🚀 **AVENGERS Space Race — December 31 (Updated)** 🚀\nOne more lobby (AV-Lin's) came in after our first post — updated final numbers below.\n\n<:Silvericebluerocketemojicutout3:1566910561059475456> **The Numbers**\n45 racers • 6 lobbies • 10,356.6B lightyears (+30.0% vs 4-race avg) • avg/racer 230.1B (+40.8% vs avg)\n75,245,149 Stars earned • 7,525,104 Sparks earned\n\n👑 **Standout Lobby Pot**\nLobby L1 — 21.36M Stars (100% AVENGERS share), led by AV-WolfLegend\n\n🏆 **Podium**\n👑 1. AV-WolfLegend — 570.7B\n2. AV-Lin — 531.2B\n3. AV-Abu//npjp — 526.9B\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nAV-Nicefellow smashed their own average by +227.9% (299.8B vs a usual 91.8B). AV-AnotherRound keeps the league lead on both distance (1,213.6B) and Sparks (912,931) this Dec 21–Jan 24 league.\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Personal Bests — 7 new**\n1. AV-Nicefellow +63.3% (183.6B → 299.8B)\n2. AV-Bugalugs +61.6% (102.3B → 165.3B)\n3. AV-Havoc +5.1% (252.2B → 265.0B)\n4. AV-RkHendrix +4.4% (86.4B → 90.2B)\n5. AV-Robert +3.2% (157.2B → 162.2B)\n6. AV-istanbuL +2.0% (469.2B → 478.5B)\n7. AV-Abu//npjp +1.3% (520.1B → 526.9B)\n26/42 racers beat their own average.\n\n<:AV_ThumbsUp:1557571088488206356> **Effort Shoutout**\nLowest Sparks per billion LY among 100B+ racers: AV-Hoops (236.3 Sp/B on 128.1B) — all grind, smaller slice of a split pot.\n\n🚩 **Milestones**\n500B+: 4 racers (T-#3 of 22 Arena era) · 400B+: 8 (T-#2) · 300B+: 12 (T-#4)\n\n<:AV_HighFive:1557570978815414322> **New Faces**\nWelcome AV-BABA — 3rd place, 467.0B lightyears; AV-Sasha — 4th place, 370.6B; and AV-Lexor — 2nd place, 337.1B, all on their first tracked Space Race!\nNot actually new, just a new name? Reply here with who you were.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Space Race December 31 2026 results"
     }
   }
 }

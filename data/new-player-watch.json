@@ -113,6 +113,32 @@
       "status": "renamed",
       "renamedFrom": "AV-HarryBallsagna",
       "resolvedOn": "2026-12-28"
+    },
+    {
+      "name": "AV-V8.sleep",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-29",
+      "firstEvent": "flash|2026-12-29|4",
+      "status": "watching"
+    },
+    {
+      "name": "AV-BABA",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-29",
+      "firstEvent": "flash|2026-12-29|4",
+      "status": "watching",
+      "similar": [
+        "AV-2-Babayaga",
+        "AV-BaBaVooS",
+        "AV>ABA"
+      ]
+    },
+    {
+      "name": "AV-Lexor",
+      "clan": "AVENGERS",
+      "firstSeen": "2026-12-31",
+      "firstEvent": "space|2026-12-31",
+      "status": "watching"
     }
   ]
 }

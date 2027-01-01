@@ -119,7 +119,9 @@
       "clan": "AVENGERS",
       "firstSeen": "2026-12-29",
       "firstEvent": "flash|2026-12-29|4",
-      "status": "watching"
+      "status": "renamed",
+      "renamedFrom": "AV-V8",
+      "resolvedOn": "2027-01-01"
     },
     {
       "name": "AV-BABA",

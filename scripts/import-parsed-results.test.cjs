@@ -69,6 +69,16 @@ test('misreads are held: score order, Stars against Sparks, disagreeing screensh
   const early=plan([shot(1,'space','2027-02-05T01:00:00-06:00',[r(1,'AV-Alpha','9B',1,1,1)],{classification:'preliminary',headerText:'SPACE RACE'})],{baseline:world()});
   assert.equal(only(early),undefined);assert.equal(early.look.length,0);
 });
+test('fixes.finalDespiteBanner is a rare, explicit leader override of the preliminary-banner hold',()=>{
+  const prelim=shot(1,'space','2027-02-05T01:00:00-06:00',[r(1,'AV-Alpha','9B',900000,90000,25)],
+    {classification:'preliminary',finalEvidence:'preliminary-banner',headerText:'SPACE RACE'});
+  const held=plan([prelim],{baseline:world()});
+  assert.equal(only(held),undefined);assert.equal(held.look.length,0);
+  assert.match(held.notes.map(n=>n.note).join('\n'),/Not final, ignored/);
+  const used=plan([prelim],{baseline:world(),fixes:{finalDespiteBanner:[sha(1)]}});
+  assert.deepEqual(only(used).add.map(x=>x.player),['AV-Alpha']);
+  assert.match(used.notes.map(n=>n.note).join('\n'),/Leader-confirmed final despite the on-screen banner, used/);
+});
 test('scope: other clans, non-participants, AV-2 rows in numbered Flash and withdrawn accounts stay out',()=>{
   const rows=[r(1,'AV-Alpha',900,100000,10000,10),r(2,'Rival',800,90000,9000,9,{clanTag:'Other'}),r(3,'AV-Bravo',700,80000,8000,8,{clanTag:'AV-2'}),r(4,'AV-FARTING-A...',600,70000,7000,7),r(5,'AV-TheOli',1,null,null,null)];
   const res=plan([shot(1,'piggyFlash1','2027-02-02T09:00:00-06:00',rows)],{baseline:world(),ignore:['AV-FARTING-ALBERT']});

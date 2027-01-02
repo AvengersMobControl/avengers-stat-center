@@ -172,3 +172,10 @@ test('a short handle with flair text appended (game-truncated or not) is surface
   const vv8=makeResolver({people:[{name:'AV-V8'}],aliases:{},events:[]}).variation('AV-V8.sleep',()=>true);
   assert.deepEqual(vv8,{player:null,maybe:[]});
 });
+
+test('a "still ongoing" banner read as the header is not the screen title, so a leader-confirmed Flash screenshot imports as Flash',()=>{
+  const pre={classification:'preliminary',finalEvidence:'preliminary-banner',headerText:'Preliminary Results, the Piggy Race is still ongoing.'};
+  const s=[shot(1,'piggyFlash3','2027-02-01T19:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)],pre)];
+  const ok=plan(s,{baseline:world(),fixes:{finalDespiteBanner:[sha(1)]}});
+  assert.equal(ok.look.length,0);assert.equal(only(ok).target.flash,3);assert.equal(only(ok).add.length,1);
+});

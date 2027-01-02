@@ -161,6 +161,17 @@ test('real names: Elgatotriste is Elgatogordo, but a completely new name (FLUID)
   for(const [n,like] of [['AV-FIREN','AV-FRIREN'],['AV-March','AV-MARCO'],['AV-OLI','AV-TheOli'],['AV-INFINITY','AV-TRINITY'],['AV-jacko-mini','AV-jacko']])
     assert.equal(v(n,[like]).player,null,n);
 });
+test('a short handle with flair text appended (game-truncated or not) is surfaced as a maybe, never silently missed',()=>{
+  // AV-KKD.NewYe... (truncated "New Year" flair) should at least be offered to
+  // the leader as a possible AV-KKD, not vanish the way it did before this fix.
+  const v=n=>makeResolver({people:[{name:'AV-KKD'}],aliases:{},events:[]}).variation(n,()=>true);
+  assert.deepEqual(v('AV-KKD.NewYe...'),{player:null,maybe:['AV-KKD']});
+  assert.deepEqual(v('AV-KKD.NewYearsEve'),{player:null,maybe:['AV-KKD']});
+  // A 2-letter/digit handle like "V8" stays unmatched by design: too short to
+  // flag without drowning the leader in coincidental false positives.
+  const vv8=makeResolver({people:[{name:'AV-V8'}],aliases:{},events:[]}).variation('AV-V8.sleep',()=>true);
+  assert.deepEqual(vv8,{player:null,maybe:[]});
+});
 
 test('a "still ongoing" banner read as the header is not the screen title, so a leader-confirmed Flash screenshot imports as Flash',()=>{
   const pre={classification:'preliminary',finalEvidence:'preliminary-banner',headerText:'Preliminary Results, the Piggy Race is still ongoing.'};

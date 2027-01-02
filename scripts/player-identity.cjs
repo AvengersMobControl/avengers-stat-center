@@ -31,7 +31,11 @@ function closeness(a,b){
   if(s.length<3)return null;
   if(l.startsWith(s)){
     if(SECOND.test(l.slice(s.length)))return 'maybe';
-    return s.length>=5?'sure':s.length>=4?'maybe':null;
+    // An exact prefix match (not a fuzzy/edit-distance guess) is a strong signal
+    // even for a short 3-letter handle like "KKD" — flag it so the leader can
+    // confirm, instead of it going fully unseen. Never 'sure' below 5, though:
+    // a short acronym is still too easy to collide with by coincidence.
+    return s.length>=5?'sure':s.length>=3?'maybe':null;
   }
   if(l.endsWith(s))return s.length>=5?'sure':'maybe';
   const d=distance(a,b);

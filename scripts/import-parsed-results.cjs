@@ -36,7 +36,7 @@ const noSparksWeek=d=>{const n=daysBetween('2026-10-12',monday(d));return n>=0&&
 const potKey=t=>typeof t==='string'?t.replace(',','.').replace(/\s/g,'').toUpperCase():null;
 
 function kindOf(image){
-  const c=image.channel_key,p=image.parsed,h=String(p.headerText||'');
+  const c=image.channel_key,p=image.parsed,h0=String(p.headerText||''),h=/preliminary|still ongoing/i.test(h0)?'':h0; // a preliminary banner is not the screen title
   const title=/flash|вспышк|フラッシュ|플래시|闪|閃/i.test(h)?'flash':/space|космич|宇宙|スペース|우주|太空/i.test(h)?'space':
     /piggy|свин|ブタ|돼지|小猪/i.test(h)?'piggy':/kraken|кракен/i.test(h)?'kraken':null;
   if(/^piggyFlash[1-4]$/.test(c))return {kind:'flash',flash:Number(c.slice(-1)),odd:title&&title!=='flash'?title:null};

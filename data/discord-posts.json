@@ -635,6 +635,19 @@
       "approved": true,
       "authorization": "leader-standing-auto-discord-2026-10-26",
       "description": "AVENGERS Space Race December 31 2026 results"
+    },
+    "flash|flash|2026-12-28-A|AVENGERS": {
+      "kind": "flash",
+      "eventId": "flash|2026-12-28-A",
+      "clan": "AVENGERS",
+      "file": "AVENGERS_Piggy_Flashes_December_28_2026.png",
+      "sha256": "9dfe5440ee1be64d63c538b2e471f89e188d900fbc41a402a1374929f4199efb",
+      "size": 1340101,
+      "template": "flash-poster-v2-20261026-candidate",
+      "body": "@everyone\n⚡ **AVENGERS Piggy Flashes — December 28–29** ⚡\n\n<:Goldenglasspiggybankemoji2:1566910563437649951> **The Numbers**\n41 racers piled up **139,679 lines** across all four PFs, **3,407 per racer**: up 19.4% on our 4-set average (+13.5% per racer). 8,997,282 Stars and 899,742 Sparks earned.\n\n👑 **Standout Pot**\nPF4: 3.40M Stars, #1 INTEN, 85.4% AVENGERS share. The biggest PF4 pot ever (#1/47) and #6/208 across all Flashes.\n\n**PF Winners**\nPF1: Pablin (1.72M pot) · PF2: CHEN1972 (2.63M) · PF3: KKD (2.77M) · PF4: INTEN (3.40M)\n\n<:Glossy3DFlameEmoji2:1566910556496072846> **Standout Stories**\nCHEN1972 led the set with 12,225 lines over all 4 PFs (730,919 Stars), all-time #6/1,951, and the biggest jump: +299.9% vs his own average (3,057 over 48 sets).\nINTEN's 5,206 in PF4 is the 8th-best single Flash ever (#8/3,788).\nLeague leaders (Dec 21–Jan 24): istanbuL on Flash lines (16,485), CHEN1972 on Flash Sparks (73,093).\n\n<:AV_100:1557570343173099620> **Personal Bests** — 7 set, 8 single-Flash\nSet: OlRose 473 (+437.5%), istanbuL 10,268 (+63.1%), CHEN1972 12,225 (+53.8%), Havoc 6,656 (+52.2%), OLI 8,270 (+16.5%), STRIKE.EAGLE 1,114 (+7.5%), KKD 7,888 (+4.5%)\nSingle: OlRose 473 (+437.5%), BORNEO 2,171 (+56.1%), CHEN1972 4,658 (+44.9%), Havoc 3,068 (+35.7%), Slurricane 1,485 (+14.3%), STRIKE.EAGLE 1,114 (+7.5%), KKD 4,425 (+5.3%)\n22/39 set totals and 49/89 single-Flash results beat the player's own average.\n\n<:AV_ThumbsUp:1557571088488206356> **New Faces** — first tracked Piggy Flash\nBugalugs (1,495 over 2 PFs) and BABA (770 in PF4)! Not actually new, just a new name? Reply here with who you were.\n\n🎯 **Milestones**\n34 cleared 1K+ (T-#4 of 23 Arena era), 25 cleared 2K+ (T-#3), 9 cleared 5K+ (T-#6), 5 cleared 7.5K+ (T-#2) and 3 cleared 10K+, tied for the most of the Arena era.\n\nFull results and PBs: https://avengersmobcontrol.github.io/avengers-stat-center/ <:GoldenRetrieverCodingSticker:1559680187820675102>",
+      "approved": true,
+      "authorization": "leader-standing-auto-discord-2026-10-26",
+      "description": "AVENGERS Piggy Flashes December 28 2026 results"
     }
   }
 }

@@ -161,3 +161,10 @@ test('real names: Elgatotriste is Elgatogordo, but a completely new name (FLUID)
   for(const [n,like] of [['AV-FIREN','AV-FRIREN'],['AV-March','AV-MARCO'],['AV-OLI','AV-TheOli'],['AV-INFINITY','AV-TRINITY'],['AV-jacko-mini','AV-jacko']])
     assert.equal(v(n,[like]).player,null,n);
 });
+
+test('a "still ongoing" banner read as the header is not the screen title, so a leader-confirmed Flash screenshot imports as Flash',()=>{
+  const pre={classification:'preliminary',finalEvidence:'preliminary-banner',headerText:'Preliminary Results, the Piggy Race is still ongoing.'};
+  const s=[shot(1,'piggyFlash3','2027-02-01T19:00:00-06:00',[r(1,'AV-Alpha',900,100000,10000,10)],pre)];
+  const ok=plan(s,{baseline:world(),fixes:{finalDespiteBanner:[sha(1)]}});
+  assert.equal(ok.look.length,0);assert.equal(only(ok).target.flash,3);assert.equal(only(ok).add.length,1);
+});

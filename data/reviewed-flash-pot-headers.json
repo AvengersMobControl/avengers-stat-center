@@ -1,4 +1,9 @@
 {
+  "flash|2026-12-28|3": {
+    "potStars": 2770000,
+    "potStarsDisplay": "2.77M",
+    "sourceImageSha256": "e7673e8eb17c089fa57335b8727ab1cb2ea4c6963ccf9bee9aeab30175377cb3"
+  },
   "flash|2026-12-28|1": {
     "potStars": 1720000,
     "potStarsDisplay": "1.72M",
